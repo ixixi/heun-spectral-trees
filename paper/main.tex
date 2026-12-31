@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Proposed answers to Problems 1--3 of Boris Shapiro
   on Van Vleck spectra of high-order Heun operators},
   pdfauthor={YURI ODAGIRI},
-  pdfsubject={Preprint, 31 December 2026 (s02)}}
+  pdfsubject={Preprint, 31 December 2026 (s03)}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -190,8 +190,9 @@ Assume the roots are noncollinear. Write $\omega=y\,dz$ on the
 normalized curve $y^k=(z-t)/Q(z)$. Let $C_Q$ be the germ at infinity
 of the limiting Cauchy transform. Then $C_Q=a\int_b\omega/(z-t)$ for
 the outgoing lift $b$ specified in \eqref{band}, from the point over
-$t$ to the end $zy\to1$. On $\C\setminus T_Q$ this germ continues
-along the unique shortest ray.
+$t$ to the end $zy\to1$. This germ extends to $\C\setminus T_Q$.
+For each fixed $t$ in this domain, the integral is taken along the
+lift of the unique shortest ray from $t$ in the $z$-plane.
 
 On an oriented ordinary edge, where $Q(t)\ne0$ and exactly two rays
 minimize, let $C_i,C_j$ denote the branches selected on the left
@@ -1544,9 +1545,11 @@ coefficient. There are at most two such directions, whereas
 
 Now all limiting multiplicities are less than \(k\), so compactness
 of minimizing rays and continuity of terminal coefficients realize
-the \(N\) distinct limits on the same configuration. The departure
-bound after cancellation excludes a root at zero, and the sector
-count forces all other roots to be simple. This proves closedness,
+the \(N\) distinct limits on the same configuration. If zero were
+a root of multiplicity \(m>0\), cancellation would leave at most
+\(N-m\) departure directions with at most one ray each, by the
+local calculation after \eqref{root:branch}. The sector count now forces
+all roots to be simple. This proves closedness,
 hence existence on the entire width simplex. The same subsequence
 argument and uniqueness give continuity of the normalized
 configuration and of its marked seams. Label each root by its sector.
@@ -4119,8 +4122,8 @@ Cauchy subsequence and hence a measurable limit. Integration gives \eqref{moment
 for the average. Its potential and that of $\mu_Q$ therefore agree
 near infinity and by harmonic continuation on the unbounded component
 of the complement of the union of the two supports.
-The support has Hausdorff dimension at most one even before the
-tree argument. Away from the finitely many roots each tie lies on
+The support of $\mu_Q$ has Hausdorff dimension at most one even
+before the tree argument. Away from the finitely many roots each tie lies on
 a regular level of the difference of two local heights by
 Corollary~\ref{separation}. The local lists are finite, and a countable
 cover by charts and compact subarcs suffices.

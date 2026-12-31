@@ -2,7 +2,7 @@
 
 This project proposes answers to the three problems in §§6–7, pp. 22–23 of Boris Shapiro’s [*Van Vleck spectra of high-order Heun operators: finite-band universality and exterior asymptotics*](https://doi.org/10.1007/s13324-026-01290-8), *Analysis and Mathematical Physics* **17**, article 6 (2027). All problem and equation numbers below follow that published edition.
 
-**Preprint, 31 December 2026 (s02).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
+**Preprint, 31 December 2026 (s03).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
 
