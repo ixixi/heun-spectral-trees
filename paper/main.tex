@@ -29,7 +29,7 @@
 \hypersetup{pdftitle={Van Vleck spectral trees for high-order Heun operators.
   Proposed answers to Boris Shapiro's Problems 1--3},
   pdfauthor={YURI ODAGIRI},
-  pdfsubject={Preprint, 31 December 2026 (s05)}}
+  pdfsubject={Preprint, 31 December 2026 (s06)}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -189,6 +189,9 @@ roots of $Q$, including the branch point at $0$.}
 
 
 \paragraph{Problem 2. How does the exterior germ determine the support?}
+Shapiro and Tater conjectured a limit supported on a tree
+\cite[\S4, Conjecture~3]{ST}. Weak convergence to a law depending only
+on $Q$ is the index-one case of \cite[\S4, Conjecture~1]{HS}.
 For noncollinear roots and fixed $k$, reconstruction has two steps. First recover $Q$
 from the first $k+2$ Laurent coefficients $M_0,\ldots,M_{k+1}$ of the
 exterior Cauchy transform by inverting \eqref{moment2}
@@ -1310,8 +1313,8 @@ case and recalls the classical order-two result of \cite[Theorem~2]{STT}.
 \section{The band symbol as a relative period}\label{sec:band}
 
 \subsection{Exchanging the two projections}
-We include the band argument to keep track of the branch and the
-endpoint. A related change of projection occurs in \cite[Section 12]{O}.
+We revisit Shapiro's band argument \cite[Theorem~2]{S} to track the
+branch and the endpoint. A related change of projection occurs in \cite[Section 12]{O}.
 There a coordinate $s=(z-4)G_X(z)$ makes a spectral curve quadratic in
 $z$, and the other projection describes the Jacobi bands. Here the
 second projection instead produces a cyclic cover. The results of
@@ -1495,6 +1498,11 @@ $\gamma=b_i-b_j$,
 In particular transport around a loop $\ell$ changes $C_b$ by
 $a\int_{M_\ell b-b}\eta$, using transport of the lifted chain. This
 describes monodromy separately from switching the selected branch.
+
+Assuming their Conjecture~3, Shapiro and Tater asked whether the
+limiting Cauchy transform satisfies a linear ODE with universal
+constants \cite[\S4, Problem~1]{ST}. Shapiro derived the operator
+$\mathcal L_k$ for closed periods \cite[Proposition~3]{S}.
 
 \begin{proposition}\label{prop:pf}
 For $k\ge 2$ put $\alpha=1-a$. Each germ $C_b$ in \eqref{action} satisfies
@@ -5817,7 +5825,9 @@ in general be identified by the exterior equation alone.
 
 \paragraph{Collinear and lower-order cases.}
 For collinear roots the segment $K$ has connected complement and
-area zero. By the localization of \cite[Theorem 1]{S} the spectra stay
+area zero. For the fixed operator, Shapiro's localization theorem for
+Van Vleck roots \cite[Theorem~9]{S11}, restated in
+\cite[Theorem~1]{S}, implies that the spectra stay
 bounded and every subsequential limit measure is supported on $K$.
 Equation~\eqref{moment2} identifies its exterior germ with that of
 the Dirichlet image law. The argument above then gives weak convergence,
@@ -5887,10 +5897,12 @@ test function by the holomorphic jump and integrating as in
 \eqref{jump} gives \(d\mu_Q=(C_j-C_i)\,dt/(2\pi i)\).
 The Dirichlet image on a nondegenerate segment is absolutely
 continuous by projection, so there is no remaining mass at the
-finitely many leading roots. For
-\(k=2\) the noncollinear weak limit and supporting tree are already
-given in \cite[Theorem 2]{STT}, and the same moment argument gives
-the mother body.
+finitely many leading roots. For \(k=2\) with noncollinear roots,
+\cite[Theorem~2]{STT} gives the weak limit and its supporting tree.
+The same moment argument gives the mother body. For the three arcs
+in the parameter plane corresponding to positive critical measures
+of mass one, see Mart\'{\i}nez-Finkelshtein and Rakhmanov
+\cite[\S8.4, Theorem~8.16]{MR}.
 
 In order one, write $Q(z)=(z-\xi)(z-\xi')$. Translating $\xi$
 to zero makes $B_n$ triangular in the monomial basis, with diagonal
@@ -5962,9 +5974,10 @@ with $X$ and $Y$ interchanged relative to our notation.
 Here the law holds along the full sequence for arbitrary fixed
 lower coefficients satisfying the degree bounds. The spectra also
 converge to the star in Hausdorff distance by Theorem~\ref{main}.
-The example distinguishes
-the universal inclusion of the leaves in $Z(Q)$ from the generic equality
-in \cite[Conjecture 1]{S}. Theorem~\ref{root:theorem} explains the
+The star refutes the assertion in \cite[\S4, Conjecture~3]{ST}
+that every root is a leaf. For simple roots, Shapiro's published
+conjecture \cite[Conjecture~1]{S} requires every leaf to be a root
+and reserves the converse for generic noncollinear configurations. Theorem~\ref{root:theorem} explains the
 distinction by the metric after cancellation.
 
 \subsection{The derivative-period locus in the quartic problem}
@@ -7020,10 +7033,21 @@ T.~Holst and B.~Shapiro,
 \emph{On higher Heine--Stieltjes polynomials},
 Israel J. Math. \textbf{183} (2011), 321--347.
 \href{https://arxiv.org/abs/0904.0218v1}{arXiv:0904.0218v1}.
+\bibitem[MR]{MR}
+A.~Mart\'{\i}nez-Finkelshtein and E.~A. Rakhmanov,
+\emph{Critical measures, quadratic differentials, and weak limits
+of zeros of Stieltjes polynomials},
+Comm. Math. Phys. \textbf{302} (2011), 53--111.
+\href{https://doi.org/10.1007/s00220-010-1177-6}{doi:10.1007/s00220-010-1177-6}.
+\href{https://arxiv.org/abs/0902.0193v3}{arXiv:0902.0193v3} (\S8.4).
 \bibitem[O]{O}
 Y.~Odagiri, \emph{Zero Distributions and a Quartic Oscillator at the
 Spectral Edge of a Third-Order Differential Operator}, preprint (2026).
 \href{https://hexagonmath.org/abs/2612.11423v1}{Hexagon 2612.11423v1}.
+\bibitem[S11]{S11}
+B.~Shapiro, \emph{Algebro-geometric aspects of Heine--Stieltjes theory},
+J. Lond. Math. Soc. (2) \textbf{83} (2011), 36--56.
+\href{https://doi.org/10.1112/jlms/jdq061}{doi:10.1112/jlms/jdq061}.
 \bibitem[S]{S}
 B.~Shapiro,
 \emph{Van Vleck spectra of high-order Heun operators:
@@ -7032,6 +7056,11 @@ Anal. Math. Phys. \textbf{17} (2027), article 6.
 Published online 7 December 2026.
 \href{https://doi.org/10.1007/s13324-026-01290-8}{doi:10.1007/s13324-026-01290-8}.
 Problem and equation numbers refer to the published version.
+\bibitem[ST]{ST}
+B.~Shapiro and M.~Tater, \emph{On spectral polynomials of the Heun equation. I},
+J. Approx. Theory \textbf{162} (2010), 766--781.
+\href{https://doi.org/10.1016/j.jat.2009.09.005}{doi:10.1016/j.jat.2009.09.005}.
+\href{https://arxiv.org/abs/0812.2321v1}{arXiv:0812.2321v1} (\S4).
 \bibitem[STT]{STT}
 B.~Shapiro, K.~Takemura and M.~Tater,
 \emph{On spectral polynomials of the Heun equation. II},

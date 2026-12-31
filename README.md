@@ -6,7 +6,7 @@ This project addresses the three problems in §§6–7, pp. 22–23 of Boris Sha
 
 **[Read the illustrated paper](paper/main.pdf)** · [Single-file TeX source](paper/main.tex)
 
-**Preprint, 31 December 2026 (s05).** The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
+**Preprint, 31 December 2026 (s06).** The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
 
@@ -42,6 +42,8 @@ $$
 The auxiliary probability may depend on $t$. Without the admissibility condition, even positive measures in the convex hull of the roots can share the same exterior transform.
 
 ## Reading and checking the Lean proofs
+
+The Lean 4 proofs of the results for Problems 1–3 assume no unproved external theorem. The [audit](checks/Verify.lean) finds no transitive axiom dependencies beyond the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The numerical spectra in Figure 2 serve only as illustrations and lie outside the Lean verification.
 
 The [main theorems](HeunSpectralTrees/Main/ThreeProblems.lean) are `spectral_tree`, `connected_exterior` and `periods_on_tree` in the namespace `HeunSpectralTrees`. For the two branches and the signed density see [`spectral_jump`](HeunSpectralTrees/Main/ExteriorBranch.lean). The [quartic case and star family](HeunSpectralTrees/Main/Quartic.lean) give `quartic_characterization`, `star_selection` and `vertical_jump`.
 
