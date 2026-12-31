@@ -6,11 +6,13 @@ This project addresses the three problems in §§6–7, pp. 22–23 of Boris Sha
 
 **[Read the illustrated paper](paper/main.pdf)** · [Single-file TeX source](paper/main.tex)
 
-**Preprint, 31 December 2026 (s04).** The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
+**Preprint, 31 December 2026 (s05).** The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
 
-Start with [Figure 1, p. 2](paper/main.pdf#page=2). The Dirichlet probability measure on the shaded triangle and the limiting spectral probability measure on the three arms have the same holomorphic moments. [Figure 2, p. 10](paper/main.pdf#page=10) shows how competing shortest rays select a branch, and [Figure 4, p. 24](paper/main.pdf#page=24) relates the switch to the mass on an edge.
+Start with [Figure 1, p. 2](paper/main.pdf#page=2). The Dirichlet probability measure on the shaded triangle and the limiting spectral probability measure on the three arms have the same holomorphic moments.
+
+[Figure 2, p. 4](paper/main.pdf#page=4) shows finite spectra for four asymmetric root configurations with $k=3,5,9,10$ and $n=30k$. The dots mark the computed eigenvalues of $B_n$ with all lower coefficients set to zero. [Figure 3, p. 11](paper/main.pdf#page=11) shows how competing shortest rays select a branch, and [Figure 5, p. 25](paper/main.pdf#page=25) relates the switch to the mass on an edge.
 
 The proposed answers below concern Heun operators of Fuchs index one and order $k\ge 3$. The monic leading polynomial $Q$ has degree $k+1$ and noncollinear roots, possibly repeated. The lower coefficients are arbitrary fixed polynomials with $\deg Q_j\le j+1$.
 
