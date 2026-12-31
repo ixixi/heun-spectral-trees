@@ -1,6 +1,6 @@
 module
 
-public import HeunSpectralTrees.Selection.GlueAffine
+public import HeunSpectralTrees.Selection.GlueTransition
 public import HeunSpectralTrees.Selection.GlueSide
 import Mathlib.Tactic.FieldSimp
 

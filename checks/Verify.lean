@@ -69376,6 +69376,54 @@ import HeunSpectralTrees
 #print HeunSpectralTrees.Selection.unit_gap
 #print axioms HeunSpectralTrees.Selection.unit_gap
 
+#check HeunSpectralTrees.Selection.turn_injective
+#print HeunSpectralTrees.Selection.turn_injective
+#print axioms HeunSpectralTrees.Selection.turn_injective
+
+#check HeunSpectralTrees.Selection.unique_sector_root
+#print HeunSpectralTrees.Selection.unique_sector_root
+#print axioms HeunSpectralTrees.Selection.unique_sector_root
+
+#check HeunSpectralTrees.Selection.remainingProduct
+#print HeunSpectralTrees.Selection.remainingProduct
+#print axioms HeunSpectralTrees.Selection.remainingProduct
+
+#check HeunSpectralTrees.Selection.remainingProduct_factor
+#print HeunSpectralTrees.Selection.remainingProduct_factor
+#print axioms HeunSpectralTrees.Selection.remainingProduct_factor
+
+#check HeunSpectralTrees.Selection.remainingProduct_analytic
+#print HeunSpectralTrees.Selection.remainingProduct_analytic
+#print axioms HeunSpectralTrees.Selection.remainingProduct_analytic
+
+#check HeunSpectralTrees.Selection.SectorDevelopment
+#print HeunSpectralTrees.Selection.SectorDevelopment
+#print axioms HeunSpectralTrees.Selection.SectorDevelopment
+
+#check HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
+#print HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
+#print axioms HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
+
+#check HeunSpectralTrees.Selection.develop_component
+#print HeunSpectralTrees.Selection.develop_component
+#print axioms HeunSpectralTrees.Selection.develop_component
+
+#check HeunSpectralTrees.Selection.develop_sector
+#print HeunSpectralTrees.Selection.develop_sector
+#print axioms HeunSpectralTrees.Selection.develop_sector
+
+#check HeunSpectralTrees.Selection.affine_transition
+#print HeunSpectralTrees.Selection.affine_transition
+#print axioms HeunSpectralTrees.Selection.affine_transition
+
+#check HeunSpectralTrees.Selection.localDevelopment
+#print HeunSpectralTrees.Selection.localDevelopment
+#print axioms HeunSpectralTrees.Selection.localDevelopment
+
+#check HeunSpectralTrees.Selection.SectorDevelopment.local_deriv
+#print HeunSpectralTrees.Selection.SectorDevelopment.local_deriv
+#print axioms HeunSpectralTrees.Selection.SectorDevelopment.local_deriv
+
 #check HeunSpectralTrees.Selection.tipField
 #print HeunSpectralTrees.Selection.tipField
 #print axioms HeunSpectralTrees.Selection.tipField
@@ -69543,14 +69591,6 @@ import HeunSpectralTrees
 #check HeunSpectralTrees.Selection.SectorDevelopment.seam
 #print HeunSpectralTrees.Selection.SectorDevelopment.seam
 #print axioms HeunSpectralTrees.Selection.SectorDevelopment.seam
-
-#check HeunSpectralTrees.Selection.turn_injective
-#print HeunSpectralTrees.Selection.turn_injective
-#print axioms HeunSpectralTrees.Selection.turn_injective
-
-#check HeunSpectralTrees.Selection.unique_sector_root
-#print HeunSpectralTrees.Selection.unique_sector_root
-#print axioms HeunSpectralTrees.Selection.unique_sector_root
 
 #check HeunSpectralTrees.Selection.repeatCentres
 #print HeunSpectralTrees.Selection.repeatCentres
@@ -69779,34 +69819,6 @@ import HeunSpectralTrees
 #check HeunSpectralTrees.Selection.barrier_actions
 #print HeunSpectralTrees.Selection.barrier_actions
 #print axioms HeunSpectralTrees.Selection.barrier_actions
-
-#check HeunSpectralTrees.Selection.remainingProduct
-#print HeunSpectralTrees.Selection.remainingProduct
-#print axioms HeunSpectralTrees.Selection.remainingProduct
-
-#check HeunSpectralTrees.Selection.remainingProduct_factor
-#print HeunSpectralTrees.Selection.remainingProduct_factor
-#print axioms HeunSpectralTrees.Selection.remainingProduct_factor
-
-#check HeunSpectralTrees.Selection.remainingProduct_analytic
-#print HeunSpectralTrees.Selection.remainingProduct_analytic
-#print axioms HeunSpectralTrees.Selection.remainingProduct_analytic
-
-#check HeunSpectralTrees.Selection.SectorDevelopment
-#print HeunSpectralTrees.Selection.SectorDevelopment
-#print axioms HeunSpectralTrees.Selection.SectorDevelopment
-
-#check HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
-#print HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
-#print axioms HeunSpectralTrees.Selection.SectorDevelopment.tip_nonzero
-
-#check HeunSpectralTrees.Selection.develop_component
-#print HeunSpectralTrees.Selection.develop_component
-#print axioms HeunSpectralTrees.Selection.develop_component
-
-#check HeunSpectralTrees.Selection.develop_sector
-#print HeunSpectralTrees.Selection.develop_sector
-#print axioms HeunSpectralTrees.Selection.develop_sector
 
 #check HeunSpectralTrees.Selection.pairSector
 #print HeunSpectralTrees.Selection.pairSector

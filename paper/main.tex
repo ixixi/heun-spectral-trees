@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Proposed answers to Problems 1--3 of Boris Shapiro
   on Van Vleck spectra of high-order Heun operators},
   pdfauthor={YURI ODAGIRI},
-  pdfsubject={Preprint, 31 December 2026 (s01)}}
+  pdfsubject={Preprint, 31 December 2026 (s02)}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -64,10 +64,14 @@ limit before using computer-assisted estimates to exclude cycles.
 
 The proposed formula for the exterior Cauchy transform is a relative
 period. Switching between shortest rays gives a jump equal to the
-negative derivative of a WKB action period. For quartic $Q$ with noncollinear roots, Shapiro's
-third-order equation singles out the proposed limit among compactly
-supported finite positive measures that admit an auxiliary probability
-at each support point outside the roots of $Q$.
+negative derivative of a WKB action period. For a quartic $Q$ with
+noncollinear roots, the proposed limit is the unique compactly
+supported finite positive measure $\rho$ whose Cauchy transform solves
+Shapiro's third-order equation near infinity and which passes the
+following test. For each $t\in\operatorname{supp}\rho$ with $Q(t)\ne0$,
+there is a compactly supported probability $\sigma_t$ whose Cauchy
+transform satisfies $C_{\sigma_t}(z)^3=(z-t)/Q(z)$ for planar almost
+every $z$.
 \end{abstract}
 
 \section{Shapiro's three problems}\label{sec:intro}
@@ -182,12 +186,18 @@ of cuts, global topology, density or limiting spectral process. The
 equation arises from limits of eigenpolynomials as in \cite{HS}.
 
 \begin{theorem}[Periods and uniqueness]\label{periodmain}
-Assume the roots are noncollinear. Let $\omega=y\,dz$ on the normalized curve $y^k=(z-t)/Q(z)$.
-The finite-band germ $C_Q$ equals $a\int_b \omega/(z-t)$ for the
-outgoing chain from the point over $t$ to the end $zy\to1$.
-On $\C\setminus T_Q$ it continues along the unique shortest ray.
-Across an ordinary edge, orient the two chains $b_i,b_j$ toward the end,
-with $i$ winning on the left. For $\Pi=\int_{b_i-b_j}\omega$,
+Assume the roots are noncollinear. Write $\omega=y\,dz$ on the
+normalized curve $y^k=(z-t)/Q(z)$. Let $C_Q$ be the germ at infinity
+of the limiting Cauchy transform. Then $C_Q=a\int_b\omega/(z-t)$ for
+the outgoing lift $b$ specified in \eqref{band}, from the point over
+$t$ to the end $zy\to1$. On $\C\setminus T_Q$ this germ continues
+along the unique shortest ray.
+
+On an oriented ordinary edge, where $Q(t)\ne0$ and exactly two rays
+minimize, let $C_i,C_j$ denote the branches selected on the left
+and right, respectively. Take the two outgoing chains $b_i,b_j$
+with a common terminal tail as in Section~\ref{sec:band}.2.
+For $\Pi=\int_{b_i-b_j}\omega$,
 \[
    C_i-C_j=-\Pi',\qquad
    d\mu_Q=\frac{C_j-C_i}{2\pi i}\,dt
@@ -205,16 +215,20 @@ Admissibility confines all candidates to one tree
 infinity. With the appropriate winding at the end, $\Pi/(2\pi i)$ gives
 the limiting fraction of Stieltjes zeros between the rays
 (Theorem~\ref{counts}). Its variation gives the Van Vleck mass.
-Proposition~\ref{rotation} explains why differentiating the period
-along an edge requires its tangent.
+For a quartic with simple noncollinear roots, fix an ordinary open
+edge. Proposition~\ref{rotation} shows that for all but countably many
+rotations, the condition in \cite[(26)]{S} for integral cycles with
+nonzero period germs can hold at only countably many points of the
+rotated edge. The jump condition includes the tangent.
 
 \paragraph{Plan of the argument.}
 Sections~\ref{sec:band}--\ref{sec:selection} continue the exterior data
 in the joint space of coefficients and parameters to identify the
-limit before establishing the tree property. Sections~\ref{root:section}
-and~\ref{sec:transfer} analyze the roots and reduce the exclusion of
-cycles to the orientation of a polygon. Sections~\ref{low:section}
-and~\ref{high:section} address this orientation with the arithmetic
+limit before establishing the tree property. Section~\ref{root:section}
+counts the half-arcs at each root. Section~\ref{sec:transfer}
+constructs the finite graph and excludes cycles subject to an
+orientation condition on a polygon. Sections~\ref{low:section}
+and~\ref{high:section} establish this orientation with the arithmetic
 checks in the appendix. Section~\ref{sec:finish} assembles the
 argument, treats the collinear case and recalls the classical
 order-two result of \cite[Theorem~2]{STT}.
@@ -710,8 +724,9 @@ length comparison proves the formula.
 \end{proof}
 
 \begin{lemma}\label{outer}
-For bounded roots and $|t|$ sufficiently large there is a unique
-shortest ray and it has the outgoing class in \eqref{band}.
+Suppose the roots are bounded and each has multiplicity less than $k$.
+For $|t|$ sufficiently large there is a unique shortest ray and it
+has the outgoing class in \eqref{band}.
 Here $H_Q(t)=\log |t|+c_k+O(|t|^{-1})$ uniformly for such roots.
 \end{lemma}
 \begin{proof}
@@ -841,7 +856,8 @@ of $g''=\sum_i c_i\delta_{\theta_i}$ on the terminal circle.
 A subscript $+$ means the derivative taken from increasing angle.
 
 \begin{lemma}\label{energy}
-If the $c_i$ are not all zero and $\sum c_i C_i=0$, then
+Suppose $\sum_i c_i=0$, the $c_i$ are not all zero, and
+$\sum_i c_i C_i=0$. Then
 \begin{equation}\label{positive}
  0<\Re\sum_i\bar c_i
        \big[-i g'_+(\theta_i)-f(\phi_i)+i f'_+(\phi_i)\big].
@@ -1221,8 +1237,9 @@ the total variation of the coordinate divided by \(M\) is
 \(D/M+V/\gamma'\). The coordinate increments of a continued
 unit-speed arc are fixed, hence these identities telescope with
 the same \(V/\gamma'\) at each joint. On the end the normalized
-primitive is \(\log z+O(1/z)\), with variation at fixed \(z\)
-of order \(O(1/z)\) by the reciprocal chart in \S\ref{sec:band}.
+primitive is \(\log z+O(1/z)\). Its parameter variation at fixed
+\(z\) tends to zero as \(z\to\infty\), by analyticity in \(1/z\)
+and the normalization at zero in Section~\ref{sec:band}.
 Thus no endpoint term remains in the integral of \(\rho_v\).
 In particular \(\rho_x=-d(zy)\) has integral \(-1\) on each ray,
 so the action differences annihilate the scaling direction.
@@ -1564,8 +1581,10 @@ This proves the assertion for projective root coordinates.
 \fill (0,1.6) circle(2pt);
 \fill (0,0) circle(2pt);
 \fill (0,3.2) circle(2pt);
-\node[right] at (.08,.33) {$S_j$};
-\node[right] at (.08,2.87) {$S_{j+1}$};
+\node[left] at (0,0) {apex};
+\node[left] at (0,3.2) {apex};
+\node at (1.85,.34) {seam $j$};
+\node at (1.85,2.86) {seam $j+1$};
 \node[right] at (.08,1.93) {tip};
 \node at (1.9,-.35) {sector cut along its axis};
 \end{scope}
@@ -1720,8 +1739,9 @@ to be connected.
 \section{The graph at a leading root}\label{root:section}
 
 We analyze the collision of the moving zero with a root of the leading
-polynomial.  This analysis also gives finiteness of the graph at its
-potentially singular endpoints.  Throughout this section \(k\geq 3\),
+polynomial. We count the half-arcs of the support at each root.
+The global graph construction follows in Section~\ref{sec:transfer}.2.
+Throughout this section \(k\geq3\),
 \(N=k+1\), \(a=1/k\), and \(Q\) is monic of degree \(N\) with
 noncollinear roots.  In particular each multiplicity is less than \(k\).
 
@@ -1752,14 +1772,16 @@ incidence counts separately.
 
 \begin{theorem}\label{root:theorem}
 The height extends continuously across every root of \(Q\), and the
-limiting measure has no atoms.  Its support \(T_Q\) is a finite embedded
-graph, real analytic on its open edges.  For a root \(\xi\), let
+limiting measure has no atoms. For a root \(\xi\), let
 \(d_\xi\) be the number of shortest rays from \(\xi\) to the cylindrical
 end for the completed metric
 \[
     \left|\frac{Q(z)}{z-\xi}\right|^{-1/k}|dz|.
 \]
-Then
+Near \(\xi\), the support \(T_Q\) consists of \(d_\xi\) half-arcs,
+real analytic away from their common endpoint \(\xi\). Thus the
+local degree (the number of incident half-arcs) and the winding
+number satisfy
 \[
               \deg_{T_Q}(\xi)=d_\xi,\qquad q_\xi=1 .
 \]
@@ -2084,8 +2106,10 @@ Substitution of \eqref{root:path} gives
  \beta=\exp(J_j(t)+s(c-1)),\qquad
  J_j(t)=K_j(t)-d e^{\lambda L}\bigl(D_*(t)-L C_*(t)\bigr).
 \]
-The two times imply \(\beta=\exp J_j(t)\) by division. These
-calculations use regular chart overlaps and the departure chart,
+Dividing the identity at \(2\sigma M\) by that at \(\sigma M\)
+gives \(\exp(\sigma M(c-1))=1\). The first sample now gives
+\(\beta=\exp J_j(t)\). These calculations use regular chart
+overlaps and the departure chart,
 so they persist for the continued branch near the given nonzero
 parameter. Thus \(-A_j=J_j\) up to a constant in \(2\pi i\mathbb Z\).
 The list is exhaustive locally since any sequence escaping it
@@ -2245,14 +2269,9 @@ the simple-root case \eqref{root:residue} also gives limiting density
 
 It follows in both cases that exactly \(d_0\) arcs reach zero and
 there are no other ties in a sufficiently small punctured disk.
-This proves that each leading root belongs to the support.  Away
-from these disks the graph is locally finite.  Indeed the local maximum
-uses finitely many harmonic functions, and each active pair equality
-is a smooth analytic arc by gradient separation.  Two such germs
-either agree or intersect only at the center after shrinking the
-neighborhood.  The signs of the other comparisons are constant on
-each resulting open half-arc.  Compactness of the support now gives
-a finite graph.  Each root arc meets every sufficiently small circle
+This proves that each leading root belongs to the support, with
+local degree given by the number of rays after cancellation.
+Each root arc meets every sufficiently small circle
 once, and the total variation of the terminal angle on the regular
 portions of that circle is \(O(r^\lambda(1+L_r))=o(1)\) by
 Lemma~\ref{root:actions}.
@@ -2351,8 +2370,20 @@ negative one by \eqref{orientation}. For \(s<0\) interchange
 \(i,j\). This gives one analytic half-arc for each directed
 adjacency, including two half-arcs when \(d=2\).
 There are only finitely many pairs, so the same neighborhood
-works for them all. Every open edge after subdivision is an
-ordinary two-branch edge.
+works for them all.
+
+These charts and those of Theorem~\ref{root:theorem} cover the compact
+support by neighborhoods consisting of finitely many arms meeting
+at their center. Truncate each arm at an ordinary point in its chart.
+The center and the arms without their outer endpoints still form a
+relative neighborhood of the center. Choose a finite subcover.
+Mark the centers and outer endpoints of these charts and cut
+each arm at every marked point on it. Each resulting open subarc is
+connected and relatively open in the support minus the marks. It is
+also closed there because its only missing endpoints are marked.
+Thus two such subarcs coincide or are disjoint. They form the open
+edges of a finite embedded graph, and every point of an open edge
+is an ordinary two-branch point.
 
 The terminal angles have the same counterclockwise order as the
 departures. As one crosses each outward incidence counterclockwise,
@@ -2360,8 +2391,7 @@ the winner changes from the right branch to the left branch. The
 positive limiting gaps in \eqref{root:winding} therefore add to one
 in units of $2\pi$, including at an ordinary subdivision point.
 Together with Theorem~\ref{root:theorem} this gives $q_v=1$ at every
-vertex. Subdivide also at a point of any circular component lacking
-a marked vertex. For an edge $e$ from $v$ to $w$ we have
+vertex. For an edge $e$ from $v$ to $w$ we have
 \[
  db_e=-d\mu_Q\quad\text{by \eqref{jump}},\qquad
  b_{ve}+b_{we}=1+\mu_Q(e)
@@ -3002,7 +3032,10 @@ lift of the phase
  \frac{\arg W_J^r}{\alpha}=(k+1)\theta_J+E_J,\qquad
  \delta_P(z)=-\frac{1}{\pi}\operatorname{Arg}(1-z/P).
 \end{equation}
-Here $E_J$ is the phase in integral units of a positive weighted
+Beyond an aligned tip, use the one-sided value of
+$\operatorname{Arg}$ specified by the angular order in
+Section~\ref{low:section}.2. Here $E_J$ is the phase in integral
+units of a positive weighted
 average of the directions with phases $\sum_{P\ne J}\delta_P(z)$
 on the segment to $J$. A root at direction $\theta_J-b$, $0<b<1$,
 gives an increasing contribution in $[0,1-b]$ and a root at
@@ -3023,11 +3056,14 @@ part, the increase from the first part to their sum is strictly
 less than $c$ whenever the combined phases lie in an open semicircle
 and the first part is nonzero.
 
-In the original radial order, successive lifted $W$ phases differ
-by two units. This holds at equal lengths by symmetry, and then
+On the initial interval where the original radial formulas persist,
+successive lifted $W$ phases differ by two units. This holds at
+equal lengths by symmetry, and then
 by continuity and \eqref{low:actual}, which fix the differences
 modulo $2k$. On adding a turn to the list, the lift in
-\eqref{low:lift} increases by $2(k+1)$.
+\eqref{low:lift} increases by $2(k+1)$. On a later return to the
+original order we use only congruences modulo $2k$ and local phase
+bounds.
 
 For $k=3$ no two consecutive targets can coincide in direction.
 Three on one ray violate Lemma~\ref{low:hull}. For a pair, let
@@ -3125,6 +3161,10 @@ We will fix their real lifts by range estimates, including
 at the entry point.
 
 Set $B-A=|B-A|e^{-i\pi\gamma}$ with $\gamma=0$ at entry.
+In the tip plane, $d$ and $\gamma$ are the clockwise angles from the
+positive real axis to the ray $0B$ and the directed chord $AB$,
+respectively, in units of $\pi$. The period angles $h,\beta$ are
+measured in units of $\pi/4$.
 We claim the following bounds persist until a return to the original
 order or the end of the path,
 \begin{equation}\label{low:strict}
@@ -3657,7 +3697,8 @@ proves \eqref{high:low}.
 \subsection{A probability measure from the integrated profile}
 \label{high:tails}
 
-Set
+In the rest of this section \(D\) denotes the real quantity \(\hprof+R/N\), replacing
+the logarithmic profile of Section~\ref{high:energy}. Set
 \[
  \begin{gathered}
  H=s e^{-x},\qquad M_0=\int Hp,\qquad \hprof=NH/M_0,\\
@@ -3728,40 +3769,54 @@ For the mean mode we use the convolution
  P_j(x)=\int_{-\infty}^x e^{v-x}a_j(v)\hdif v
       =\hprof u_j/m_j\le D .
 \end{equation}
-The equality follows from \((\hprof u_j)'=hA_j-\hprof u_j\).
-For the bound, both \(A_j(s)\) and \(\hprof(s)/s\) are decreasing.
-Chebyshev's integral inequality on \([0,s]\), with
-\(h\hdif x=\hprof\hdif s/s\), gives
+Indeed, \((e^x\hprof u_j)'=e^xhA_j\) and
+\(e^x\hprof u_j=N\rho_j/M_0\to0\) at the inner end.
+For the bound put \(B_j(x)=\int_{-\infty}^x hA_j\).
+The difference \(B_j-u_j(N-R)\) vanishes at the inner end and has
+derivative \(p(u_j-A_j)(N-R-\hprof)\ge0\), since
+\(\hprof\le1-R/N\). Thus \(Nm_j\ge B_j\ge u_j(N-R)\), giving
 \begin{equation}\label{high:mass}
  m_j\ge u_j(1-R/N)\ge u_j\hprof.
 \end{equation}
-Now \(\hprof/(1-R/N)\le D\). Solve the mean equation in
-\eqref{high:low} backwards using boundedness at \(+\infty\), then
-interchange integrals before taking absolute values. With
-\(a_j^*=\lambda_j a_j\), the mean contributes at most
+Now \(D(1-R/N)-\hprof=(R/N)(1-D)\ge0\), giving \(0<P_j\le D\).
+Put \(a_j^*=\lambda_j a_j\), \(\xi=g_0'-g_0\) and
+\(P^*=\lambda_+P_+-\lambda_-P_-\). Since \(P_j'=a_j-P_j\),
+\[
+ (P^*g_0)'=(a_+^*-a_-^*)g_0+P^*\xi .
+\]
+The product vanishes at both ends. Integration gives
 \begin{equation}\label{high:mean}
  \left|\int(a_+^*-a_-^*)g_0\right|
  \le \int D\sigma\sqrt{\tfrac8{13}A+\tfrac{64}{39}E},
 \end{equation}
-since \(|\lambda_+P_+-\lambda_-P_-|\le D\).
-For absolute integrability one can first use \(2D\), since
-\(D\sigma\le CF(1-u)t_*\) and \(\int F(1+E)<\infty\).
+by \(|P^*|\le D\) and \eqref{high:low}. Indeed \(g_0\) is bounded,
+and \(P^*\xi\) is integrable since \(D\sigma=CF(1-u)t_*\),
+\(t_*\le1+P/N\) and \(\int F(1+E)<\infty\).
 
 Write \(\omega_j^\circ=\mathcal L_j(e^{-i\Theta})\) and
-\(R_j^*(x)=\int_x^\infty a_j^*\). We have \(R_j^*\le R\) by
-monotonicity of \(A_j\), since its \(h\)-weighted average on a
-terminal interval is at most its overall average.
+\(R_j^*(x)=\int_x^\infty a_j^*\). We have \(R_j^*\le R\).
+If \(A_j(x)\le m_j\), then \(a_j\le h\) on the tail. Otherwise
+\(\int_{-\infty}^x a_j=B_j/m_j\ge u_j(N-R)/m_j\ge N-R\),
+which gives the same bound by subtraction from \(N\).
 At a fixed fraction of the angular interval, \(\Theta'=-v\).
 Consequently
 \begin{equation}\label{high:moving}
  (m\omega_j^\circ)'=-i m\,\mathcal L_j((v_0-v)e^{-i\Theta})
                        +\hres\omega_j^\circ .
 \end{equation}
-At the inner end \(m\omega_j^\circ\) has limit \(W_j^0/N\).
-Integrating \eqref{high:moving} from that end and reversing the order
-of integration produces the weights \(R_j^*\) on its right side.
-This exchange is absolute since \(Rq(1-u)=Fb\),
-\(|m|^2\le1+E/2\), and \(\int F(1+E)<\infty\).
+Put \(S_j=m\omega_j^\circ\), \(H_j=\mathcal L_jg-g_0-S_j\) and
+\(K_j=R_j^*S_j-\lambda_j P_jg_0\). Then
+\[
+ K_j'=a_j^*H_j+R_j^*S_j'-\lambda_j P_j\xi-a_j^*\mathcal L_jg .
+\]
+At the inner end \(S_j\to W_j^0/N\) and \(R_j^*\to\lambda_jN\),
+so \(K_j\to\lambda_j W_j^0\). At the outer end \(K_j\to0\).
+Subtract the two identities and integrate first on a finite interval.
+The estimates below give an integrable bound for the difference of
+the first three terms, using \(Rq(1-u)=Fb\), \(|m|^2\le1+E/2\)
+and \(\int F(1+E)<\infty\). Thus the integral of this difference
+over the line is
+\(\lambda_+(W_+-W_+^0)-\lambda_-(W_--W_-^0)\).
 
 \begin{lemma}[Two moving intervals]\label{high:phase}
 At each level, the absolute values of the two differences
@@ -3780,6 +3835,8 @@ are bounded, respectively, by \(R\pi q(1-u)U\) and \(RV\), where
 \]
 For \(k=5\) and \(p\le1.05\) one can take \(U=.823\).
 \end{lemma}
+In all subsequent estimates set \(U=.823\) when \(k=5\) and
+\(p\le1.05\), and use the tabulated value otherwise.
 
 The proof in Section~\ref{high:phaseproof} uses an integral bound on
 \(v_0-v\) over arbitrary arcs and the linearity of \(v\) on each
@@ -3944,7 +4001,8 @@ Let \(a_{\rm lo}=BC^2\cdot.46766\). With \(r=P-p\), set
 For \(0<p\le P\), \(0<\zeta,D,\nu\le1\) and
 \(\rho=1-p+p\zeta\ge0\), evaluate the quantities using
 \eqref{high:vars}, \(G=R\zeta\), \(F=G\nu\), \(b=p(1-u)\),
-\(h=R\rho\) and the constants of Lemma~\ref{high:phase}.
+\(h=R\rho\) and the constants of Lemma~\ref{high:phase},
+with \(U=.823\) for \(k=5,\ p\le1.05\).
 Then \(r_2<d\) and \(\hnum\le\mathcal P+a_{\rm lo}\Lambda\).
 \end{lemma}
 
@@ -4033,10 +4091,12 @@ gives \(\tau_j>0.01/N\).
 Theorems~\ref{low:main} and~\ref{high:turn} give the strict clockwise
 orientation of the seam polygon for every positive width vector.
 By \eqref{seam} and Proposition~\ref{transfer} this yields
-\eqref{orientation} on every required slice. The count \eqref{count}
-now proves the tree assertion, with the local degrees computed there
-and in Theorem~\ref{root:theorem}. The latter theorem upgrades the
-potential identity of Section~\ref{sec:selection} to equality everywhere.
+\eqref{orientation} on every required slice. Section~\ref{sec:transfer}.2
+therefore gives the finite embedded graph, using the root charts of
+Theorem~\ref{root:theorem} and the nonroot charts obtained from
+\eqref{orientation}. The count \eqref{count} makes it a tree with
+the stated local degrees. The circle-mean argument in
+Section~\ref{root:section}.1 gives the potential identity everywhere.
 This proves the convergence and density assertions.
 
 For the mother body comparison, translate a chosen leading root to
@@ -4166,7 +4226,9 @@ below a high level and equals $h_t$ above it.
 
 Suppose $Q(t)\ne0$ and let $\Omega_{ij}$ be the open sector swept
 counterclockwise from the shortest ray $i$ to a distinct shortest
-ray $j$, allowing intermediate rays. Form the cycle $\gamma_{ij}$
+ray $j$, allowing intermediate rays. Write $\theta_i,\theta_j$ for
+their angular coordinates on the terminal cylinder.
+Form the cycle $\gamma_{ij}$
 by going out on $i$, crossing the high cylinder counterclockwise to
 $j$ in this sector, and coming back on $j$. Then
 \begin{equation}\label{massperiod}
@@ -4181,8 +4243,10 @@ spectral edge with $i$ winning on the left,
 \begin{equation}\label{variation}
              d\mu_Q(t)=d\big[\sigma_t(\Omega_{ij}(t))\big].
 \end{equation}
-In particular the sector fraction increases strictly in this
-orientation. Both the probability and the sector move with $t$.
+Here the gap in \eqref{massperiod} runs from $i$ to $j$, so on
+this edge the sector fraction is $1-b_e$ in \eqref{root:winding}.
+It increases strictly in this orientation. Both the probability
+and the sector move with $t$.
 \end{theorem}
 
 \begin{proof}
@@ -4191,8 +4255,14 @@ Hausdorff convergence. The compactness and derivative-ratio argument
 in Proposition~\ref{test} applies also when $Q(t)=0$, since the
 limiting rational function is still finite and nonzero a.e.
 Consequently every joint subsequential limit gives a solution to
-\eqref{aux}. For uniqueness we give a metric proof, in the same
-setting as the algebraic Cauchy transform problem of \cite{HS}.
+\eqref{aux}. For a fixed nondegenerate operator, Holst and Shapiro
+\cite[Theorem~3]{HS} proved convergence of the Stieltjes zero measures
+along any convergent sequence of monic normalized Van Vleck polynomials.
+Their Theorem~4 gives uniqueness of the compactly supported probability
+solving the algebraic Cauchy transform equation for monic numerator
+and denominator of degree difference $k\ge2$. Here that equation is
+\eqref{aux} in the $z$-plane. Our metric proof also identifies the
+potential and gives the sector counts.
 
 For any such solution use the continuous representative \(V\)
 of its potential as in Proposition~\ref{test}. The construction there
@@ -4243,9 +4313,9 @@ Finally the rays reach the same high level at equal times. Their
 integrals cancel in \(\gamma_{ij}\). In the end coordinate with
 primitive \(h_t+i\theta\), the connecting arc has constant height and
 angular increase \(\beta\), so its integral is \(i\beta\). This fixes
-the lift in \eqref{massperiod}. On an ordinary edge the sector
-fraction is \(1-b_e\) in \eqref{root:winding}, and \(db_e=-d\mu_Q\)
-by \eqref{jump}. This proves \eqref{variation}.
+the lift in \eqref{massperiod}. On an ordinary edge \eqref{jump}
+gives $db_e=-d\mu_Q$, proving \eqref{variation} by the complementary
+gap above.
 \end{proof}
 
 The formula concerns a limit of actual counts along arbitrary
@@ -4270,7 +4340,8 @@ write \(\gamma_q(s)\) for one continued boundary ray with mark
 \[
         \frac{\gamma_q(s)-u}{\gamma_t(s)-w}
 \]
-is uniformly close to one as \((q,u)\to(t,w)\). This follows
+stays in the principal slit plane for every \(s\ge0\) when
+\((q,u)\) is sufficiently close to \((t,w)\). This follows
 by compactness on bounded times and the joint limit of
 \(e^{-s}\gamma_q(s)\) at the end. Thus the change in argument
 differs from the limiting one by the difference of the principal
@@ -4455,9 +4526,15 @@ law are probability solutions of the same exterior equation inside
 the same convex hull. The former is carried by finitely many line
 segments, a set of area zero, while the latter has an area density.
 
-For $k=3$ and $Q_1=Q_2=0$, Colbrook \cite[(1)--(2)]{C} reported
-the same star and probability law, with the names of $X$ and $Y$
-interchanged. The example distinguishes
+For zero lower coefficients, Colbrook \cite[(1)--(2), \S\S1--5]{C}
+gives a proof of the full-sequence limit for $k=3$.
+Section~6 of \cite[p.~5]{C} also states the same law and $k$-armed support
+with center of degree $k$ for every $k\ge3$ along $n=kq$,
+with $X$ and $Y$ interchanged relative to our notation.
+Here the law holds along the full sequence for arbitrary fixed
+lower coefficients satisfying the degree bounds. The spectra also
+converge to the star in Hausdorff distance by Theorem~\ref{main}.
+The example distinguishes
 the universal inclusion of the leaves in $Z(Q)$ from the generic equality
 in \cite[Conjecture 1]{S}. Theorem~\ref{root:theorem} explains the
 distinction by the metric after cancellation.
@@ -4465,11 +4542,13 @@ distinction by the metric after cancellation.
 \subsection{The derivative-period locus in the quartic problem}
 Equation (26) of \cite{S} proposes a locus for a period of $\eta$.
 It is useful to record precisely what the jump theorem says about it.
-On an edge with unit tangent $T$,
+On an ordinary edge let $\gamma=b_i-b_j$ be the jump cycle of
+the two competing branches. Write $s$ for arclength, so $ds=|dt|$
+and $T=dt/ds$ is the unit tangent. Then
 \[
    \Re\int_\gamma\omega=0,\qquad
    \Re\left(T\int_\gamma\eta\right)=0,\qquad
-   a\left|\int_\gamma\eta\right|=2\pi\,\frac{d\mu_Q}{d|t|}.
+   a\left|\int_\gamma\eta\right|=2\pi\,\frac{d\mu_Q}{ds}.
 \]
 The tangent factor in the middle expression is essential. For example,
 rotate the three-arm star of Corollary~\ref{star} by $i$, so that
@@ -5340,8 +5419,10 @@ bound on \(R\) is available, the code also bounds the last two
 ratios by multiplying the corresponding powers by \(1/Y\).
 
 \paragraph{The tested expression.}
-Use the row bound for \(U\), reduced to \(.823\) in the first
-row on boxes with \(p_{\rm high}\le1.05\). Start with \(V=1.45\)
+For \(k=5\), bound \(U\) by \(.823\) on boxes with
+\(p_{\rm high}\le1.05\) and by \(.837\) on every other box,
+including those straddling \(1.05\). For all other orders use
+the row bound. Start with \(V=1.45\)
 and when \(p_{\rm low}>0\) use the minimum with
 \(\max(1,2\hpi(P-1)/p)\). In these upper estimates replacing
 \(\pi\) by \(\hpi=3.141593\) is valid by monotonicity in \(V\).
@@ -5431,18 +5512,22 @@ lower bound in the negative term. In particular
 \(\lambda_0>.46766\) as used in Lemma~\ref{high:box} and
 \eqref{high:final}.
 
-The target is \(2\pi\hsinc(\theta_0)\hsinc(2\theta_0)\).
-It increases with \(N\), since \(\hsinc\) decreases on \((0,\pi)\).
-For a lower bound evaluate at the first order of the row, taking
-\(3.1415926535\) for the lower bound on the prefactor's \(\pi\)
-and \(p_+\) for the upper bound in the arguments. Use
-\(1-t^2/6+t^4/120-t^6/5040\) below \(\hsinc t\) on this range.
+For a row starting at order \(k_0\) put \(x=3.1415926536/(k_0+1)\).
+Then \(0<\theta_0=\pi/N\le x\) and \(2x\le2\).
+The polynomial \(L(t)=1-t^2/6+t^4/120-t^6/5040\) is nonnegative
+and nonincreasing on \([0,2]\) and bounds \(\hsinc t\) from below
+there. Hence throughout the row the target satisfies
+\[
+ 2\pi\hsinc(\theta_0)\hsinc(2\theta_0)
+ \ge 2(3.1415926535)L(x)L(2x).
+\]
 The comparisons use the full rational enclosures before any of the
 six-place roundings in Table~\ref{high:totals}.
 Each comparison gives a strictly positive excess over \(0.02\)
 for the target minus the error bound. These computations establish
 the entries of Table~\ref{high:totals} and finish the verification.
 \endgroup
+\clearpage
 \begin{thebibliography}{STT}
 \bibitem[BR]{BR}
 T.~Bergkvist and H.~Rullg{\aa}rd,

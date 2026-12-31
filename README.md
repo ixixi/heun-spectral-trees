@@ -2,7 +2,7 @@
 
 This project proposes answers to the three problems in §§6–7, pp. 22–23 of Boris Shapiro’s [*Van Vleck spectra of high-order Heun operators: finite-band universality and exterior asymptotics*](https://doi.org/10.1007/s13324-026-01290-8), *Analysis and Mathematical Physics* **17**, article 6 (2027). All problem and equation numbers below follow that published edition.
 
-**Preprint, 31 December 2026 (s01).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
+**Preprint, 31 December 2026 (s02).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
 
@@ -10,7 +10,7 @@ The proposed answers below concern Heun operators of Fuchs index one and order $
 
 ## Problem 1. A positive mother body
 
-The normalized counting measures of the linear Van Vleck parameters converge weakly to a positive measure on a finite tree. Its logarithmic potential agrees with that of Shapiro’s averaged frozen Toeplitz measure on the unbounded component of the complement of the two supports. Every leaf is a root of $Q$. A root can also be a branch point, as at the center of the $k$-armed star for $Q(z)=z^{k+1}-z$. [Colbrook](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/1032-heun-star-counterexample/aim1032.pdf) reported the three-arm case with $k=3$ and $Q_1=Q_2=0$.
+The normalized counting measures of the linear Van Vleck parameters converge weakly to a positive measure on a finite tree. Its logarithmic potential agrees with that of Shapiro’s averaged frozen Toeplitz measure on the unbounded component of the complement of the two supports. Every leaf is a root of $Q$. A root can also be a branch point, as at the center of the $k$-armed star for $Q(z)=z^{k+1}-z$. [Colbrook](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/1032-heun-star-counterexample/aim1032.pdf) gives the full-sequence limit for $k=3$ with zero lower coefficients. Section 6 of that manuscript (p. 5) also states the same star and probability law for all $k\ge3$ along $n=kq$, again with zero lower coefficients. Here the result holds along the full sequence for every $k\ge3$ and arbitrary fixed lower coefficients satisfying the degree bounds.
 
 ## Problem 2. Convergence and support
 

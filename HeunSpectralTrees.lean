@@ -2565,6 +2565,9 @@ import HeunSpectralTrees.Main.ArmChart
 import HeunSpectralTrees.Main.RayNonzero
 import HeunSpectralTrees.Selection.BarrierDimension
 import HeunSpectralTrees.Selection.GlueGap
+import HeunSpectralTrees.Selection.GlueTip
+import HeunSpectralTrees.Selection.GlueDevelop
+import HeunSpectralTrees.Selection.GlueTransition
 import HeunSpectralTrees.Selection.GlueVector
 import HeunSpectralTrees.Selection.RankCentres
 import HeunSpectralTrees.Finite.HighSeamValues
@@ -2576,7 +2579,6 @@ import HeunSpectralTrees.Periods.ConeSample
 import HeunSpectralTrees.Periods.TipBridgePeriod
 import HeunSpectralTrees.Main.RayGrowth
 import HeunSpectralTrees.Selection.GlueSeam
-import HeunSpectralTrees.Selection.GlueTip
 import HeunSpectralTrees.Selection.RankRestriction
 import HeunSpectralTrees.Finite.HighSeamEnds
 import HeunSpectralTrees.LowContact.Matched
@@ -2588,7 +2590,6 @@ import HeunSpectralTrees.Periods.CycleFour
 import HeunSpectralTrees.Periods.History
 import HeunSpectralTrees.Main.RayFar
 import HeunSpectralTrees.Selection.BarrierActions
-import HeunSpectralTrees.Selection.GlueDevelop
 import HeunSpectralTrees.Selection.GluePair
 import HeunSpectralTrees.Selection.RankDifference
 import HeunSpectralTrees.Finite.HighBounded
