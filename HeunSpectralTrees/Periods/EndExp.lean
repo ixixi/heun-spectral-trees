@@ -51,7 +51,7 @@ theorem end_regular_primitive (hk : 0 < k) (hQ : Q.Monic) {P : ℂ → ℂ} {r :
 theorem ray_end_exp (hγ : Geometry.IsShortestRay k Q t γ)
     (hk : 0 < k) (hd : Q.natDegree = k+1) (hQ : Q.Monic)
     (hm : ∀ z, Q.rootMultiplicity z < k) :
-    ∀ᶠ s in atTop, Complex.exp (-((s:ℂ)+endAction k Q (γ s)⁻¹ t)) =
+    ∀ᶠ (s : ℝ) in atTop, Complex.exp (-((s:ℂ)+endAction k Q (γ s)⁻¹ t)) =
       Geometry.terminalCoefficient γ := by
   obtain ⟨r,P,hr,h₀,hp⟩ := Geometry.normalized_primitive k hQ t
   have ha : AnalyticAt ℂ P 0 := Complex.analyticAt_iff_eventually_differentiableAt.mpr

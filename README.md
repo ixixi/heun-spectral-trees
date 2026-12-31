@@ -2,7 +2,7 @@
 
 This project proposes answers to the three problems in §§6–7, pp. 22–23 of Boris Shapiro’s [*Van Vleck spectra of high-order Heun operators: finite-band universality and exterior asymptotics*](https://doi.org/10.1007/s13324-026-01290-8), *Analysis and Mathematical Physics* **17**, article 6 (2027). All problem and equation numbers below follow that published edition.
 
-**Working draft (s01), 31 December 2026.** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The finite arithmetic checks have been reproduced. Proof verification and Lean formalization are in progress. The manuscript awaits independent review.
+**Preprint, 31 December 2026 (s01).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
 
@@ -33,6 +33,19 @@ $$
 
 The auxiliary probability may depend on $t$. Without the admissibility condition, even positive measures in the convex hull of the roots can share the same exterior transform.
 
+## Reading and checking the Lean proofs
+
+The [main theorems](HeunSpectralTrees/Main/ThreeProblems.lean) are `spectral_tree`, `connected_exterior` and `periods_on_tree` in the namespace `HeunSpectralTrees`. For the two branches and the signed density see [`spectral_jump`](HeunSpectralTrees/Main/ExteriorBranch.lean). The [quartic case and star family](HeunSpectralTrees/Main/Quartic.lean) give `quartic_characterization`, `star_selection` and `vertical_jump`.
+
+The project uses Lean 4.35.0 and [mathlib at commit 56a0058](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679). From the project root, with the pinned dependencies available, run
+
+~~~sh
+lake build HeunSpectralTrees
+lake env lean checks/Verify.lean
+~~~
+
+The first command builds the library. The second loads it and prints the types, definitions or proofs, and axiom dependencies listed in [the verification file](checks/Verify.lean). On systems with limited memory, the checks can be split into batches of a few hundred declarations. Keep the initial import and all three commands for each declaration.
+
 ## Reproducing the finite comparisons
 
 Use Python 3.10 or later and a C++17 compiler with signed 128-bit integer support. Keep assertions enabled in both languages. From the project root, enter [the certificate directory](certificate/) and run both scripts.
@@ -43,4 +56,12 @@ python3 -B lowcheck.py
 python3 -B verify.py
 ~~~
 
-The first script checks orders three and four. The second checks higher-order bounds used in Appendix A. The draft gives alternative proofs of several bounds, including the angular averages and mass estimates. Their Lean sources are in [Phase](HeunSpectralTrees/Phase/) and [Spatial](HeunSpectralTrees/Spatial/). The analytic reductions, the finite comparisons and their connections to the main theorems remain under examination.
+The first script checks orders three and four. The second checks higher-order bounds used in Appendix A. The paper gives alternative proofs of several bounds, including the angular averages and mass estimates. Their Lean sources are in [Phase](HeunSpectralTrees/Phase/) and [Spatial](HeunSpectralTrees/Spatial/). The four-variable comparison has a separate Lean verification using 1,114 subboxes, 211,357 leaves and 422,708 nodes. Each leaf inequality is recomputed in Lean. [HighOrientation.lean](HeunSpectralTrees/Finite/HighOrientation.lean) connects the bounds to the required orientation for orders at least five.
+
+To compare the subdivision files with the outputs of both C++ search programs and regenerate the corresponding Lean source for comparison, run the following from the project root with `g++` available.
+
+~~~sh
+python3 -B certificate/check_lean_plans.py --cpp
+~~~
+
+Omit `--cpp` to check the generated source using the supplied subdivisions. Either command checks reproducibility. The mathematical verification requires Lean.

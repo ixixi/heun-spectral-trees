@@ -37,7 +37,7 @@ theorem phase_lip (a b : ℝ) :
     push_cast
     ring
   rw [dist_eq_norm,h,norm_mul,phaseFactor_norm,one_mul,abs_sub_comm,← Real.norm_eq_abs]
-  exact Complex.norm_exp_I_mul_ofReal_sub_one_le
+  exact Real.norm_exp_I_mul_ofReal_sub_one_le
 
 theorem angle_limit {d : Fin (k+1) → ℝ}
     (hw : ∀ i, Tendsto (Phase.width x i) L (𝓝 (d i)))

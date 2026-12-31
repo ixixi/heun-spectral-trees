@@ -39,7 +39,8 @@ theorem bypass_forward_pair (k : ℕ) (j : ℤ) (A B : ℂ) :
     let w := rephase k (j+1) A
     (rephase k j A,rephase k (j+1) (bypass k true A B)) =
       (phase k 2*w,v+(1-phase k 2)*w) := by
-  simp only [bypass,ite_true,rephase_next,rephase]
+  simp only [bypass,ite_true,rephase_next]
+  unfold rephase
   have hn := phase_ne k 2
   ext1 <;> field_simp
   ring
@@ -49,7 +50,8 @@ theorem bypass_inverse_pair (k : ℕ) (j : ℤ) (A B : ℂ) :
     let w := rephase k (j+1) B
     (rephase k j (bypass k false A B),rephase k (j+1) A) =
       ((1-(phase k 2)⁻¹)*v+w,(phase k 2)⁻¹*v) := by
-  simp only [bypass,Bool.false_eq_true,ite_false,rephase_next,rephase]
+  simp only [bypass,Bool.false_eq_true,ite_false,rephase_next]
+  unfold rephase
   ext1 <;> ring
 
 end

@@ -34,7 +34,7 @@ theorem outer_pos (n : ℕ) : 0 < outer n := by unfold outer; positivity
 theorem inner_pos (n : ℕ) : 0 < innerRadius n := inv_pos.mpr (outer_pos n)
 
 theorem outer_limit : Tendsto outer atTop atTop :=
-  tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop
+  tendsto_atTop_mono (fun _ => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
 
 theorem inner_limit : Tendsto innerRadius atTop (𝓝 0) :=
   tendsto_inv_atTop_zero.comp outer_limit

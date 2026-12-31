@@ -31,7 +31,7 @@ theorem centre_scaling {γ : ℝ → ℂ} {f : Marked k → ℂ}
   rw [hX] at h
   exact h
 
-theorem projective_rank [Fintype {γ // RayAt p γ}] (hk : 0 < k)
+theorem projective_rank (hk : 0 < k)
     (hm : ∀ z, (rootPolynomial p.1).rootMultiplicity z < k)
     (ht : (rootPolynomial p.1).eval p.2 ≠ 0)
     (he : Function.Surjective e) (hX : p.1 = X ∘ e) :
@@ -49,6 +49,8 @@ theorem projective_rank [Fintype {γ // RayAt p γ}] (hk : 0 < k)
       ∀ i, fderiv ℂ (actionDifferences A i) X (fun j ↦ X j - p.2) = 0 ∧
         ∀ l : κ, ∀ y : {j // j ≠ i} → ℂ, ∃ v : κ → ℂ, v l = 0 ∧
           fderiv ℂ (actionDifferences A i) X v = y := by
+  have : Finite {γ // RayAt p γ} := (shortestRay_count hk (natDegree_rootPolynomial p.1)
+    (monic_rootPolynomial p.1) hm ht).2.1
   obtain ⟨F,ha,h₀,hd,hmax,hnear⟩ := variation_envelope hk hm ht
   have hc (γ) := (centres_chain hX (ha γ)).1
   have hscale (γ : {γ // RayAt p γ}) := centre_scaling γ.property hk hm hX (ha γ) (hnear γ)

@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Proposed answers to Problems 1--3 of Boris Shapiro
   on Van Vleck spectra of high-order Heun operators},
   pdfauthor={YURI ODAGIRI},
-  pdfsubject={Preprint, 31 December 2026. Working draft (s01)}}
+  pdfsubject={Preprint, 31 December 2026 (s01)}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -40,10 +40,10 @@
 \maketitle
 \begin{center}
 \begin{minipage}{0.9\linewidth}
-\small\textbf{Working draft (s01).}
-The finite arithmetic checks have been reproduced.
-Proof verification and Lean formalization are in progress. The manuscript
-awaits independent review.
+\small\centering
+This preprint has not been peer reviewed. The accompanying files
+include the Lean proofs and the arithmetic certificates for the
+computer-assisted estimates.
 \end{minipage}
 \end{center}
 \begin{abstract}
@@ -64,7 +64,7 @@ limit before using computer-assisted estimates to exclude cycles.
 
 The proposed formula for the exterior Cauchy transform is a relative
 period. Switching between shortest rays gives a jump equal to the
-negative derivative of a WKB action period. For quartic $Q$, Shapiro's
+negative derivative of a WKB action period. For quartic $Q$ with noncollinear roots, Shapiro's
 third-order equation singles out the proposed limit among compactly
 supported finite positive measures that admit an auxiliary probability
 at each support point outside the roots of $Q$.
@@ -200,7 +200,7 @@ the pointwise test \eqref{aux} recover the whole support.
 \end{theorem}
 
 Admissibility confines all candidates to one tree
-(Proposition~\ref{test}). For quartic $Q$ the planar law following
+(Proposition~\ref{test}). For a quartic with noncollinear roots, the planar law following
 \eqref{moment2} also has a transform satisfying \cite[(25)]{S} near
 infinity. With the appropriate winding at the end, $\Pi/(2\pi i)$ gives
 the limiting fraction of Stieltjes zeros between the rays
@@ -650,6 +650,45 @@ up to and just beyond the terminal level. For small perturbations the
 crossing remains transverse on the normalized sheet. The length is
 $L+\Re A_i$, and the terminal angle is $-\Im A_i\bmod 2\pi$.
 
+Here is how the continuation fixes an integral relative class
+throughout a neighborhood. Take a sequence of samples along the
+base ray at fixed positive times, ending at a large time \(R\).
+Continue the first by keeping its cone coordinate \(U\) fixed.
+With \(\kappa=1+a\), normalize \(U\) at the current mark \(s\) by \(U(s)=0\) and
+\(\kappa^k U U_z^k=y^k\). On the chosen lift,
+\[
+ D=\frac{U y}{\kappa U_z},\qquad D^k=U^{k+1},\qquad d_zD=y\,dz .
+\]
+The last identity follows by differentiating the preceding one
+off the tip, and \(D\) tends to zero at the tip. Its value at the
+first sample stays fixed since it is continuous with fixed nonzero
+\(k\)-th power. In each subsequent regular chart, continue the next
+sample by fixing its flat displacement from the previous one.
+The implicit function theorem applies at every sample. The
+primitive differences telescope, since at an intermediate sample
+the two primitives have the same derivative on the same sheet.
+This compares the continued samples with the transport in
+Section~\ref{sec:band} while keeping the interior of the
+base path fixed.
+
+For clarity, let \(g\) denote the last continued sample,
+\(z_0\) its base value, and \(p_s\) the end factor of the
+differential for the new mark \(s\). Put
+\[
+ P_s(w)=\int_0^w (p_s(u)-1)\,\frac{du}{u},\qquad
+ V_s(z)=\log(z/z_0)-P_s(1/z).
+\]
+The integral to \(z_0\) is \(R-V_s(g)+V_s(z_0)\). Adding the
+regularized tail \(\log(1/z_0)+P_s(1/z_0)\) gives
+\[
+ \exp(-A_i)=e^{-R} g\exp(-P_s(1/g)).
+\]
+This is the terminal coefficient of the continued ray.
+The two logarithms therefore differ by a single constant
+in \(2\pi i\mathbb Z\) on a connected neighborhood.
+In particular \(-\partial_s A_i\) is given by a single transported
+relative integral even where this branch ceases to minimize.
+
 To see that the list is exhaustive, identify the moving tip by
 translation locally and the high level by the end coordinate, using
 smooth interpolations converging in $C^1$ to the identity. Off small
@@ -730,8 +769,66 @@ for bounded roots.
 
 \subsection{An energy identity with complex weights}
 We must separate derivatives on a \emph{fixed} $Q$ slice, where
-independence of periods in all variables would not suffice. Let
-$\phi_i$ be the departure angles in the flat cone of angle
+independence of periods in all variables would not suffice. First we establish
+a separate independence fact involving the roots.
+
+\begin{lemma}\label{ray-rows}
+For any collection of distinct minimizing rays \(z_i(s)\) from
+a nonroot \(t\), the vectors
+\[
+ \left(\int_0^\infty\frac{ds}{z_i(s)-x_j}\right)_{1\le j\le r}
+\]
+are linearly independent over \(\C\), where \(x_j\) are the
+distinct roots of \(Q\).
+\end{lemma}
+\begin{proof}
+Translate \(t\) to zero, write \(m_j\) for the multiplicities
+of \(x_j\), and let \(c_i\) be the coefficients of a linear
+relation among the rows. Write
+\(y_i\) for the branch on ray \(i\), so that \(y_i\,dz=ds\) in
+arclength. Off the rays put
+\[
+ F(w)=\sum_i c_i\int_i\frac{y_i(z)}{z-w}\,dz .
+\]
+This is holomorphic there. Indeed a finite portion is separated
+from any compact set of such \(w\), and the tail converges locally
+uniformly since \(|z(s)|\) grows like \(e^s\). The assumed row relation gives \(F(x_j)=0\).
+
+Integrate \(d(zy_i/(z-w))\) along each ray. The primitive tends to
+zero at both ends since \(y_i=O(|z|^a)\) at zero and \(zy_i\to1\)
+at infinity. By logarithmic differentiation,
+\[
+ z y_i'=a y_i\left(1-\sum_j\frac{m_j z}{z-x_j}\right).
+\]
+Multiplying the integrated identities by \(c_i\), summing and using
+partial fractions gives, away from the rays and roots,
+\[
+ wF'(w)=aF(w)-a\sum_j m_j\frac{w F(w)-x_j F(x_j)}{w-x_j}.
+\]
+Consequently \(F(w)^k Q(w)/w\) has zero derivative. This function
+extends holomorphically through every \(x_j\) in its sector, where
+its value is zero. Every sector contains a root by \eqref{gaps}.
+Thus \(F\) vanishes off the rays.
+
+Finally \(F\) is locally integrable in the plane. The tail estimate
+is unchanged on a bounded disk after increasing the cutoff, while on
+a finite portion this follows by Fubini from the local integrability
+of \(1/w\). As the rays have area zero, \(F\) is zero as a distribution.
+Yet \(\partial_{\bar w}F=-\pi\sum_i c_i\,ds_i\), by the Cauchy
+kernel identity tested against compactly supported smooth functions.
+For instance on a compact set of test points \(w\), choose a root
+\(\xi\). The triangle inequality gives
+\[
+ \frac{1}{|w-X|}\le
+ \frac{1+|w-\xi|/|w-X|}{|X-\xi|}.
+\]
+The numerator has bounded integral over that compact set uniformly
+in \(X\), and \(1/|z_i(s)-\xi|\) is integrable in \(s\).
+An interior point of each ray has a disk meeting no other ray, so
+testing there forces \(c_i=0\). This proves the row independence.
+\end{proof}
+
+Let $\phi_i$ be the departure angles in the flat cone of angle
 $L_0=2\pi(1+a)$, and $\theta_i$ the terminal angles. Define
 \[
  G(x)=\frac{\cos(x-L_0/2)}{2\sin(L_0/2)}\quad(0\le x\le L_0),
@@ -753,70 +850,134 @@ The expression depends only on the weights, the departure gaps and
 the cyclic order.
 \end{lemma}
 \begin{proof}
-With $z_i(s)$ the minimizing rays, define the complex potential
+Put \(\kappa=1+a\) and let \(z_i(s)\) be the rays in
+arclength. In this proof \(\xi_j\) runs over all roots with
+multiplicity. Define
 \[
- u(z)=\frac1{2\pi}\int_0^\infty
-                 \sum_i c_i\log|z-z_i(s)|\,ds.
+ \begin{aligned}
+ F(z)&=\sum_i c_i\int_0^\infty\frac{ds}{z-z_i(s)},&
+ b(z)&=a\left(\frac{1}{z-t}-\frac{Q'(z)}{Q(z)}\right),\\
+ D(z)&=a\left(\sum_j\frac{F(\xi_j)}{z-\xi_j}
+                   -\frac{F(t)}{z-t}\right),&
+ h(z)&=\left|\frac{Q(z)}{z-t}\right|^{2a}.
+ \end{aligned}
 \]
-At infinity $z_i(s)=\exp(s+H_Q+i\theta_i)+O(1)$, so the common
-logarithm cancels. At $t$, the measure of each initial segment in
-a Euclidean disk of radius $r$ is $O(r^{1+a})$. Differentiating gives
+The value \(F(t)=-\sum c_i C_i/a\) is zero by hypothesis.
+It exists since \(|z_i(s)-t|\asymp s^{1/\kappa}\) at departure.
+Some \(F(\xi_j)\ne0\) by Lemma~\ref{ray-rows}, so \(D\) has a
+nonzero residue even after repeated roots are grouped together.
+
+Along a ray write \(Y_i=1/z_i'\). Then \(dY_i/ds=b(z_i)\).
+The endpoint values of \(Y_i\) are both zero and those of
+\(z_iY_i\) are zero and one. Integrate their derivatives and
+take the weighted sums. Since \(\sum c_i=0\), we obtain
 \[
- 2\partial_z u(t)=-\frac1{2\pi}\sum_i c_i\int_0^\infty
-          \frac{ds}{z_i(s)-t}=-\frac1{2\pi a}\sum_i c_i C_i=0 .
+ \sum_j F(\xi_j)=F(t)=0,\qquad
+ \sum_j\xi_j F(\xi_j)=tF(t)=0 .
 \]
-For justification, in a local ordinary conformal coordinate the rays
-are straight radial arcs with density proportional to radius to
-power $a$. The log difference on the disk of radius $2|z-t|$ is
-$O(|z-t|^{1+a})$ after scaling, by uniform integrability of the
-one-dimensional logarithm. Outside the disk the derivative is
-dominated by a constant times the inverse radius.
+Thus \(D\) is regular at \(t\) and \(D(z)=O(|z|^{-3})\) at infinity.
 
-In flat coordinates $w$, the distributional Laplacian is arclength
-on the rays weighted by $c_i$. Across a ray pointing right, $u$ differs
-from $c_i\max(\Im w,0)$ by a harmonic function after centering the
-chart on the ray. Hence $p=2\partial_w u$ is holomorphic on the open
-sectors with jump $p_+-p_-=-ic_i$, left minus right. Although $p$
-changes by a unit factor under a change of flat frame, $\bar p\,dp$
-is invariant.
-
-At the moving tip write $(r,\phi)$ for flat polar coordinates.
-The bounded difference $u-r f(\phi)$ extends harmonically in the
-ordinary coordinate $r^{1/(1+a)}e^{i\phi/(1+a)}$, because the ray
-sources cancel. Its holomorphic linear term vanishes by the derivative
-at $t$, and its antiholomorphic terms are killed by $\partial_w$.
-Thus along the left of the ray in its own frame
+On the punctured plane, omitting \(t\) and the roots, we claim
+the distributional identity
 \[
- p_{i,+}(0)=f(\phi_i)-i f'_+(\phi_i).
+ \partial_z F=bF+D-\pi\sum_i c_i\,
+                \frac{\overline{z_i'}}{z_i'}\,ds_i ,
 \]
-The error in $p$ and its angular derivative is $O(r^{2/(1+a)-1})$
-within each sector, since $rf$ is affine there. At a leading root
-of multiplicity $m$ the potential is ordinarily harmonic, giving
-$p=O(r^{1/(1-ma)-1})$ and the same bound for its angular derivative.
-
-In the end $u-g(\theta)$ is bounded harmonic. To check boundedness,
-replace $z$ and the high part of the rays by their exponential
-coordinates. The logarithms of the moduli of the difference quotients
-of the inverse coordinate are $O(e^{-h-s})$ by its Laurent series.
-After cancellation the model integrals are bounded by the integral
-of $|\log|1-e^{-|x|+i\psi}||$ over the real line, uniformly in $\psi$
-by the bounds $1-e^{-|x|}$ and $1+e^{-|x|}$. The compact initial
-parts are bounded by cancellation as well. Fourier expansion on
-the cylinder gives exponentially decaying derivatives of the harmonic
-remainder. Hence $p_{i,+}(\infty)=-i g'_+(\theta_i)$.
-
-Apply Stokes' formula to $\bar p\,dp$ in the truncated sectors with
-small tip disks removed. The circular and high-level contributions
-vanish by these estimates. The left bank is traversed outwards, and
-$dp$ agrees across a seam. We obtain
+where \(ds_i\) denotes the pushforward of \(ds\) along the ray.
+Indeed, for \(K_i=(z-z_i(s))^{-1}\) we have
 \[
- 2\int |p'(w)|^2\,dA_w
-     =\Re\sum_i\bar c_i\big[p_{i,+}(\infty)-p_{i,+}(0)\big].
+ \partial_s K_i=-z_i'\partial_z K_i
+                 -\pi\overline{z_i'}\,\delta_{z_i(s)}
 \]
-Zero energy would make $p$ parallel in each sector and hence zero
-there, since each sector contains a positive-curvature tip. This
-contradicts a nonzero jump. Finally the $g'_+(\theta_i)$ are cumulative
-sums of the $c_i$ up to a common additive constant which cancels.
+by the Cauchy kernel identity. Multiply by \(Y_i\) and integrate
+by parts in \(s\). The endpoint terms vanish as above. The
+term \(b(z_i)K_i\) gives \(bF+D\) by partial fractions.
+The integrals against compactly supported tests are justified by
+the same bounds as in Lemma~\ref{ray-rows}, using also
+\(\int_0^1 |z_i(s)-t|^{-1}ds<\infty\).
+
+Take a nonnegative smooth cutoff \(\chi\) supported in this
+punctured plane. Since \(M=h\overline D\) satisfies
+\(\partial_z M=-bM\), testing against \(M\chi\) gives
+\[
+ \int_{\C}h|D|^2\chi\,dA+\int_{\C}FM\partial_z\chi\,dA
+ =\pi\sum_i c_i\int_0^\infty
+          \overline{(z_i')^2D(z_i)}\,\chi(z_i)\,ds .
+\]
+Here \(h(z_i)=|z_i'|^2\). The line integrals converge absolutely
+without cutoff. Near \(t\) the integrand is \(O(s^{-2a/\kappa})\),
+and at the other end it is \(O(e^{-s})\).
+
+For clarity, take products of cutoffs changing on annuli of scale
+\(r\) about the punctures and of scale \(R\) about \(t\) at the
+outer end. Each gradient is bounded by a constant divided by its
+scale. Send \(r\) to zero and \(R\) to infinity. For a test
+\(\psi\) supported on a disk of radius \(u\) about \(x\), with
+\(|\psi|\le B/u^2\), one has
+\[
+ \int\frac{|\psi(z)|}{|z-X|}\,dA(z)
+ \le\frac{C B}{\max(u,|X-x|)}.
+\]
+For \(|X-x|\le 2u\) integrate on the disk of radius \(3u\)
+about \(X\). Otherwise use \(|z-X|\ge |X-x|/2\). At \(x=t\)
+the test \(M\partial_z\chi\) on the inner annulus has this bound
+with \(B=O(r^{1-2a})\), since \(D(t)\) is finite. At a root
+of multiplicity \(m\) one has \(B=O(r^{2ma})\). At the outer
+end \(B=O(1)\) since \(M=O(1/R)\). In all three cases integrate
+the displayed estimate in \(s\) with \(X=z_i(s)\). The dominating
+function \(C'/|z_i(s)-x|\) is integrable and each contribution
+tends to zero, using \(k\ge3\). Hence the cutoff error vanishes.
+The first integral is bounded below by a positive constant on a
+fixed disk where \(D\ne0\). We conclude that
+\[
+ 0<\Re\sum_i\bar c_i\int_0^\infty(z_i')^2D(z_i)\,ds.
+\]
+
+On each side of an open ray the function \(P=z_i' F/(2\pi)\)
+has a trace, with \(P_+-P_-=-ic_i\), left minus right.
+Indeed extend the factor \(z_i'\) locally as a branch \(V\) of
+\((Q/(z-t))^a\). Off the ray, \((VF)'=VD\), which supplies
+holomorphic extensions from both sides. To compute the difference
+at \(s=s_0\), approach along the normals
+\(z_i(s_0)\pm i\epsilon z_i'(s_0)\). Away from \(s_0\) the
+difference tends to zero by dominated convergence. In a small
+interval substitute \(s=s_0+\epsilon v\). The difference of the
+two kernels, including \(z_i'(s_0)\,ds\), tends to
+\(-2i\,dv/(1+v^2)\) and is bounded by \(C\,dv/(1+v^2)\)
+by the first-order expansion of the regular arc. This gives
+the stated jump. On either side \(dP/ds=(z_i')^2D(z_i)/(2\pi)\).
+Write \(p_i,q_i\) for the initial and terminal limits of \(P_+\),
+which exist by absolute integrability. The last strict inequality
+is \(0<\Re\sum_i\bar c_i(q_i-p_i)\).
+
+For successive rays \(i,j\) in positive order, let
+\(\Delta\phi_{ij}\) denote the positive departure gap. Then
+\[
+ p_j+ic_j=e^{i\Delta\phi_{ij}}p_i,\qquad q_j+ic_j=q_i .
+\]
+To verify these relations, intersect the rays with small and large
+circles centered at \(t\). Each intersection is unique and
+transverse near the appropriate end by the radial asymptotics.
+Continue \(V\) from \(z_i'\) along the intervening circular arc.
+The variation of \(VF\) tends uniformly to zero since
+\(|z-t||VD|\) is \(O(|z-t|^{1-a})\) at \(t\) and \(O(1/|z|)\)
+at infinity. If the ordinary initial gap is \(\delta\),
+the continued \(V\) has limiting ratio \(e^{-ia\delta}\) to
+its starting value, whereas the two outward velocities have
+limiting ratio \(e^{i\delta}\) at equal radius. Their quotient
+gives \(e^{i\kappa\delta}=e^{i\Delta\phi_{ij}}\). At infinity
+\(V\sim z\) on the outgoing branch, giving the second relation.
+
+For \(0\le u<L_0\) write
+\[
+ K(u)=G(u)-iG'_+(u)=e^{iu}\frac{-i}{1-e^{iL_0}} .
+\]
+Its jump at zero is \(-i\). Therefore \(f(\phi_i)-i f'_+(\phi_i)\)
+satisfies the initial relations, and these determine \(p_i\)
+uniquely since a homogeneous solution is multiplied by
+\(e^{iL_0}\ne1\) in one turn. The terminal relations determine
+\(q_i=-i g'_+(\theta_i)\) up to a common constant, which cancels
+against the neutral weights. This proves \eqref{positive}.
 \end{proof}
 
 \begin{corollary}\label{separation}
@@ -1038,57 +1199,38 @@ The variation on a vector \(v\) is the integral on the lifted ray of
  \rho_v=a y\sum_{j=1}^r\frac{m_j v_j}{z-x_j}\,dz,\qquad
  y^k=z/\prod_j(z-x_j)^{m_j}.
 \]
-The initial point and the logarithmic subtraction are fixed. The
-derivative is integrable there and at infinity, by the endpoint charts
-of \S\ref{sec:band}. In particular
-\(\rho_x=-d(zy)\) has integral \(-1\) on each ray. Their differences
-annihilate the scaling direction.
+Here is a check with moving charts. Let \(z=\gamma(s)\) be the
+base ray in arclength and let \(U(x,z)\) be a regular coordinate or
+the initial cone coordinate. In the two cases, respectively,
+\[
+  cU^m U_z^k=z/Q(z),\qquad (c,m)=(1,0)
+                    \quad\text{or}\quad ((1+a)^k,1).
+\]
+Write \(u(s)=U(x,\gamma(s))\), \(M=u'\), and
+\(D=(\partial_v U)(x,\gamma(s))\) with the point held fixed.
+Then \(cu^m M^k=1\), and logarithmic differentiation in \(s\)
+and in the parameters gives
+\[
+ k(D/M)'=mD/u+k(\partial_v U_z)/U_z
+           =\sum_j\frac{m_j v_j}{\gamma(s)-x_j}.
+\]
+Omit the first term when \(m=0\). At the tip \(D/M\to0\)
+since \(D\) is bounded and \(M^{-1}\to0\). In a regular chart
+\(M\) is constant. At a moving subdivision point of velocity \(V\)
+the total variation of the coordinate divided by \(M\) is
+\(D/M+V/\gamma'\). The coordinate increments of a continued
+unit-speed arc are fixed, hence these identities telescope with
+the same \(V/\gamma'\) at each joint. On the end the normalized
+primitive is \(\log z+O(1/z)\), with variation at fixed \(z\)
+of order \(O(1/z)\) by the reciprocal chart in \S\ref{sec:band}.
+Thus no endpoint term remains in the integral of \(\rho_v\).
+In particular \(\rho_x=-d(zy)\) has integral \(-1\) on each ray,
+so the action differences annihilate the scaling direction.
 
-In fact the \(dA_i\) themselves are independent before taking
-the quotient. Suppose \(\sum_i c_i\,dA_i=0\). Write
-\(y_i\) for the branch on ray \(i\), so that \(y_i\,dz=ds\) in
-arclength. Off the rays put
-\[
- F(w)=\sum_i c_i\int_i\frac{y_i(z)}{z-w}\,dz .
-\]
-This is holomorphic there. Indeed a finite portion is separated
-from any compact set of such \(w\), and the tail converges locally
-uniformly since \(|z(s)|\) grows like \(e^s\). Variation in the
-\(j\)-th coordinate gives \(F(x_j)=0\).
-
-Integrate \(d(zy_i/(z-w))\) along each ray. The primitive tends to
-zero at both ends since \(y_i=O(|z|^a)\) at zero and \(zy_i\to1\)
-at infinity. By logarithmic differentiation,
-\[
- z y_i'=a y_i\left(1-\sum_j\frac{m_j z}{z-x_j}\right).
-\]
-Multiplying the integrated identities by \(c_i\), summing and using
-partial fractions gives, away from the rays and roots,
-\[
- wF'(w)=aF(w)-a\sum_j m_j\frac{w F(w)-x_j F(x_j)}{w-x_j}.
-\]
-Consequently \(F(w)^k Q(w)/w\) has zero derivative. This function
-extends holomorphically through every \(x_j\) in its sector, where
-its value is zero. Every sector contains a root by \eqref{gaps}.
-Thus \(F\) vanishes off the rays.
-
-Finally \(F\) is locally integrable in the plane. The tail estimate
-is unchanged on a bounded disk after increasing the cutoff, while on
-a finite portion this follows by Fubini from the local integrability
-of \(1/w\). As the rays have area zero, \(F\) is zero as a distribution.
-Yet \(\partial_{\bar w}F=-\pi\sum_i c_i\,ds_i\), by the Cauchy
-kernel identity tested against compactly supported smooth functions.
-For instance on a compact set of test points \(w\), choose a root
-\(\xi\). The triangle inequality gives
-\[
- \frac{1}{|w-X|}\le
- \frac{1+|w-\xi|/|w-X|}{|X-\xi|}.
-\]
-The numerator has bounded integral over that compact set uniformly
-in \(X\), and \(1/|z_i(s)-\xi|\) is integrable in \(s\).
-An interior point of each ray has a disk meeting no other ray, so
-testing there forces \(c_i=0\). This proves the independence, including
-on the quotient by common scaling.
+By Lemma~\ref{ray-rows} the row vectors of integrals are
+independent. Multiplication of each column by \(a m_j\) preserves
+row independence, hence the \(dA_i\) are independent before taking
+the quotient. This gives the stated rank for the differences.
 \end{proof}
 
 In local holomorphic coordinate boxes the $d$ open regions of a unique
@@ -1097,35 +1239,57 @@ these differences. They are connected and their closures contain the
 common complex level manifold through the base configuration.
 
 \subsection{A minimum principle and a simplex of flat surfaces}
-First let all roots be simple. Work on the projective configuration
-space $\mathbb P^{N-1}\setminus\{P_0=0\}$ with
+First let all roots be simple. Set
 \[
- P_0=\prod_j x_j\prod_{i<j}(x_i-x_j),\quad D_0=\deg P_0,\quad
- J=H-\log\|x\|_2-\epsilon\log\frac{|P_0(x)|}{\|x\|_2^{D_0}},
- \qquad 0<\epsilon<1/D_0 .
+ P_0(x)=\prod_j x_j\prod_{i<j}(x_i-x_j),\quad D_0=\deg P_0,\qquad
+ B(x)=\|P_0(x)x\|_2\exp\big(-(D_0+1)H(x)\big).
 \]
-The scale-invariant function $J$ is bounded below and diverges on
-approach to the divisor. In fact normalize $\|x\|_2=1$ and choose an
-outgoing straight direction separated in argument from each $x_j$
-by at least $\pi/N$. On that ray $|z-x_j|\ge c_N(|z|+|x_j|)$.
-One root has modulus at least $N^{-1/2}$. Thus up to radius $2$ the
-metric density is at most $C_N |z|^{a-1}$, and beyond it is
-$|z|^{-1}+O_N(|z|^{-2})$. This trial path bounds $H$ below.
+Use \(B=0\) on the divisor \(P_0=0\). Off it, maximizing \(B\)
+is equivalent to minimizing
+\[
+ H(x)-\log\|x\|_2-\frac1{D_0+1}
+    \log\frac{|P_0(x)|}{\|x\|_2^{D_0}} .
+\]
+By the scaling law \(B\) is independent of the representative of
+each projective point. On \(\|x\|_\infty=1\), \(H\) is bounded
+below uniformly off the divisor. Indeed choose a direction separated
+from every \(x_j/|x_j|\) by a constant depending only on \(N\).
+Fix \(N+1\) distinct trial directions. A disk about each forbidden
+direction with radius one third of the minimum separation of the
+trial directions excludes at most one of them. On the chosen ray \(|z-x_j|\ge c_N(|z|+|x_j|)\).
+One root has modulus one. Thus up to radius \(2\) the metric
+density is at most \(C_N |z|^{a-1}\), and beyond it the density is
+\(|z|^{-1}+O_N(|z|^{-2})\). This trial path gives the lower bound.
+Consequently \(B\) extends continuously by zero on the normalized
+divisor.
 
 \begin{lemma}\label{full}
 The closure of every component of the simple-root one-ray locus
-contains a configuration with $N$ minimizing rays, called a full tie.
+contains a configuration with \(N\) minimizing rays, called a full tie.
 \end{lemma}
 \begin{proof}
-Minimize $J$ on the projective closure of the component off the
-divisor. At a minimum with $d$ rays, a local winning region lies
-in the component by the coordinate boxes above. The complex level
-manifold of all $d-1$ differences is locally in its closure. On this
-manifold $J$ in an affine chart is pluriharmonic minus
-$(1-\epsilon D_0)\log\|x\|_2$, using the holomorphic affine lift.
-The subtracted function is strictly plurisubharmonic by the
-Fubini--Study form. On a positive-dimensional complex manifold this restriction cannot
-have a local minimum, so $N-d=0$. The scaling fibers are connected.
+The component and its closure are invariant under common nonzero
+scaling because the scaling orbits are connected. Intersect its
+closure with \(\|x\|_\infty=1\). Compactness gives a maximum of
+\(B\) there, positive because the component has positive values.
+The maximizing configuration \(Y\) is off the divisor, and by
+scaling it maximizes \(B\) on the whole closure.
+
+Suppose \(d\) rays minimize at \(Y\). Use all \(d\) local actions
+as the first \(d\) coordinates in a holomorphic coordinate box,
+by the independence before taking the quotient proved in
+Lemma~\ref{rank}. A strict winning region meets the component.
+It is connected, so it belongs to that component. Its closure
+contains the local fiber with all \(d\) actions fixed at their
+values at \(Y\). On that fiber \(H\) is constant, hence
+\(W(x)=P_0(x)x\) has a local maximum of its Euclidean norm at
+\(Y\). The real part of
+\(\sum_j\overline{W_j(Y)}W_j(x)\) has a maximum there too,
+so is constant by the maximum principle. Equality in the norm
+bound forces \(W(x)=W(Y)\). Since
+\(P_0(W(x))=P_0(x)^{D_0+1}\ne0\), first \(P_0(x)\) and then
+\(x\) are locally constant on the fiber. Its dimension \(N-d\)
+is therefore zero.
 \end{proof}
 
 At a full tie every sector has one simple root and angle $2\pi/k$
@@ -1146,47 +1310,235 @@ the seams. The marked surface varies continuously in projective
 root coordinates.
 \end{lemma}
 \begin{proof}
-Double an original sector across its two geodesic boundaries and
-compactify its strip end by exponentiation. The resulting sphere
-has a reflection, apex angle $4\pi/k$ and two conjugate tips.
-Uniformize the sector by the upper half-plane with apex at zero,
-end at infinity and tip at $b$, $|b|=1$. The density is
+Fix one open sector \(U\), with apex zero, root \(q\), width \(L\)
+and boundary rays \(\gamma_0,\gamma_1\) in this counterclockwise
+order. We first identify its geometry by a single holomorphic
+coordinate, including at \(q\). Since the two rays run to infinity,
+every component of the complement of \(U\) is unbounded. Indeed
+points of any other sector can be joined to infinity inside that
+sector. This remains true in the inverse image under \(z=q+u^k\),
+by lifting paths to infinity away from \(q\). Thus holomorphic
+functions have primitives on both domains, by the Cauchy integral
+theorem. Choose the nonvanishing holomorphic factor
 \[
- \frac{L_j}{\pi}|w|^{2/k-1}|(w-b)(w-\bar b)|^{-1/k}.
+ B(z)^k=\frac{z(z-q)}{Q(z)}
 \]
-Indeed the log ratio extends harmonically on the double by the
-prescribed cone orders, and the circumference fixes the constant.
-The lengths from zero to $R$ and $-R$ differ by $o(1)$ as $R\to\infty$
-by equality of the seam lengths at equal heights and the common
-constant term of height in the end. If $\Re b\ne0$ their integrands
-differ with fixed strict sign on the positive radius. Hence $b=i$.
-The explicit double in \eqref{halfstrip} has exactly these cone
-orders, width and equal boundary lengths, so the uniqueness just
-proved identifies it with the sector.
-
-Glue the models by equal arclength from the common apex. The resulting
-surface has one cylindrical end, apex angle $2\pi(1+a)$ and $N$
-positive tips of angle $2\pi(1-a)$. Compactification and uniformization
-with apex zero and end infinity give the claimed polynomial metric
-by the same harmonic ratio argument. The coordinate $X$ is continuous
-on the glued surface, 1-Lipschitz along every path and equal to height
-up to an additive constant high in the end. It calibrates every seam.
-The direction bound excludes further shortest rays.
-
-For nearby widths, write $b_j=L_j^{\rm new}/L_j^{\rm old}$. On each
-half-sector the affine maps
+on \(U\), canceling at \(q\). On the covering domain take
+\(P'(u)=ku^{k-2}B(q+u^k)\), \(P(0)=0\). Rotation by any \(k\)-th
+root of unity multiplies \(P\) by that root to the power \(k-1\).
+Consequently \(P=u^{k-1}G(z)\) with \(G\) holomorphic on \(U\),
+including at \(q\), and
 \[
-         (X,Y)\longmapsto
-       \big(X+(b_j-1)Y\cot\alpha_0,\ b_jY\big)
+ (k-1)G+k(z-q)G'=kB,\qquad G(q)\ne0.
 \]
-respect all gluings and fix seam arclength. Their dilatations tend
-uniformly to one. The maps are quasiconformal across the regular
-straight seams by piecewise absolute continuity and extend across
-the isolated tips and end by removability. Normalize the uniformizations
-at the apex, end and one tip. Compactness of normalized quasiconformal
-sphere maps implies convergence to the identity. This gives continuity
-of the marked configuration, including the seam labels by separation
-in the cone chart.
+In particular \(\rho=|z-q|^{1-1/k}|G(z)|\) is the modulus of the
+primitive of the lifted flat differential with value zero at \(q\).
+
+Set \(D=(z-q)G/B\). In any regular flat chart \(F\) we have
+\(DF'=F+c\), since \(F'\) differs from \(B(z)/u\) by a constant
+root of unity. In particular \(|F+c|=\rho\). The functions extend
+from the sector side to each open seam by this formula. Taking
+\(F(\gamma_i(s))=s\) gives
+\[
+ \frac{D(\gamma_i(s))}{\gamma_i'(s)}=s+c_i
+\]
+for a constant \(c_i\) along each seam. At infinity continue the
+flat chart from the first seam across the strip, with the two
+boundaries at imaginary parts \(0,L\). Equal arclengths reach equal
+heights, so \(c_1-c_0=iL\). At the apex the same continuation
+gives values \(s,e^{2i\alpha_0}s\) in the cone of angle
+\(2\alpha_0\), so \(c_1=e^{-2i\alpha_0}c_0\). It follows that
+\[
+ c_0=-T_0,\quad c_1=-T_1,\qquad
+ T_0=\ell e^{i\alpha_0},\quad T_1=\ell e^{-i\alpha_0},\quad
+ \ell=\frac{L}{2\sin\alpha_0}.
+\]
+
+We claim that \(\rho\) vanishes only at \(q\). Its boundary values
+are \(|s-T_i|\) on the seams and \(\ell\) at the apex. Its closed
+sublevel sets in \(\overline U\) are compact since \(\rho\)
+tends to infinity in the end chart. At each point of a positive
+level \(r\), the interior strict sublevel \(\{\rho<r\}\cap U\)
+approaches the point and has just one local component there.
+Indeed in a flat chart this amounts to intersecting an open disk
+centered at the developed tip with a small disk about the point,
+and, at the boundary, with a half-plane or with the apex wedge.
+These intersections are convex, and moving toward the developed
+tip gives points of the strict sublevel. Here the wedge is convex
+even for \(k=2\).
+
+If there were a second zero, let \(r\) be the infimum of the maxima
+of \(\rho\) along paths in \(U\) joining it to \(q\). This is positive
+by isolation of \(q\). The two zeros lie in distinct components
+of the strict sublevel, since a path there has compact image.
+The closure of the component containing \(q\) and the closure of
+the remaining strict sublevel are disjoint by the local observation.
+They cover the closed sublevel, since every point of the level
+is approached from below. Disjoint open neighborhoods separating
+these compact sets still cover a slightly larger closed sublevel by
+compactness. This contradicts the definition of \(r\).
+Thus \(G\) never vanishes.
+
+Put \(\nu=k/(k-1)\). Using a logarithm, choose
+\[
+ \Phi(z)=(z-q)\big(G(z)/(-T_0)\big)^\nu,\qquad \Phi(0)=1,
+\]
+where the value at the apex means the limit in the cone chart.
+Indeed \(\Phi^{k-1}=(F+c)^k/(-T_0)^k\), and the cone chart
+gives a continuous root near the apex with limit one.
+This coordinate is locally invertible throughout \(U\). At \(q\)
+this follows from \(G(q)\ne0\), and elsewhere from
+\(D\Phi'=\nu\Phi\). Its boundary values are
+\[
+ \Phi(\gamma_i(s))=M_i(s),\qquad
+ M_i(w)=(1-w/T_i)^\nu ,
+\]
+with principal powers, by continuation from \(s=0\). Moreover
+\(|\Phi|=(\rho/\ell)^\nu\).
+
+Take the closed half-strip \eqref{halfstrip} in the complex \(w\)-plane
+for \(i=0\) and its conjugate for \(i=1\). For now omit their real
+sides. Their images by \(M_0,M_1\) fit together to form an open
+connected set containing zero and avoiding both curves \(M_i(s)\),
+\(s\ge0\). Indeed on the upper strip the argument of \(1-w/T_0\)
+lies between \(0\) and \(\pi-\alpha_0\). Multiplication by \(\nu\)
+opens that angle to \(\pi\), and the lower strip gives its reflection.
+The sloping sides map to \([0,1)\) and the outer horizontal sides
+to \((-\infty,0]\), matching by arclength. The power is injective
+on each strip, with each nonreal interior mapped to its own open
+half-plane. These descriptions also give neighborhoods across
+the real joins, including at zero.
+
+Each point of this open model has a unique inverse under \(\Phi\).
+Indeed the number of inverse images is locally constant away from
+the boundary curves by local invertibility and compactness of
+closed sublevels. It is one at zero. Thus the two maps
+\(\Phi^{-1}M_i\) are defined on the indicated strips. They extend
+to the open real sides as \(\gamma_i\) by the local flat charts.
+The interior side in those charts is above the first and below the
+second seam, as seen at the end and continued along each open seam.
+The same inverse formula near the apex in the cone chart gives a
+continuous extension there. In each half-strip the coordinates
+are flat, since \((F+c)^k=(w-T_i)^k\). In the end and apex charts
+the local formulas from the real sides continue into the halves
+by the identity theorem.
+
+These two halves exhaust \(U\). Their union there is open by the
+open model description. It is also relatively closed, since
+\(|M_i(w)|\to\infty\) as \(|w|\to\infty\), and finite points of
+the omitted real sides map to the boundary. Connectedness now
+gives the assertion.
+
+The models determine the marked configuration up to a similarity.
+Indeed a map between corresponding sectors of the same width is
+biholomorphic in the \(\Phi\) coordinates. The maps agree by
+arclength on the seams and extend holomorphically across them by
+the regular flat charts. At zero they are continuous and hence
+extend there too. For the resulting entire bijection \(f\) with
+inverse \(g\), the function \(h(w)=1/g(1/w)\) extends at zero
+with value zero. Thus \(f(z)/z=h(1/f(z))/(1/f(z))\) tends to a
+finite limit at infinity and is constant by Liouville's theorem.
+Fixing one terminal coefficient makes the constant one. This
+identifies the seams, and \(\gamma(\gamma')^k=Q(\gamma)\) then
+identifies the monic polynomials.
+
+We show existence by varying the terminal directions. Normalize the
+coefficient \(\lim_{s\to\infty}e^{-s}\gamma_0(s)\) of the marked
+seam to one. Then \(H=0\) and all the terminal coefficients
+\(b_i=\lim_{s\to\infty}e^{-s}\gamma_i(s)\) have modulus one.
+Positive widths prescribe distinct \(b_i\) by successive rotations
+through \(L_j\). For equally spaced \(b_i\) take the
+polynomial with these points as roots. Rotation through
+\(2\pi/N\) preserves the metric and the mark. The rotations
+of a single minimizing ray have distinct terminal coefficients,
+so they give a full tie. A common complex scaling puts the
+first coefficient at one. This proves nonemptiness directly,
+independently of Lemma~\ref{full}. The set of realizations
+in the open width simplex is open by Lemma~\ref{rank}.
+Indeed use the \(N\) functions
+\(-A_i\) as coordinates and add to each the small logarithm of
+the quotient of new and old terminal coefficients. Their real parts
+stay equal. Perturbing one real part upwards and taking a limit
+gives a minimizing ray with the prescribed coefficient, for each
+index separately.
+
+For closedness, let the widths converge to positive widths. The
+normalized root vectors \(x\) are bounded by the lower bound for
+\(H\) on the unit sphere and the scaling law. Pass to a subsequence
+on which \(x\to y\). We must first rule out clusters of at least
+\(k\) roots. Let \(M>0\) bound the root moduli. Wherever
+\(|\gamma|\ge M\), the unit-speed equation gives
+\[
+ |\gamma'|\le (|\gamma|+M)^2/|\gamma|\le |\gamma|+3M.
+\]
+Start this bound at the last crossing of the circle of radius
+\(\max(|\gamma(s)|,M)\) after or at \(s\). Integrating and using
+the terminal normalization gives \(e^s\le|\gamma(s)|+4M\).
+Total collapse to zero is therefore impossible by taking \(s=0\)
+and \(M<1/4\).
+
+If at least \(k\) roots lie within \(\rho\) of \(z\ne0\), set
+\(\delta=|z|/2\). While \(|\gamma-z|\le\delta\),
+\[
+ |\gamma'|\le (1+M/\delta)(|\gamma-z|+\rho).
+\]
+Arrival within \(\rho<\delta\) would occur at a time
+\(s\le |z|+\delta+4M\), and integrating backwards to the last
+crossing of the larger circle gives
+\(\delta\le2\rho\exp((1+M/\delta)s)\). For small \(\rho\) the
+disk thus misses every seam. It would put at least two roots in
+a single sector, which is impossible.
+
+The only remaining large collision has \(k\) roots at zero and
+one at \(\alpha\ne0\). Put
+\[
+ P_x(u)=\prod_j(1-ux_j),\qquad
+ E_x(u)=1+kP_x(u)-\sum_j\prod_{l\ne j}(1-ux_l).
+\]
+For \(u=1/\gamma\), \(w=\gamma/\gamma'\) we have
+\[
+ w^k P_x(u)=1,\qquad kw'=1-w^k+w^k E_x(u).
+\]
+Here \(P_y(u)=1-\alpha u\) and \(E_y=0\). At any sufficiently
+late fixed time \(s\), \(w(s)\) remains bounded and
+\(\Im w(s)\to0\). To verify this, take the last crossing of a
+small circle \(|\gamma|=r<1\) before \(s\), where
+\(e^s>1+4M\). By first taking \(r\) small and then \(x\) close to
+\(y\), the starting value of \(w\) is arbitrarily small. The
+error \(E_x(u)\) is uniformly small up to time \(s\) since
+\(|u|\le1/r\). In the rectangle
+\(-1/2\le\Re w\le3/2,\ |\Im w|\le\varepsilon\), for all
+sufficiently small \(\varepsilon>0\), the velocity on the vertical
+sides points strictly inward. Until a first exit we have
+\(|w|\le2\) and
+\(|\Im w'|\le 2^k(|\Im w|+|E_x(u)|)\).
+Gr\"onwall's inequality on this bounded time interval therefore
+precludes exit through the horizontal sides as well.
+
+Pass to a limit at this fixed \(s\). The identity
+\(w^k(1-\alpha u)=1\) implies \(\alpha u\in\mathbb R\).
+But the end coordinate gives
+\(e^s u\exp(P^{\rm end}_y(u))=1/b_i\), where
+\(P^{\rm end}_y(0)=0\) is the holomorphic correction in
+Lemma~\ref{localmax}. The growth bound makes \(u\) uniformly small
+as \(s\to\infty\). Hence \(\alpha/b_i\) is real for every limiting
+coefficient. There are at most two such directions, whereas
+\(N\ge3\).
+
+Now all limiting multiplicities are less than \(k\), so compactness
+of minimizing rays and continuity of terminal coefficients realize
+the \(N\) distinct limits on the same configuration. The departure
+bound after cancellation excludes a root at zero, and the sector
+count forces all other roots to be simple. This proves closedness,
+hence existence on the entire width simplex. The same subsequence
+argument and uniqueness give continuity of the normalized
+configuration and of its marked seams. Label each root by its sector.
+The axes and hence their ordered tips vary continuously by the
+compactness argument for \(F^2,F^3\) in Section~\ref{low:section}.1.
+It applies for every \(k\ge2\) along any convergent sequence in the
+open simplex, using the root bound and continuity of the seams and
+axis lengths established above.
+This proves the assertion for projective root coordinates.
 \end{proof}
 
 \begin{figure}[ht]
@@ -1229,13 +1581,20 @@ The open locus of pairs $(Q,t)$ with $Q$ simple, $Q(t)\ne0$ and
 one minimizing ray is connected for monic unlabelled polynomials.
 \end{corollary}
 \begin{proof}
-Mark a seam at a full tie, and order the widths starting there.
-By Lemma~\ref{glue} the simplex of marked full ties is connected
-modulo scale and permutations. The component of the adjacent region
-where that seam wins is locally constant along this family by the
-coordinate boxes of Lemma~\ref{rank}. By Lemma~\ref{full} and the
-same boxes every component occurs this way. Restore the connected
-scaling and translation factors.
+Translate to $t=0$. Near a full tie, the terminal logarithms
+are coordinates by Lemma~\ref{rank}. The region where a specified
+ray wins is a nonempty connected wedge in a small coordinate box,
+since the inequalities compare real parts. Mark the winning ray
+and scale by the inverse of its terminal coefficient at the tie.
+This does not change the component, since complex scalings form
+a connected group. For normalized ties the ordered terminal angles
+starting at the marked ray range over an open simplex. By
+Lemma~\ref{glue} the unlabelled coefficients vary continuously
+over that simplex. The component of the winning wedge is locally
+constant there, by the same coordinate boxes and the local choice
+of root labels. Every component arises this way by Lemma~\ref{full},
+so there is just one. Translating back connects every marked pair
+to this slice.
 \end{proof}
 
 \subsection{From the exterior patch to every fixed polynomial}\label{det-selection}
@@ -1348,12 +1707,16 @@ is Lebesgue measure on the imaginary axis. These tests identify
 the measures on the chart. The curve \(u\mapsto w(iu)\) has
 speed \(1/|C_j-C_i|\), proving the density formula.
 
-To check the orientation, let $T$ be the positive unit tangent. Then
-$\Re((C_j-C_i)T)=0$ by differentiation along the edge. The inequality
-$\Re\Pi<0$ on the left gives $\Re((C_j-C_i)iT)\le0$ by the one-sided
-derivative. Since $C_i\ne C_j$, this gives
-$(C_j-C_i)T=i|C_i-C_j|$, fixing the sign. The analysis so far does not require the
-complement of the support to be connected.
+To check the sign directly let \(V=d w(iu)/du\) and \(T=V/|V|\).
+Since \((C_j-C_i)V=i\), one has
+\[
+      (C_j-C_i)T=i|C_j-C_i|,\qquad
+       \Re((C_j-C_i)iT)=-|C_j-C_i|<0.
+\]
+Thus the left normal points into the region where \(i\) wins.
+The analysis so far does not require the complement of the support
+to be connected.
+
 \section{The graph at a leading root}\label{root:section}
 
 We analyze the collision of the moving zero with a root of the leading
@@ -1491,16 +1854,20 @@ regular tube about one of the \(\gamma_j\).  Otherwise compactness and
 tangent convergence in a collar of the circle would give a contradiction.
 Call \(j\) its outer label.
 
-For a sufficiently large fixed \(M\) and sufficiently small \(s_0\),
-the annulus \(Mr\le |z|\le s_0\) satisfies
+There is also a uniform radial comparison. Along a ray \(\gamma\)
+put \(B=\gamma/\gamma'\). The equation of the ray gives
 \begin{equation}\label{root:radial}
- |z|\,|\nabla\log\rho_t|\le b-a+O(M^{-1}+s_0)<1.
+ kB'=k\lambda+\frac{t}{\gamma-t}
+               -\gamma\frac{P'(\gamma)}{P(\gamma)},\qquad
+ (|\gamma|^2)'=2|\gamma'|^2\Re B .
 \end{equation}
-At a tangency to a circle the second derivative of \(|z|\) in Euclidean
-arclength is at least \(1/|z|-|\nabla\log\rho_t|>0\), since the absolute
-curvature of a geodesic is bounded by \(|\nabla\log\rho_t|\).
-Thus the first passage out through \(|z|=Mr\) continues strictly
-outward to \(s_0\).
+For \(3r<|\gamma|\le s_0\), with \(s_0\) small enough, the real
+part of \(B'\) is strictly positive. At a first outward crossing
+of any circle in this range we have \(\Re B\ge0\). Equality there
+would give a strict local minimum of the radius, contrary to arrival
+from inside. Thus the radius increases strictly through the annulus
+until the exit at \(s_0\). Since that circle is crossed only once,
+none of the smaller circles in this range is crossed again.
 
 In the coordinate \(w=z/t\), divide lengths by \(A r^\lambda\).
 The metrics on fixed disks then have ratios converging uniformly to
@@ -1568,35 +1935,42 @@ There is no ambiguity modulo \(2\pi\) in these intervals.  The lower
 half-plane gives the reflected statement.  The expansion at \(1\) now
 gives the claimed initial direction and uniqueness.
 
-To match the angles, lift the argument of \(z\) on the annular passage,
-fixing the lift at \(s_0\) near \(\theta_j\).  In
-\(W=z^\lambda/\lambda\) the tangent is
+To match the angles put \(\sigma=A r^\lambda\) and consider
+intermediate times \(s\to0\) with \(s/\sigma\to\infty\).
+Then \(\gamma(s)\to0\) by outer compactness, and
+\(|\gamma(s)|/r\to\infty\) by the diameter bound and minimality.
+Consequently \(B(s)/s\to\lambda\). Indeed the crossing of a
+circle of radius \(Mr\), for fixed \(M>3\), takes place by time
+\(O_M(\sigma)\), and there \(B=O_M(\sigma)\) by the speed
+equation. Integrate \eqref{root:radial} from that crossing to \(s\).
+The error in \(B'\) on this interval is \(O(1/M+|\gamma(s)|)\),
+and we can then let \(M\to\infty\). Since
 \[
-   \frac{dW}{ds_{\rm flat}}=h_j(z)^{-1}(1-t/z)^{-a}.
+ B^k=\frac{\gamma^{k+1-m}(1-t/\gamma)}{P(\gamma)},
 \]
-Here the last factor is close to one, by continuation from the outer
-tube.  All these tangents make angles \(O(s_0+M^{-1})\) with
-\(e^{i\lambda\theta_j}\).  At \(|z|=Mr\) the position vector in \(W\)
-and its outgoing tangent make an angle tending to zero in the successive
-limits \(r\to0\), \(M\to\infty\), by inner convergence and
-\eqref{root:primitive}.  This angle comparison is independent of the
-chosen lift.  For \(s_0\) small and \(M\) large the position vectors
-throughout the passage therefore lie in a narrow convex sector about
-\(e^{i\lambda\theta_j}\), by integrating the tangents from the inner exit.
-Thus \(\lambda(\arg z-\theta_j)\) stays near a single integer multiple
-of \(2\pi\) throughout the passage. The outer exit fixes that integer
-to zero. We can now divide by the fixed positive \(\lambda\).  Sending \(r\to0\), then \(M\to\infty\) and \(s_0\to0\),
-identifies the ordinary direction of \(z\) at the inner exit with
-\(u_j\).  The change \(z=tw\) gives the assertion.
+the \((k+1-m)\)-st power of the direction of \(\gamma(s)\)
+tends to \(P(0)/|P(0)|\). This convergence holds uniformly between
+\(M'\sigma\) and a small fixed time \(\varepsilon\), in the sense
+that any prescribed accuracy holds for all large \(M'\), all small
+\(\varepsilon\) and finally all small \(r\). Otherwise a diagonal
+sequence would contradict the intermediate-time limit. Separate the
+finitely many possible directions by disjoint small neighborhoods.
+Continuity puts the entire passage in just one of them. At the
+outer end take the limit of the original rays and then let
+\(\varepsilon\downarrow0\). At the inner end take the rescaled
+limit and then let \(M'\to\infty\). The directions so obtained
+are \(u_j\) and \(e^{i(\theta_*+\delta)}\), proving the assertion.
 \end{proof}
 
 We give the local action calculation explicitly.  Besides controlling
 the derivatives, it distinguishes the two paths with the same outer
-label at an antipodal approach.  Near any fixed parameter direction
-\(\theta_*\), use, for each permitted signed lift, the representative
-\(\theta_j=\theta_*+\delta\) in \eqref{root:branch}.  When \(\theta\)
-varies locally put \(\delta_j(\theta)=\theta_j-\theta\), continuing
-the chosen lift even just beyond \(\pi\) or \(-\pi\).
+label at an antipodal approach. Near a fixed parameter direction
+\(\theta_*\), fix a single lift \(\theta_j\) in \eqref{root:branch}
+for each outer label. For each permitted signed angle \(\delta\)
+choose a separate lift of the argument of \(t\), with limit
+\(\theta_j-\delta\). Put \(\delta_j(\theta)=\theta_j-\theta\) on
+that lift, continuing locally even past \(\pi\) or \(-\pi\).
+Thus two antipodal choices for one label keep \(h_j\) fixed.
 
 \begin{lemma}\label{root:actions}
 In a sufficiently small angular neighborhood of \(\theta_*\) all
@@ -1626,69 +2000,103 @@ The coefficient is taken on a fixed small circle about zero.
 \end{lemma}
 
 \begin{proof}
-Let \(z_*\) be the exit of the canceled ray at \(s_0\).  Use its fixed
-outer path from \(z_*\) to the normalized end, continuing the sheet for
-small \(t\).  The corresponding regularized integral is analytic in \(t\).
-The preceding parts of the action can be written
-\begin{equation}\label{root:path}
- t^\lambda\int_1^M (w-1)^a w^{-b}h_j(tw)\,dw
-  +\int_{Mt}^{z_*} z^{\lambda-1}h_j(z)(1-t/z)^a\,dz.
-\end{equation}
-Here \(\arg t=\theta\).  The second path is in the annulus with
-argument lifted from \(\theta\) to the argument of \(z_*\) near
-\(\theta_j\).
-
-To justify the path prescription, consider any convergent subsequence
-as in Lemma~\ref{root:lifts}.  For fixed large \(M\) the inner piece
-converges up to its transverse exit to an arc on one side of the real
-axis or to the positive ray.  Away from \(1\) a thin tube about the
-limiting arc avoids both marked points.  Near \(1\) one uses its initial
-cone chart.  Deform the limiting upper arc to the segment from \(1\)
-to \(M\) followed by a circular arc to the exit, using the upper
-half-disk and taking boundary limits.  The lower arc uses the lower
-half-disk.  Near the positive ray the two prescriptions agree.  Small
-endpoint adjustments are made in the same tube, and a detour shrinking
-to the initial point contributes zero.  The matching argument of
-Lemma~\ref{root:lifts} keeps the ensuing annular passage within a narrow
-angular interval on its lift, so that no further turn is possible.
-The outer tube fixes the remaining path.  This gives exactly
-\eqref{root:path}, including the sign of the circular arc near an
-antipodal approach.  Its value is unchanged if \(M\) is increased while
-\(Mr<s_0\), by substitution on the intervening radial segment.
-If the finite list failed in every neighborhood of \(\theta_*\), a
-sequence with \(r\to0\), \(\theta\to\theta_*\) violating it would have
-just such a subsequence.  The prescription gives the continued germs
-as well as their values, by transport of the regular paths and the
-local initial chart.
-
-Expand \(h_j(z)=\sum_{n\ge0} h_{j,n}z^n\) and the binomial in the
-second integral of \eqref{root:path}.  Its terms are multiples of
+Write \(d=h_j(0)\), \(h_j(z)=dH(z)\), with the common analytic
+unit \(H(z)=(P(0)/P(z))^a\) equal to one at zero.
+We need an annular primitive and a primitive at the inner scale.
+Here are useful formulas which retain the dependence on the
+logarithm. Write \(u=t/z\), \(Z=\log z\), and
 \[
-          (-t)^\ell z^{n+\lambda-\ell-1}\,dz ,
-          \qquad n,\ell\ge0 .
+ f(z,u)=H(z)(1-u)^a,\qquad
+ Y(s)=e^{2\pi i\lambda s}f(e^{2\pi is}z,e^{-2\pi is}u).
 \]
-The endpoint evaluations give analytic functions and \(t^\lambda\)
-times analytic functions, with logarithms when \(n+\lambda=\ell\).
-These series converge normally for small \(t\) on the chosen sector.
-Indeed \(s_0\) lies strictly inside the Taylor disk, the two binomial
-ratios at the endpoints are bounded by \(1/M\), and the nonzero
-denominators \(|n+\lambda-\ell|\) are bounded below for fixed \(\lambda\).
-This also justifies differentiation of the expansions.  The constant
-term is the canceled action.
+For \(\lambda<1\) set \(R=0\) and
+\(V=2\pi i\int_0^1Y(s)\,ds/(e^{2\pi i\lambda}-1)\).
+For \(\lambda=1\) use
+\[
+     R=\int_0^1Y(s)\,ds,\qquad
+     V=2\pi i\int_0^1sY(s)\,ds.
+\]
+These functions are analytic in \((z,u)\) on a small disk times
+\(|u|<1\). With \(E=\lambda+z\partial_z-u\partial_u\),
+differentiation along the rotations gives \(ER=0\),
+\(EV=f-R\), by integration by parts. Thus
+\[
+ U_t(Z)=e^{\lambda Z}(V(z,u)+Z R(z,u))
+\]
+is a primitive of \(z^{\lambda-1}H(z)(1-t/z)^a\,dz\) on the
+logarithmic cover. Also \(e^{\lambda Z}R(z,u)\) is independent
+of \(Z\) with \(t\) fixed.
 
-For \(\lambda<1\) only \(h_j(0)\) contributes to the coefficient of
-\(t^\lambda\).  Its value is \(-D h_j(0)\) by
-\eqref{root:primitive}, applied to the constant-factor integral up to
-\(z_*/t\) on the chosen lift.  The expansion at infinity continues
-slightly past either boundary angle by its convergent series.
-Taking negative real parts and differentiating yields
-\eqref{root:heightpower}--\eqref{root:derpower}.
-For \(\lambda=1\) the logarithmic term in the action is
-\(-B(t)\log t\), giving \eqref{root:heightlog}--\eqref{root:derlog}.
-The two antipodal lifts have the same \(h_j\) in this case.  Their
-second paths in \eqref{root:path} differ by one positive circuit,
-and the integrand there is single valued.  This proves
-\eqref{root:residue}.
+Let \(F_t(1)=0\) and \(F_t'(w)=(w-1)^a w^{-b}H(tw)\) on
+a large fixed disk cut along the real axis to the left of \(1\).
+Then \(F_0=F\), and the primitives depend holomorphically on \(t\)
+by integration near \(1\) and continuation on compact paths.
+For \(L=\log t\) the two primitives satisfy
+\begin{equation}\label{root:path}
+ e^{\lambda L}F_t(w)
+ = U_t(L+\log w)+e^{\lambda L}\bigl(D_*(t)-L C_*(t)\bigr)
+\end{equation}
+on the overlap with \(|w|>1\), using the signed inner argument.
+Indeed \(C_*=w^\lambda R(tw,1/w)\) is constant in \(w\), and
+differentiation shows the same for
+\[
+ D_*=F_t(w)-w^\lambda(V(tw,1/w)+\log w\,R(tw,1/w)).
+\]
+Evaluation at a fixed \(w>1\) shows analyticity of both functions
+at zero. For \(\lambda<1\), \(C_*=0\), and \(D_*(0)=-D\)
+by \eqref{root:primitive}, since \(V(0,u)=1/\lambda+O(u)\).
+For \(\lambda=1\), \(R(0,u)=-au\) by the rotation average,
+so \(C_*(0)=-a\). In this case \(tC_*(t)\) is exactly the residue
+of \(H(z)(1-t/z)^a\) on a small fixed circle, since the change
+in \(U_t\) in one turn is \(2\pi i\,tC_*(t)\).
+
+We next identify the terminal coefficient on the actual ray.
+Fix one lift \(\theta_j\) for the outer direction and take \(L\)
+with limiting imaginary part \(\theta_j-\delta\). In the outer tube,
+at arclength \(s\), the terminal coefficient \(\beta\) satisfies
+\[
+  \beta=\exp\bigl(K_j(t)+dU_t(Z)-s\bigr).
+\]
+Here \(K_j\) is analytic at zero and depends only on the outer
+label and lift. Indeed continue the logarithm of the outgoing
+coordinate asymptotic to \(z\) back through the fixed outer tube.
+Its difference from \(dU_t\) on the common regular chart is
+constant in the spatial variable, and evaluation at a fixed point
+gives \(K_j\). The sign is fixed by increasing time on the ray.
+In particular \(\Re K_j(0)=H_Q(0)\), since \(U_0\) tends to
+zero at departure.
+
+In the inner chart \(d e^{\lambda L}F_t(w)=cs\) along the ray
+for a constant \(c\) of modulus one. Compare at the two times
+\(s=\sigma M,2\sigma M\), with \(\sigma=A r^\lambda\).
+Both comparisons use the same logarithms and the same \(c\).
+Indeed first take \(M\) large so the inner limit is in the
+overlap, then take the inner disk large enough for the limiting
+arc up to time \(3M\), and finally take \(r\) small. Convergence
+at the initial cone and along the regular inner arc keeps the
+lift on the prescribed side of the cut. The intermediate-time
+comparison of Lemma~\ref{root:lifts} keeps the outer argument in
+a small interval about \(\theta_j\) down to both samples, so
+\(Z=L+\log w\) there. For a signed angle \(\pm\pi\) the inner
+ray at finite positive times is on the specified open side.
+Substitution of \eqref{root:path} gives
+\[
+ \beta=\exp(J_j(t)+s(c-1)),\qquad
+ J_j(t)=K_j(t)-d e^{\lambda L}\bigl(D_*(t)-L C_*(t)\bigr).
+\]
+The two times imply \(\beta=\exp J_j(t)\) by division. These
+calculations use regular chart overlaps and the departure chart,
+so they persist for the continued branch near the given nonzero
+parameter. Thus \(-A_j=J_j\) up to a constant in \(2\pi i\mathbb Z\).
+The list is exhaustive locally since any sequence escaping it
+would admit the inner and outer limits just used.
+
+Taking real parts and differentiating the analytic coefficients
+gives \eqref{root:heightpower}--\eqref{root:derlog}. For
+\(\lambda=1\) the same fixed outer lift works for both antipodal
+branches and \(L_+-L_-=-2\pi i\). Hence
+\(A_+-A_-=2\pi i\,d t C_*(t)\) modulo \(2\pi i\mathbb Z\),
+as asserted in \eqref{root:residue}.
 \end{proof}
 
 \subsection{Comparison with paths of every outer label}
@@ -1711,62 +2119,59 @@ uniformly in the parameter direction.
 \end{lemma}
 
 \begin{proof}
-At a simple root join \(t\) to the old ray at radius \(Mr\) at cost
-\(O(r)\) for fixed \(M>2\), and follow the old ray thereafter.
-The relative change of density on the old ray is
-\(-a\Re(t/z)+O(r^2/|z|^2)\).  Near zero its tangent is
-\(u_j+O(|z|)\) in Euclidean arclength, so integration gives the length
-correction \(-a\Re(t h_j(0))L_r+O(r)\).  The discarded initial length
-is \(O(r)\), as is the change on the outer part.  Here and below the
-outer comparison can be made at infinity by subtracting the same
-\(\log|z|\).  The relative density change there is \(O(r/|z|)\),
-integrable against the old length, and the height normalization has
-zero difference in the limit.
-
-For \(\lambda<1\), first work in the inner metric
-\eqref{root:inner}.  For \(0\le\delta\le\pi\) the straight ray from
-zero of argument \(\lambda\delta\) in the \(F\)-plane lifts from
-\(1\) to infinity in the upper half-plane or on the positive
-boundary.  For \(\delta=0\) use the positive real ray.  Otherwise
-the local lift exists by the initial power coordinate.  Along
-\([0,1]\) the image from \(1\) to \(0\) is the segment from zero to
-\(-B_0 e^{i\pi a}\), \(B_0>0\), in the lower half-plane.  The negative
-axis maps to the ray from that point in direction \(e^{i\pi\lambda}\).
-Its displacement to the left of the line in that direction through
-zero is \(B_0\sin(\pi b)>0\).  Neither boundary image can meet the
-open straight ray to be lifted.  The remaining boundary is positive
-real.  The derivative of \(F\) has no interior zero, and
-\eqref{root:primitive} prevents escape to infinity at finite length.
-These facts continue the lift for all positive lengths.  Reflection
-treats negative \(\delta\).
-
-For large \(R\) stop this lift at length \(R^\lambda/(2\lambda)\).
-In \(W=w^\lambda/\lambda\) the stopping point is
+At a simple root join \(t\) to the old ray \(\gamma_j\) at
+arclength \(r\) for a cost \(O(r)\) by the small-disk bound.
+Write \(v=\gamma_j'(0+)=1/h_j(0)\).
+Since \(\gamma_j'(s)^k=P(\gamma_j(s))\) and \(v\ne0\), division
+of the difference of the two \(k\)-th powers gives
+\(\gamma_j'(s)=v+O(s)\) and hence
+\(\gamma_j(s)=vs+O(s^2)\). On the remaining old ray use
 \[
-       e^{i\lambda\delta} R^\lambda/(2\lambda)+D+o(1).
+ |1-u|^{1/k}\le 1-\Re(u)/k+|u|^2/(2k),
+ \qquad u=t/\gamma_j(s),
 \]
-Take the straight segment in \(W\) from there to
-\(e^{i\lambda\delta}R^\lambda/\lambda\).  It stays at \(|w|\)
-comparable to \(R\) and lifts on the indicated branch.  The inner
-metric there is \((1+O(1/R))|dW|\).  The total length to
-\(R e^{i\delta}\) is therefore
-\[
-               R^\lambda/\lambda-D\cos(\lambda\delta)+o(1),
-\]
-since \(R^{\lambda-1}\to0\).  The estimates are uniform up to both
-boundary directions by \eqref{root:primitive}.
+by concavity of the power \(1/(2k)\). Integrating from \(r\) to
+a fixed small positive time gives a length correction bounded by
+\(-a\Re(t h_j(0))L_r+O(r)\), since
+\(\int_r^\infty r^2s^{-2}\,ds=r\). On the outer part the
+correction is \(O(r)\) by exponential escape, and the two end
+normalizations differ by \(o(1)\) at infinity. This proves the
+simple-root estimate.
 
-Scale back and join to \(\gamma_j\) at radius \(Rr\).  For fixed \(R\)
-the endpoint adjustment costs \(o(r^\lambda)\) by the initial tangent,
-and the inner path lengths acquire the factor \(Ar^\lambda(1+o(1))\).
-The old initial length was \(A(Rr)^\lambda/\lambda+o(r^\lambda)\).
-The absolute change on the remaining old ray is bounded by
+For \(\lambda<1\) write \(d_{\rm in}\) for the distance in
+\eqref{root:inner}. A shortest segment from \(1\) to a nonreal
+point \(w\) exists by properness and misses the positive tip \(0\).
+Its interior stays in one open half-plane. Indeed, at a real
+interior point the segment and its reflection would meet at
+the same time. Splicing their initial parts preserves the length,
+so the tangents must agree and uniqueness would force the endpoint
+to be real. The primitive \(F\) therefore maps the segment to a
+straight segment from zero. Consequently \(d_{\rm in}(1,w)=|F(w)|\),
+also on the boundary by continuity. Uniformly for
+\(-\pi\le\delta\le\pi\), \eqref{root:primitive} now gives
 \[
-        C r\int_{Rr}^{s_0} x^{\lambda-2}\,dx+O(r)
-           =O(r^\lambda R^{\lambda-1})+O(r).
+ d_{\rm in}(1,R e^{i\delta})=R^\lambda/\lambda
+ -D\cos(\lambda\delta)+o(1)\qquad (R\to\infty).
 \]
-Pass first to the limit \(r\to0\) for fixed \(R\), then let \(R\)
-tend to infinity.  The resulting path comparison proves the claim.
+
+Let \(\sigma=A r^\lambda\) and join the old unit-speed ray
+\(\gamma_j\) at time \(s_R=\sigma R^\lambda/\lambda\).
+For fixed \(R\), the difference between the scaled endpoint
+and \(R e^{i\delta}\) tends uniformly to zero by the initial
+direction and \(|\gamma_j(s)|^\lambda\sim \lambda s/A\).
+The relevant inner segments lie in a common compact disk by
+properness. The joining cost is thus at most
+\(\sigma(d_{\rm in}(1,R e^{i\delta})+o(1))\) as \(r\to0\).
+On the remaining old ray we have
+\(1/|\gamma_j(s)|\le C s^{-1/\lambda}\) by the same initial
+estimate and exponential escape at infinity. Hence, for large \(R\),
+the change of length there is at most
+\[
+ C r\int_{s_R}^{\infty}s^{-1/\lambda}\,ds
+     =O(\sigma R^{\lambda-1}).
+\]
+Subtract the discarded length \(s_R\), let \(r\to0\) for fixed
+\(R\), then let \(R\to\infty\). This proves the asserted bound.
 \end{proof}
 
 \subsection{Counting the incident arcs}
@@ -1828,9 +2233,12 @@ coefficient at the antipode by \(\sin(\lambda\pi)>0\) in
 \]
 there and throughout a sufficiently small angular interval.  Hence at
 most one switch is possible on a small circle.  There must be one.
-Otherwise the unique initial direction would give a continuous
-\(N\)-th root of \(Q(t)/|Q(t)|\) on that circle, whereas the winding
-number is \(m\) with \(0<m<N\).  Again the implicit function theorem
+Indeed the initial direction divided by \(t/|t|\) has
+imaginary part of opposite signs at the two ends of the interval
+by Lemma~\ref{root:lifts}. Shrink the interval first, and then
+the radius, so that neither possible neighborhood of directions
+meets the real axis. Uniqueness throughout would now contradict
+continuity of the initial direction. Again the implicit function theorem
 gives one analytic half-arc with the stated limiting direction.  In
 the simple-root case \eqref{root:residue} also gives limiting density
 \(a|P(0)|^{-a}\) on that arc.
@@ -1861,22 +2269,34 @@ ordinary jump formula, since
 is positive and at most one.  Coalescence forces it to be one.
 This proves \(q_\xi=1\) in every case.
 
-For the generic assertion, fix the other \(k\) distinct roots and
-vary the remaining simple root \(\xi\).  The canceled metric is now
-fixed and the starting point is regular.  At any ordinary point the
-shortest rays have finitely many distinct calibrated directions.
-Indeed a unit direction \(d\) satisfies \(d^k=P(\xi)/|P(\xi)|\)
-in the original coordinate with \(P(z)=Q(z)/(z-\xi)\).
-Locally each continues by parallel displacement in a flat chart
-and supplies an affine height with a distinct unit gradient.
-Compactness of minimizing paths excludes any other winner after
-shrinking the chart.  The multiple-departure set is therefore locally
-contained in finitely many straight lines in flat coordinates.  It
-has planar measure zero by a countable cover.  Uniqueness persists
-under small changes of all distinct roots, by the same compactness
-and separation of the allowed directions.  Fubini's theorem and a
-finite union over the choice of \(\xi\) show that all roots are
-leaves on an open set of full measure, which is necessarily dense.
+For the generic assertion, fix the other \(k\) distinct roots
+with monic polynomial \(P\), and put \(Q_t=(z-t)P\).
+Cancellation leaves the fixed density \(|P|^{-1/k}\).
+The value assigned at a single point does not affect length,
+since an absolutely continuous curve has velocity zero almost
+everywhere on a given level set. The normalized height at the
+end is fixed too. Hence \(H(t)=H_{Q_t}(t)\) is 1-Lipschitz for
+this distance by the triangle inequality. Off the roots of \(P\)
+it is locally Lipschitz in Euclidean coordinates. At a point of
+differentiability, comparison along straight segments gives
+\(\|dH_t\|\le |P(t)|^{-1/k}\). Along any minimizing ray
+\(H(\gamma(s))=H(t)+s\). Its initial velocity \(v\) therefore
+satisfies \(dH_t(v)=1\) and \(v^k=P(t)\). Two distinct such
+velocities would have a midpoint of strictly smaller norm with
+the same derivative value. Thus the initial velocity, and hence
+the ray, is unique almost everywhere by Rademacher's theorem.
+
+Uniqueness also persists as all the distinct roots move.
+For a common short time the rays stay near the regular start
+and \((\gamma')^k=P(\gamma)\). Choose one local \(k\)-th root
+near the original value of \(P(t)\). The ratio of the velocity
+to this branch evaluated along the ray is a constant root of
+unity. Distinct initial rays have distinct constants. Compactness
+and convergence of velocities at a fixed short positive time
+therefore prevent two such rays from converging to the same ray.
+Fubini's theorem and a finite union over the distinguished label
+give an open set of full measure, hence a dense one, on which
+all the leading roots are leaves.
 \end{proof}
 \section{From local branching to a polygon of periods}\label{sec:transfer}
 
@@ -1913,19 +2333,26 @@ The sign we need is
 \end{equation}
 Here complex derivatives represent the \emph{conjugates} of planar
 gradients. Suppose for the moment that \eqref{orientation} holds.
-At each tie of $d\ge3$ rays the gradients are the vertices of a strictly
-convex polygon in counterclockwise order. Indeed every other vertex
-is strictly to the left of each directed side. On a parameter circle
-of small radius the linear terms of $H_i-H_Q(t)$ at its center select
-these vertices in order as the outward normal turns. More explicitly
-the functions on the unit circle obtained by subtracting the common
-value and dividing by the radius converge in $C^1$ to their linear
-parts. Near each side normal just the adjacent pair competes and
-the tangential derivative of its difference is nonzero. Thus there
-is exactly one transition there, none elsewhere, and a single analytic
-half-arc follows by the implicit function theorem. For $d=2$ the
-regular level set gives two half-arcs. In particular every open
-edge after subdivision is an ordinary two-branch edge.
+Let \(F_i=-A_i\) so \(F_i'=C_i\). For each ordered pair use
+\[
+ w=F_i-F_j-(F_i-F_j)(t),\qquad z=G(w)
+\]
+as a chart and its inverse by Corollary~\ref{separation}.
+The locus of equal real parts is \(z=G(is)\) for real \(s\).
+The derivative at zero of \(\Re(F_l-F_i)(G(is))\) is
+\[
+            \Im\frac{C_l-C_i}{C_j-C_i}.
+\]
+For \(s>0\) small all other branches lie strictly below the pair
+exactly when \(j\) immediately follows \(i\) in cyclic order.
+Indeed each other label in the gap from \(i\) to \(j\) gives a
+positive derivative and each label in the complementary gap a
+negative one by \eqref{orientation}. For \(s<0\) interchange
+\(i,j\). This gives one analytic half-arc for each directed
+adjacency, including two half-arcs when \(d=2\).
+There are only finitely many pairs, so the same neighborhood
+works for them all. Every open edge after subdivision is an
+ordinary two-branch edge.
 
 The terminal angles have the same counterclockwise order as the
 departures. As one crosses each outward incidence counterclockwise,
@@ -1970,35 +2397,44 @@ scaling and locally a restriction of a holomorphic function. Its
 imaginary part has the sign in \eqref{orientation}, unchanged by
 cyclically reordering the triple.
 
-If $\Im R>0$ somewhere, minimize $-\Im R+\delta J$ on this marked
-set for small $\delta>0$. Properness of $J$ and boundedness of $R$
-give an attained minimum. Comparing with the initial point and the
-lower bound on $J$ shows that it still has $\Im R>0$. At this point
-hold fixed the complex action differences of \emph{all} $d$ minimizing
-rays. The resulting local manifold retains every mark by
-Lemma~\ref{localmax}. On each complex curve there the first summand
-is harmonic and the second strictly superharmonic along immersed
-disks. Lemma~\ref{rank} forces $d=N$, contrary to the full-tie
-hypothesis.
+Suppose a marked point satisfies \(\Im R\ge0\). On all such
+points maximize
+\[
+                 B(x)\exp(M\Im R)
+\]
+with \(B\) from Lemma~\ref{full}. On the normalized sphere
+\(\|x\|_\infty=1\) we can compactify the marked set by admitting
+all ratios of modulus at most \(B_k\) and nonnegative imaginary
+part on the divisor. The objective vanishes there, hence the
+maximum is attained off the divisor. If \(\Im R>0\) somewhere,
+choose \(M\) so large that the value there exceeds
+\(\max B\). Then \(\Im R>0\) at the maximum. Otherwise take
+\(M=0\).
 
-We have proved $\Im R\le0$. If equality occurs, minimize $J$ on the
-closed marked equality set. On the same complex level manifold
-$\Im R$ attains its maximum zero, so it vanishes locally by the
-maximum principle. A positive-dimensional manifold would now give
-an interior minimum for the strictly superharmonic restriction of
-$J$ to a complex disk. Again $d=N$, contradicting strictness at
-a full tie. This second minimum is needed to exclude collinearity.
+On the local complex fiber where all \(d\) active actions are fixed,
+the marks persist by Lemma~\ref{localmax} and \(H\) is constant.
+In the first case the strict inequality persists near the maximum.
+In the second, \(\Im R\le0\) on the fiber and equality at the center
+forces equality locally by the maximum principle. In both cases
+the holomorphic vector
+\(e^{-iMR(x)}P_0(x)x\) attains a local maximum of its norm on
+the fiber, so is locally constant. All points of the fiber near
+the maximum are thus proportional. By scaling invariance \(B\) is
+constant there, and with \(H\) fixed so is \(\|P_0(x)x\|_2\).
+The argument of Lemma~\ref{full} gives \(d=N\), contradicting
+strictness at a full tie.
 
-For repeated roots vary a cluster by its center and individual
-offsets of sum zero. The action germs are holomorphic in all these
-variables in their regular tubes. The rank already holds in the
-center variables by Lemma~\ref{rank}. The holomorphic implicit
-function theorem thus permits arbitrary sufficiently small offsets
-while fixing all active complex differences, solving for a subset
-of the centers. Lemma~\ref{localmax} retains all minimizers, and
-simple configurations are dense on the resulting local manifold.
-Continuity gives $\Im R\le0$ there. Equality would propagate to
-simple points by the maximum principle, a contradiction.
+For repeated roots take an initial velocity distinct at every
+label in each cluster. Add a common correction in each cluster
+so that all active action differentials vanish. Such corrections
+exist by the rank calculation in the center variables before
+taking the scaling quotient. All actions are holomorphic in the
+individual root positions in their regular tubes.
+By the holomorphic implicit function theorem there is a disk in
+the common level fiber with this velocity. At every sufficiently
+small nonzero parameter the roots are simple, and the marks
+persist along the disk. Thus \(\Im R<0\) off the center and
+the maximum principle gives the same strict sign at the center.
 \end{proof}
 
 \subsection{The two integrals at a full tie}
@@ -2016,7 +2452,11 @@ end it decreases exponentially. To prove the identity deform the
 bottom seam in each half-sector to the axis followed by the upper
 horizontal side, integrating $(1/z)\,dw$ in the oriented Euclidean
 coordinate $w$ pointing along that seam. Truncate at a large common
-$X$ and indent the corners. The far vertical integral tends to zero,
+\(X\). In each chart cut off the apex along the chord from
+\(\varepsilon\) to \(\varepsilon\ell_j e^{\pm i\pi/k}\).
+Its integral tends to zero by the same apex bound, and
+\(1/z\) is regular at the tip in the interior of each half-sector
+and continuous up to that corner. The far vertical integral tends to zero,
 and the two upper horizontal integrals cancel on subtraction. The
 axis factors are $e^{i\pi/k}$ and $e^{-i\pi/k}$, respectively.
 This proves the sign in \eqref{seam}. In the original translated
@@ -2024,6 +2464,13 @@ coordinate $C_j=a S_j$ by \eqref{action}. Changing the common scale
 multiplies the list by a single nonzero complex number and preserves
 all orientations. The next two sections therefore prove precisely
 the full-tie hypothesis of Proposition~\ref{transfer}.
+
+In both sections we may prescribe the length ratios arbitrarily.
+Indeed \(L_j=2\ell_j\sin(\pi/k)\) by \eqref{halfstrip}. Normalize
+the widths to sum to \(2\pi\) and apply Lemma~\ref{glue}.
+Reversing this normalization multiplies all the arclength integrals
+by a common positive factor, leaving signs and turns unchanged.
+We use normalized lengths in the proofs.
 \begingroup
 \section{The full-tie polygon in orders three and four}
 \label{low:section}
@@ -2059,10 +2506,11 @@ those segments, allowing a change of cuts in order four.
 
 \subsection{The axes, their periods and variation of the lengths}
 
-The metric is a constant multiple of $|\omega|$. Indeed the logarithm
-of the ratio of the densities is harmonic off the marked points and
-extends harmonically across them by the cone angles and the cylindrical
-asymptotics. The ratio is therefore constant. Choose the factors in the
+The metric is a constant multiple of $|\omega|$. Indeed, in the
+uniformizing plane its density is $|y|$ with
+$y^k=z/\prod_j(z-X_j)$, whereas
+$(\omega/dz)^k=\bigl(\prod_j(-X_j)\bigr)y^k$ by \eqref{low:forms}.
+Choose the factors in the
 product to be one at zero and lift the initial arguments of the axes
 in cyclic order. If $W_j,F_j$ are the integrals of $\omega,\eta$ on
 the axes from the apex to the tips, then for some common $c\ne0$,
@@ -2080,54 +2528,122 @@ In particular no gap in their radial order is as large as $\pi$.
 \end{lemma}
 
 \begin{proof}
-Let $b$ be the function equal to the horizontal coordinate of each
-half-sector. Across the seams and the horizontal gluings it is smooth.
-Across an axis it is the maximum of two affine functions in a flat
-chart, with normal derivative jump $2\sin\alpha$. In the uniformizing
-plane its distributional Laplacian is positive, supported on the
-axes and of positive smooth density on their open arcs. There are no
-point masses at the endpoints, since the gradients there are
-$O(|z|^a)$ at the apex and $O(|z-X_j|^{-a})$ at the tips.
-In particular $\mu=\Delta b/(2\pi)$ is finite. The logarithmic
-potential $\int\log|z-w|\,d\mu(w)$ differs from $b$ by an entire
-harmonic function of at most logarithmic growth, hence by a constant.
-
-Take a closed disk containing the tips. If it fails to contain all
-axes, enlarge it concentrically until it does. At a contact point $p$
-on the new circle no tip occurs, and the apex is also impossible
-since the axes there have equally spaced tangent directions in the
-plane. Thus the axis at $p$ is smooth and tangent to the circle.
-The two gradients of $b$ have equal norm by conformality, agree on
-the tangent and differ on the normal. Their average has zero outward
-normal component. With $n$ the outward unit normal, the potential
-representation gives that same component as
+Parametrize each axis by the fraction \(s\) of its length and put
 \[
-       \int \frac{\Re(\bar n(p-w))}{|p-w|^2}\,d\mu(w)>0.
+ F(z)=\sum_j\ell_j\int_0^1\frac{ds}{z-\gamma_j(s)}.
 \]
-To justify this evaluation, average the two kernels at
-$p\pm\varepsilon n$. In coordinates $p=0$, $n=i$ write the arc as
-$w=t+i h(t)$ with $h(t)=O(t^2)$. The two kernels cancel for $h=0$,
-and each derivative in $h$ is bounded in modulus by $1/t^2$.
-Dominated convergence applies. Strict positivity follows since the
-supporting line meets the enlarged disk only at $p$.
-This contradiction puts all axes in every disk containing the tips,
-hence in their convex hull by separation. Their initial directions
-then put zero strictly inside that hull.
+For an interior point \(z=A(w)\) of any half-sector in the
+uniformizing plane we have
+\[
+             F(z)=\frac{\pi}{\sin\alpha}\frac1{A'(w)}.
+\]
+Indeed, integrate \(d\xi/(A(\xi)-z)\) around all the half-sectors,
+with the corresponding map in each. Truncation at a common large
+abscissa has vanishing cost at the end. The paired horizontal
+segments cancel. The sloping sides give \(2i\sin\alpha\, F(z)\),
+since they are traversed with factors \(-e^{i\alpha}\) and
+\(e^{-i\alpha}\) and the kernel has the opposite sign. The only
+residue is \(1/A'(w)\).
+
+If an axis leaves the convex hull of the tips, a disk contains
+all the tips and misses a point on an axis, by strict separation.
+Enlarge it concentrically until it contains all axes and choose a
+contact \(p\). It is neither a tip nor the apex. Indeed the equally
+spaced initial directions at zero have a positive projection in
+every nonzero direction for at least one axis. Thus
+\(p=\gamma_j(t)\), \(0<t<1\). With center \(c\), \(n=p-c\) and
+\(v=\gamma_j'(t)\), tangency gives \(\Re(n/v)=0\).
+The two maps extend conformally at the open sloping sides.
+Writing \(T=\ell_j e^{i\alpha}\), their derivatives there are
+\(v/T\) and \(v/\bar T\). Consequently the two normal limits of
+\(F\) are \(\pi T/(v\sin\alpha)\) and \(\pi\bar T/(v\sin\alpha)\).
+It follows that
+\[
+        \lim_{\varepsilon\downarrow0}
+        \Re\{n[F(p+\varepsilon n)+F(p-\varepsilon n)]\}=0.
+\]
+
+On the other hand, set \(d=p-\gamma_i(s)\), \(D=|d|^2\),
+\(x=\Re(\bar n d)\) and \(N_0=|n|^2\). Disk containment gives
+\(2x\ge D\). Also \(|x|\le CD\) on the axes by compactness and
+the second-order Taylor estimate at the contact, where the
+velocity is nonzero and tangent. The paired real kernel is
+\[
+ \frac{2x(D-\varepsilon^2 N_0)}
+ {(D+\varepsilon^2N_0)^2-4\varepsilon^2x^2}.
+\]
+For \(4\varepsilon C\le1\) both denominator factors are at least
+\((D+\varepsilon^2 N_0)/2\), so its modulus is bounded by \(8C\).
+The limit is \(2x/D\ge1\) where \(d\ne0\), including near every
+initial point, and zero where \(d=0\). Dominated convergence gives
+a strictly positive limit, a contradiction. Thus the hull contains
+all axes, and their initial directions put zero in its interior.
 \end{proof}
 
-We vary the lengths by linear interpolation from equal lengths.
-The maps of the half-sectors
+We interpolate linearly from equal lengths, rescaling at each
+parameter \(t\in[0,1]\) by a common positive factor to keep the sum
+of the widths \(2\pi\). Denote the resulting lengths by \(L_j(t)\).
+To see the dependence of the marked seams, first fix the initial
+terminal coefficient at one and prescribe the successive angle
+gaps \(2\sin(\alpha)L_j(t)\). Lemma~\ref{glue} realizes the
+resulting distinct terminal points continuously in the polynomial
+coefficients. For any sequence of parameters tending to a limit,
+compactness gives subsequential limits of the corresponding rays.
+Continuity of the terminal coefficient identifies each limiting ray
+uniquely. Thus the seams are jointly continuous in the parameter
+and arclength, without a separate choice of labels for the roots.
+
+At equal lengths, rotation by \(2\pi/N\) and cyclic relabelling
+produce the same normalized fan by uniqueness in Lemma~\ref{glue}.
+The axes and tips rotate accordingly, so the polynomial in the
+uniformizing plane is \(Q(z)=z^N-X_0^N\).
+For an axis \(u(s)\) parametrized by the fraction of its length
+\(\ell\), the straight side in the flat coordinate gives
+\(u(u')^k=-\ell^k Q(u)\). Thus \(p=u/u'\) tends to zero at the
+apex, and differentiation gives
 \[
-          (X,Y)\longmapsto
-          (X+(b_j-1)Y\cot\alpha,b_jY),
+                        p'=\frac{k+1}{k}(1+\ell^k p^k).
 \]
-where $b_j$ is the ratio of new length to old, respect the gluings.
-They are quasiconformal, with dilatation tending to one for small
-changes, and extend across the isolated marked points. Compactness of
-normalized quasiconformal maps fixing $0,1,\infty$ shows continuity
-of the uniformizations with $X_0=1$, including transport of the axes.
-At equal lengths rotation and reflection give a regular polygon and
-radial axes.
+By uniqueness for this polynomial equation, \(p=\bar p\).
+It follows that \(\bar u/u\) is constant, and continuity and
+nonvanishing give \(u(s)/u(1)>0\) for \(0<s<1\). All the axes
+are therefore radial with the same fractional parametrization.
+
+Here is why the axes also vary continuously, up to both ends.
+Divide an upper half-sector by \(L_j(t)\) and intersect its interior
+with the disk of radius two about zero. This gives a fixed bounded
+convex domain. Write \(F\) for the inverse flat coordinate on it at
+parameter \(t\), including the rescaling. Thus \(F(0)=0\), and
+\[
+ |F||F'|^k=L_j(t)^k\prod_i|F-X_i|.
+\]
+For \(m=2,3\) this implies
+\(|(F^m)'|\le C(1+|F^m|)\) with a uniform \(C\). Integrate along
+chords from points near zero where \(|F|\le1\). Gr\"onwall's
+inequality gives a uniform bound, hence a uniform Lipschitz bound
+for each power up to the boundary. Along any convergent sequence
+of parameters take a subsequence converging uniformly for both
+powers. The limiting functions are holomorphic inside and agree
+with the two powers at the limiting parameter on the open lower
+side, by seam continuity. The differences extend by zero across
+that side, hence vanish by the identity theorem. This proves joint
+continuity of the two powers, and therefore of \(F\), by division
+where \(F^2\ne0\) and by the modulus where \(F^2=0\). In particular the tips vary
+continuously. We can now rescale to \(X_0=1\) along the path.
+
+For the axis \(g(t,s)=F(se^{i\alpha})\) let \(V=\partial_s g\)
+on \(0<s<1\). The equation for the inverse chart continues to the
+open oblique side and makes \(V^k\) jointly continuous and nonzero.
+Choose a continuous \(k\)-th root \(R\) on the parameter strip.
+At each time \(V/R\) is constant along the axis. For fixed
+\(0<c<d<1\) it equals
+\[
+ \frac{g(t,d)-g(t,c)}{\int_c^d R(t,s)\,ds},
+\]
+with nonzero denominator by injectivity. Thus the velocities and
+the lifts of the differential, determined by the constant
+developed velocities divided by \(V\), are jointly continuous
+away from the endpoints.
 
 \begin{lemma}\label{low:contacts}
 There are only finitely many parameters on this path at which two
@@ -2135,51 +2651,59 @@ tips have the same direction from zero.
 \end{lemma}
 
 \begin{proof}
-We verify real analytic dependence up to the endpoints of the path.
-On the compact cyclic cover given by
-$y^k=z/\prod_j(z-X_j)$ use $y\,dz$ instead of $\omega$, changing
-all arm integrals by one common factor. Write $\widetilde W_j$ for
-the new integrals. They are locally holomorphic in the points by
-transporting the star. More explicitly, each lifted arm followed by
-the reverse arm on the next sheet is a cycle with period
-$(1-\lambda)\widetilde W_j$. It can be displaced off the branch
-points before differentiation, as the form is regular there.
-The weighted sum $\sum_j\lambda^{-j}\widetilde W_j$ is a nonzero
-locally constant number. Indeed on the complement of the star the
-two shores of cut $j$ contribute
-$(\lambda^{-1}-1)\lambda^{-j}\widetilde W_j$ to the positively
-oriented boundary integral on a coherent sheet. The integral is
-$2\pi i$ times the residue at infinity there, which is nonzero and
-locally constant since $zy$ tends to a $k$th root of unity.
-
-The ratios $\widetilde W_j/\widetilde W_0$, $1\le j\le k$, give
-local holomorphic coordinates when $X_0=1$. To prove this, suppose
-their derivatives vanish in direction $v$, where $v_0=0$. The fixed
-weighted sum implies vanishing of all arm derivatives. Differentiating
-the displaced cycles over fixed base paths gives the differential
+For this proof take \(y^k=z/\prod_j(z-X_j)\). The periods of
+\(y\,dz\) differ from those of \(\omega\) by a common factor.
+At any fixed configuration on the path write \(W(c)\) for the vector
+of these periods when the arms and tips move together by
 \[
-              \rho_v=a y\sum_j\frac{v_j}{z-X_j}\,dz .
+ m_c(z)=z+\sum_{n=0}^k c_n z^{n+1}.
 \]
-It has at worst double poles, with zero residues, at the tips, as is
-seen in the parameter $(z-X_j)^{1/k}$. All its periods vanish.
-Indeed the preimage of the star has $k$ parallel edges to each tip
-and its complement consists of disks. Its graph cycles are generated
-by differences of lifts of the same arm. The puncture loops around
-the poles contribute zero by the residue calculation.
-
-A meromorphic primitive exists. Projecting by the deck group onto
-the character of $y$ gives a primitive of the form $yR(z)$ with $R$
-rational. At a tip its pole has order at most one in the cover
-parameter, so $R$ is regular there. At the apex the primitive has
-order at least $k+1$ in $z^{1/k}$ by integration and the nontrivial
-character. Thus $R(0)=0$. At infinity the primitive is regular, so
-$R$ grows at most linearly. Hence $R=c_1z$, and
+The tip positions are local coordinates in \(c\) by the Vandermonde
+determinant and \(X_j\ne0\). On a disk containing the arms the
+pullback of the new form is the old form multiplied by
 \[
-        d(zy)=-a y\sum_j\frac{X_j}{z-X_j}\,dz
+ m_c'(z)\left(\frac{m_c(z)}{z}\right)^a
+ \prod_j\left(\frac{m_c(z)-m_c(X_j)}{z-X_j}\right)^{-a}.
 \]
-shows that $v$ is a scaling direction. Since $v_0=0$, it vanishes.
-The inverse function theorem and \eqref{low:actual} give the asserted
-real analytic dependence locally along the interpolation. Each
+All quotients extend polynomially, and the factors are close to one
+on the closed disk for small \(c\). Thus \(W(c)\) is holomorphic,
+with differentiation valid up to the tips. These are the periods of
+the nearby transported arms by continuity of the marked star and
+local exactness at the endpoints.
+
+We claim that \(W(0)\) and the image of \(W'(0)\) span
+\(\mathbb C^N\). Suppose a linear functional \(L\) kills all these
+vectors. For the variation \(z\mapsto z+\tau z^{n+1}\), differentiation
+multiplies the old form by
+\[
+ P_n(z)=(n+1)z^n+a\left(z^n-\sum_j\sum_{r=0}^n z^r X_j^{n-r}\right).
+\]
+This holds for every \(n\ge0\). For \(n>k\) interpolate \(z^{n+1}\)
+at the tips by a polynomial of degree at most \(k+1\) vanishing
+at zero. The difference fixes all tips and hence has zero period
+variation. Thus \(L\) kills the vectors of integrals of
+\(P_n y\,dz\) for every \(n\). Since \(P_0=0\) and \(P_n\) has
+leading term \(n z^n\) for \(n>0\), it also kills all vectors
+of integrals of \(z^n y\,dz\).
+
+This last relation for all \(n\) is closed along the path by
+continuity. It is open as well. In the pullback formula multiply
+the holomorphic factor by \(m_c(z)^n\) and approximate uniformly
+on the arms by Taylor polynomials. The same \(L\) still annihilates
+each resulting vector. A common change of sheet does not affect
+this conclusion. At equal lengths the moment vectors have entries
+\(b_n d_j X_j^n\) with \(b_n>0\) and \(d_j\ne0\), by radial symmetry.
+The first \(N\) vectors form a basis by Vandermonde, proving the claim.
+
+Finally set \(H(c)=m_c(1)W(c)/W_0(c)\). Scaling leaves \(W\)
+unchanged, so the derivative in the \(c_0\) direction is
+\(W(0)/W_0(0)\). A functional annihilating \(H'(0)\) therefore
+kills both \(W(0)\) and the image of \(W'(0)\). Hence \(H'(0)\)
+is invertible. For nearby configurations normalized by \(X_0=1\),
+the entries of \(H\) are \(\lambda^j\ell_j/\ell_0\) by
+\eqref{low:actual}. Applying the local inverse and evaluating
+\(m_c(X_j)\) proves real analytic dependence, including at the
+endpoints of the interpolation. Each
 function $|X_j/|X_j|-X_l/|X_l||^2$ for $j\ne l$ is real analytic
 and initially positive. Its zeros on the compact interval are finite.
 \end{proof}
@@ -2222,23 +2746,40 @@ For the radial list we have
        \sin^2\alpha\,\mathcal D(R)
                =\int_{\mathbb C}|\eta/dz|^2\,dx\,dy>0.
 \end{equation}
-In fact cut the sphere along the radial star. The form $\eta$ on the
-remaining disk is single valued and regular at infinity. Take a
-primitive and let $P_j$ be its value at the copy of the origin just
-clockwise of cut $j$. Its increments from the origin on the two
-shores are $J_j$ and $\lambda^{-1}J_j$, with $J_j$ ending at $R_j$.
-The factor on crossing the tip counterclockwise follows from its
-exponent $-a$. Thus $P_{j+1}-P_j=(1-\lambda^{-1})R_j$, giving
-closure. The positive boundary orientation traverses the clockwise
-shore backwards. In the boundary area integral the two terms
-containing $\bar J_j\,dJ_j$ cancel. What remains is
+Use the sectors between consecutive rays, separating the shores
+even when two angles coincide. In the logarithmic coordinate
+\(\zeta=x+iy\), write \(\eta=F(\zeta)d\zeta\) and
+\(S(\zeta)=-\int_x^\infty F(t+iy)\,dt\).
+Then \(S'=F\) in the interior. On \(c<y<d\) Green's formula gives
+\[
+ 2\int_{c<y<d}|F|^2\,dx\,dy
+  =\Im\left(\int_{y=c}\bar S F\,dx-\int_{y=d}\bar S F\,dx\right)
+\]
+with both lines oriented to the right. Apply it first on rectangles
+with \(x=\pm n\) and the horizontal sides at distance
+\((d-c)/(n+3)\) from the boundaries. The tails of \(F\) are
+uniformly \(O(e^{x/k})\) at the left and \(O(e^{-x})\) at the
+right. On bounded intervals each point has at most one singular
+factor, and \(|1-e^{\zeta-q_j}|\ge |1-e^{x-\Re q_j}|\) with
+\(q_j=\log|X_j|+i\vartheta_j\). A constant times
+\(1+\sum_j|x-\Re q_j|^{-1/k}\) thus dominates \(|F|\) up to
+a null set in \(x\). This bounds \(S\) and justifies passage to the
+shore integrals. A sector of width zero has equal boundary terms.
+
+Let \(P_j\) be the value of the primitive at the copy of the
+origin clockwise of cut \(j\). Its increments from the origin
+on the two shores are \(J_j\) and \(\lambda^{-1}J_j\), with
+\(J_j\) ending at \(R_j\). Indeed the two determinations coincide
+beyond the tip and the turn around it has exponent \(-a\).
+Thus \(P_{j+1}-P_j=(1-\lambda^{-1})R_j\), giving closure.
+In summing the area integrals the clockwise shore is traversed
+backwards. The terms containing \(\bar J_j\,dJ_j\) cancel and
+the remaining area is
 \[
      \tfrac12\Im\sum_j(-\bar P_j+\lambda^{-1}\bar P_{j+1})R_j
             =\sin^2\alpha\,\mathcal D(R),
 \]
-by substitution of the differences of the $P_j$. The area identity
-follows by Stokes' theorem since all local exponents at the corners
-exceed $-1$.
+by substitution of the differences of the \(P_j\).
 
 Subtracting the value after merging adjacent entries $v,w$ into
 $v+w$ from the original form gives
@@ -2270,32 +2811,59 @@ $\vartheta_N=\vartheta_0+2\pi$,
 \[
                0\le g_j\le\pi,\qquad \sum_j g_j=2\pi .
 \]
-The radial integrals are holomorphic on the open tube, by substituting
-$z=e^{q_j}t$ for $0<t<1$. At a directional coincidence the limiting
-integrals are continuous with respect to this specified order, as
-long as points stay distinct. Indeed deletion of intervals of length
-$\epsilon$ around the separated crossings costs
-$O(\epsilon^{1-a})$ uniformly by projection onto the ray. The
-area identity also persists, since the planar integrals are uniformly
-integrable at the distinct moving tips by $2a<2$, with the tails at
-infinity uniformly integrable. Thus the bounded angle branch
-persists at every such boundary point.
+Substitute \(z=e^{q_i}t\), \(0<t<1\), in the radial integrals.
+On the open tube the factors after removal of the integrable
+weight \(t^{a-1}(1-t)^{-a}\) are analytic with locally bounded
+parameter derivatives up to both ends. Thus the integrals are
+holomorphic. For a limit with coincident directions but distinct
+tips use the prescribed order. Specifically, if
+\(2\phi=\Im(q_i-q_j)+2\pi{\bf1}_{i<j}-\pi\), the factor
+\(1-t\exp(q_i-q_j)\) rotated through \(-\phi\) has real part
+\(\cos\phi(1+t\exp(\Re(q_i-q_j)))\ge0\). Take its principal
+power and restore the phase. This agrees with the interior
+branch and fixes the shore on a coincident ray.
 
-It suffices to check strict positivity of this angle at every vertex
-of the polytope. To see this induct on face dimension. In the
-relative interior of a positive-dimensional face take a real vector
-$b$ varying the free gaps nontrivially and preserving the fixed gaps.
-On $q+b\zeta$ let $\Im\zeta$ run over the maximal open interval
-staying in that face. Tied labels have the same component of $b$,
-so their relative radii remain fixed. The angle is bounded harmonic
-on the resulting strip, by locally uniform approximation with the
-angles moved into the open tube. On each boundary line new angular
-coincidences can have equal radii at only finitely many values of
-$\Re\zeta$, since the corresponding components of $b$ differ.
-The induction hypothesis provides strictly positive boundary values
-elsewhere. Map the strip to a disk and apply the Poisson formula for
-bounded harmonic functions, ignoring the exceptional points and the
-two ends, all of harmonic measure zero. This proves strict positivity.
+Near such a configuration, at most one factor at a given
+integration point can approach zero. For a sequence of integrands
+\(f_n\) converging almost everywhere to \(f\), a common constant
+times
+\[
+       t^{a-1}+\sum_j |t-\min(1,|X_j/X_i|)|^{-a}
+\]
+with the current tips gives a majorant \(B_n\). Its integral
+converges to that of the limiting majorant \(B\) by direct
+integration. Apply dominated convergence to
+\(\max(-B,|f_n-f|-B_n)\), bounded in modulus by \(B\) and tending
+to \(-B\), to obtain \(L^1\) convergence. Thus the periods vary
+continuously. The area formula above applies directly at the
+boundary, including zero-width sectors, so the bounded angle
+branch persists there.
+
+It suffices to prove strict positivity at the vertices.
+Induct on the number of gaps strictly between \(0\) and \(\pi\).
+If two such gaps have indices \(i<j\), add \(\zeta\) to exactly
+the \(q_l\) with \(i<l\le j\). The two gaps become
+\(g_i+\Im\zeta\) and \(g_j-\Im\zeta\). Let
+\(a_0<\Im\zeta<b_0\) be the maximal strip on which both are free.
+The prescribed order and relative radii of tied points are unchanged.
+The angle is bounded and harmonic there, as one sees by replacing
+\(q_l(\zeta)\) by
+\((1-\epsilon)q_l(\zeta)+\epsilon\,2\pi i l/N\)
+and passing to the locally uniform limit. On each boundary line
+there are fewer free gaps. A new directional coincidence gives a
+collision at most at one value of \(\Re\zeta\) per pair.
+The boundary values are therefore positive except at finitely
+many points.
+
+For each exception \(p\), put \(p'=\Re p+i(2b_0-a_0)\).
+The nonnegative harmonic function
+\(\log|\zeta-p'|-\log|\zeta-p|\) tends to infinity at \(p\).
+Add \(\epsilon\) times the sum of these functions and
+\(\epsilon(\Re(\zeta^2)+2a_0^2+2b_0^2+1)\) to the angle.
+A negative minimum would be attained in the interior, contrary
+to the minimum principle. Letting \(\epsilon\downarrow0\) gives
+nonnegativity. A positive boundary value rules out the constant
+zero, so the angle is strictly positive throughout.
 
 At a vertex precisely two gaps are $\pi$, all others being zero.
 Indeed two free coordinates would allow variation, and a single free
@@ -2305,15 +2873,19 @@ and $n=N-m$ on the negative ray, with lifts $0,\pi$. Let $w_j^+$
 for $0\le j\le m$ be the integrals of $|\eta|$ over successive
 intervals in increasing radius on the positive ray, beginning at
 zero and ending at infinity. Define $w_j^-$ analogously on the
-negative ray. Rotating a contour through the upper half-plane gives
+negative ray. Integrating on a horizontal line in the upper half-plane and
+letting its height tend to zero gives
 \[
        \sum_{j=0}^m w_j^+ e^{ij\alpha}
         =\sum_{j=0}^n w_j^- e^{i(1-j)\alpha}.
 \]
 The initial phases are zero and $\alpha$, with successive changes
 $+\alpha$ above the positive ray and $-\alpha$ above the negative
-ray. Small detours about the singularities have vanishing integrals,
-as does the large arc by regularity at infinity.
+ray. The horizontal integral is zero by closing the line at height
+\(R\) with vertical sides at \(\pm R\), since the density is
+\(O(|z|^{-2})\). As the lower height tends to zero, the integrable
+function \(|x|^{a-1}\prod_j|1-x/X_j|^{-a}\) dominates the
+integrands because all \(X_j\) are real.
 Set $w_j=w_j^+$ for $j<m$, $w_{N-j}=w_j^-$ for $j<n$ and
 $w_m=w_m^++w_n^-$. The identity says
 $\sum_{j=0}^{N}w_j e^{ij\alpha}=0$, or equivalently
@@ -2367,34 +2939,60 @@ completes the proof of the lemma.
 
 \subsection{Radial cuts at the first contact}
 
-We return to the interpolation of lengths. Until a directional
-coincidence, the radial segments represent the transported axes.
-Indeed they initially agree, and both systems move continuously
-without passing through any other marked point. One can identify
-the punctured spheres locally by an isotopy taking the marked points
-to their new positions. The continued integrals agree by homotopy,
-using continuous initial lifts. A detour shrinking to a terminal
-tip contributes zero in the limit.
+We return to the interpolation of lengths. We compare the axes
+with the radial segments by transporting all moments
+\(\int z^n y\,dz\), \(n\ge0\), where \(P(z)=\prod_j(z-X_j)\)
+and \(y^k=z/P(z)\). The normalization in \eqref{low:forms} differs
+by a common nonzero factor. At equal lengths the two lists agree
+with the initial lifts. A linear relation between the two lists
+valid for every \(n\) persists as long as the arms continue on
+the prescribed sheets.
 
-We record the local change of integration paths for either
-differential. Suppose the consecutive labels $A,B$ have the same
-direction, $A$ is nearer, and $B$ moves from just after $A$ to just
-before it. Write $J$ for either $W$ or $F$. On the new side the
-continuations of the old radial integrals satisfy
+Here are the details of this last assertion. For a small movement
+of the marked tips, pull the paths back by the polynomial \(m_c\)
+used in Lemma~\ref{low:contacts}. It is injective on a disk containing
+the paths for small \(c\), since its polynomial divided difference
+\((m_c(z)-m_c(x))/(z-x)\) is uniformly close to one on the product
+of the closed disk with itself.
+Integrals on the pulled-back paths agree with those on the old paths
+for the same pulled-back differential. To see this, subdivide the
+old path into finitely many pieces in charts with local primitives.
+At a branch point use the coordinate \((z-b)^{1/k}\). The differential
+is regular in this coordinate and the primitives extend to the
+center. Match the lifts at subdivision points away from the branch
+points by short connectors in overlapping charts. The endpoint
+corrections cancel in pairs. This also works for a one-sided limit
+with intermediate tips on a radial segment. Isolate the finitely
+many such passages in separate chart pieces. The lifts on either
+side specify the limiting shores, and the primitive at the center
+is independent of the approach. The pullback is the old \(y\,dz\)
+times a function holomorphic on a disk containing all the paths,
+as in the proof of Lemma~\ref{low:contacts}. Uniform polynomial
+approximation there transfers the relation for all moments.
+The same relations hold for the integrals of \(y\,dz/z\), since
+\[
+ k\,d(yP)=y\left(\frac{P(0)}{z}
+       +\frac{P(z)-P(0)}{z}+(k-1)P'(z)\right)dz,
+\]
+\(P(0)\ne0\), and \(yP\) vanishes at both ends.
+
+Suppose consecutive labels \(A,B\) meet in direction, with \(A\)
+nearer, and \(B\) moves from just after \(A\) to just before it.
+Write \(J\) for either \(W\) or \(F\). On the new side the
+continued old radial integrals satisfy
 \begin{equation}\label{low:bypass}
        J_A^{\rm old}=J_A^r,\qquad
        J_B^{\rm old}=J_A^r+\lambda(J_B^r-J_A^r).
 \end{equation}
-Indeed the factor of $A$ beyond $A$ has phase $+\alpha$ on the old
-side and $-\alpha$ on the new side. For nearby separated directions
-the continued path differs from the new radial one by a circuit of
-$A$ based on a path from the origin to $A$. Shrinking the circuit
-leaves the initial arm, the reversed arm on the changed sheet and
-the new arm to $B$ on that sheet. This proves \eqref{low:bypass}
-also away from contact. In the radial order $B,A$, applying $T^+$
-to the weighted pair gives the continued entries in order $A,B$.
-Reflection reverses the order and conjugates the integrals up to a
-common phase, giving $T^-$ in the reflected case.
+Indeed at contact split the radial path to \(B\) at \(A\).
+The first part is common, while beyond \(A\) just one factor
+changes, from phase \(+\alpha\) on the old side to \(-\alpha\)
+on the new side. This proves the relation for every moment at
+contact, so the transport argument proves it on the new side.
+In radial order \(B,A\), applying \(T^+\) to the weighted pair
+gives the continued entries in order \(A,B\). Reversing the move
+uses \(T^-\). At the cyclic boundary the extra factor \(\lambda\)
+from the lift is canceled by the weight, since \(\lambda^N=\lambda\).
 
 For the rest of this proof ordinary arguments are in units of $\pi$
 and arguments of integrals in units of $\alpha$. Write
@@ -2431,49 +3029,79 @@ by continuity and \eqref{low:actual}, which fix the differences
 modulo $2k$. On adding a turn to the list, the lift in
 \eqref{low:lift} increases by $2(k+1)$.
 
-For $k=3$ a first coincidence is impossible. Three targets on one
-ray violate Lemma~\ref{low:hull}. If two align, the other two must
-be on opposite sides of their line. Their combined phase oscillates
-by less than one unit, since the two summands are monotone in opposite
-senses and each varies by less than one. With the single bypass step,
-the two integrals have phases in a common interval of length less
-than two. This contradicts their prescribed difference. Thus
-Lemma~\ref{low:angular} applies throughout in order three.
+For $k=3$ no two consecutive targets can coincide in direction.
+Three on one ray violate Lemma~\ref{low:hull}. For a pair, let
+$a,b$ be the adjacent gaps on the two sides, in units of $\pi$.
+The remaining gap is less than one, so $a+b>1$. The two outside
+factors together have phase range at most $2-a-b<1$. The two
+prefixes on the ray differ by at most one additional step.
+Their phases therefore lie in a common interval of length less
+than two, contrary to the prescribed difference of two modulo six.
+Thus Lemma~\ref{low:angular} applies throughout in order three.
 
-From now on $k=4$. At most three targets can lie on one ray. For
-three, the two outside contributions again have combined oscillation
-less than one. The bypass contributions of all three radial prefixes
-together have range at most three, since only one prefix can pass two
-roots and the others pass at most one. Thus the three radial phases
-lie in a common open semicircle. At a first contact of three consecutive
-original axes their directions would include an opposite pair by
-\eqref{low:actual}. This excludes an initial triple.
+From now on $k=4$. First work with the original radial formulas,
+allowing arbitrary coincidences of directions. There are at most
+three tips on one ray. For three, the two outside factors again
+have combined range less than one. The steps across the three
+aligned tips contribute a total range at most three. Indeed each
+tip contributes either zero or a step, and only the farthest
+prefix can encounter two steps. Thus all three phases are in a
+common open semicircle, whereas the prescribed directions for
+three consecutive labels include an opposite pair.
 
 For a contacting pair choose $A$ nearer and $B$ farther. Reflect
-if necessary so that the original cyclic order is $A,B,Z,Y,X$.
-Rotate the common ray to the positive axis. The integral to $B$
-is the integral to $A$ followed by a tail gaining one positive
-bypass step. Their integrands lie in a common open semicircle, since
-the other three factors each have variation less than one. The
-prescribed phase increase of two therefore requires more than one
-unit of additional positive variation. By Lemma~\ref{low:hull}
-at least one other tip lies on each side of the line. Consequently
-two are strictly behind $A$ and one ahead, with lifts
+if necessary so that the cyclic order is $A,B,Z,Y,X$. Rotate the
+common ray to the positive real axis. The integral to $B$ is that
+to $A$ followed by a tail with a positive unit step. The integrands
+are in a common phase interval of length less than four, since
+each of the other three factors has range less than one. Hence
+the prescribed increase is exactly two. Write $\theta_Z=u$,
+$\theta_X=-x$, $\theta_Y=-y$ with $0<x\le y$, $0<u<1$,
+$x<1$ and $u+y>1$ by the angular gaps. In comparing the tail
+with the prefix, $Z$ contributes no increase. The other two tips
+contribute at most $1-x$ and $\max(0,1-y)$. Consequently
+$2<1+(1-x)+\max(0,1-y)$ by the strict average bound above.
+We have proved
 \begin{equation}\label{low:entry}
  \theta_X=-x,\quad\theta_Y=-y,\quad\theta_Z=u,\qquad
  0<x\le y<1,\quad 0<u<1,\quad u+y>1,\quad x+y<1 .
 \end{equation}
-Indeed the gap across the negative axis gives $u+y>1$, and the
-total possible additional increase is at most $2-x-y$. The only
-possible simultaneous second alignment is $x=y$. We exclude it
-below, including at this initial event.
+
+We rule out two disjoint pairs before considering an exchange.
+List the tips cyclically as $T_1,T_2,S_1,S_2,Z$, with each
+subscripted pair aligned. Let $a$ be the gap from the $T$ ray
+to the $S$ ray. The preceding bound, applied to the $T$ pair,
+forces $a<1/2$. Indeed the two tips on the side contributing
+the increase must be the $S$ pair. Within each pair the second
+$E$ exceeds the first by two, whether the nearer or farther tip
+comes first. Across the intervening gap,
+\[
+                   E_{S_1}-E_{T_2}=2-5a .
+\]
+To check the lift, $T_2$ has a nonnegative bypass step, two
+nonpositive contributions from the $S$ pair and one positive
+contribution of size less than one from $Z$.
+Thus $-2<E_{T_2}<2$. Reversing the signs gives
+$-2<E_{S_1}<2$. Congruence modulo eight now suffices.
+
+On the other hand, in comparing a point on $S_2$ with one on
+$T_1$, their aligned factors contribute at most two in total.
+The difference due to $Z$ is nonpositive. The factors for $T_2$
+on $S_2$ and $S_1$ on $T_1$ each cost at most $1-a$.
+The mutual contributions of $T_1,S_2$ together cost at most
+$1-a$, by the triangle estimate \eqref{low:reciprocal} proved
+below. Passing to the averages gives
+\[
+      6-5a=E_{S_2}-E_{T_1}\le 2+3(1-a)=5-3a,
+\]
+contradicting $a<1/2$. In particular $x<y$ at entry.
 
 \subsection{Control of a single exchange in order four}
 
 Use the radial order $Y,X,B,A,Z$ on the exchanged side, keeping $A$
 positive real. Denote the lifted ordinary arguments by
 $-y,-x,-d,0,u$ respectively. At entry take $d=0$ with the new
-bypass convention, retaining the old order of any other tied pair.
+bypass convention.
 Use the letters also for the tip coordinates. From
 \eqref{low:actual} and \eqref{low:bypass} we have
 \begin{equation}\label{low:after}
@@ -2486,18 +3114,15 @@ Use the letters also for the tip coordinates. From
 \end{equation}
 for some $C\ne0$. Let $h$ and $\beta$ be the principal
 phases of $D/W_A^r$ and $W_B^r/W_A^r$ in integral units. Then
-$0<h<2$ and $0<\beta<1$. In particular the lifted phases obey
+$0<h<2$ and $0<\beta<1$. The phase relations, initially modulo eight, are
 \begin{equation}\label{low:relations}
  \begin{aligned}
  E_X&=E_A-2+5x,& E_Y&=E_A-4+5y,\\
  E_Z&=E_A+4-5u,& E_B&=E_A+\beta+5d .
  \end{aligned}
 \end{equation}
-The first three relations are inherited from the original radial
-order. For the last, at entry the two radial prefixes on the
-exchanged side have the negative bypass step and a common phase
-range shorter than four. This fixes the difference to be $\beta$
-as a real lift, and continuity preserves it.
+We will fix their real lifts by range estimates, including
+at the entry point.
 
 Set $B-A=|B-A|e^{-i\pi\gamma}$ with $\gamma=0$ at entry.
 We claim the following bounds persist until a return to the original
@@ -2520,6 +3145,19 @@ by a smaller ordinary angle $b\in(0,1)$,
 \end{equation}
 At $s=t=1$ these are the two remaining angles of the triangle $0,P,Q$.
 Use monotonicity for the other points.
+
+On the positive radius, the bounds on the four factors give
+\[
+  u-1\le E_A\le3-x-y-d.
+\]
+At entry the factor for \(B\) contributes zero up to \(A\).
+For \(d>0\), on the ray to \(Z\) the contribution from \(A\)
+is nonnegative and each of the other three is at least \(-u\).
+Indeed a tip of argument \(-\pi v\) with \(u+v\le1\)
+contributes nonnegatively, while for \(u+v>1\) the lower bound is
+\(-(u+v-1)\ge-u\). Thus \(-3u\le E_Z\le4\).
+The difference \(5u+E_Z-E_A-4\) has modulus less than eight,
+so the relation for \(E_Z\) in \eqref{low:relations} is exact.
 
 First suppose $d>0$. We have $u\ge1/2$. Otherwise
 $u+x\le1$, $u+d\le1$. Compare the integrands giving $E_Z$ and
@@ -2544,14 +3182,19 @@ and the arguments of $1-p/A$ and $1-p/B$ in ordinary units are
 $1-\gamma$ and $d-\gamma$. These are their branches inside the
 triangle. At entry the first is the limiting value $1$.
 
-The total phase range on the chord is less than four. Each of the
-last three terms varies by at most one on the straight segment
-and $\psi$ varies by at most $d<1$. The resulting lift of the
-integral phase is $E_A+h$. Indeed at entry the chord is precisely
-the tail after the negative step, and the prefix and tail have
-phases in the same open semicircle. The identity persists by
-continuity as the chord varies, since its integral never vanishes.
-These statements at entry also allow $Y,X$ to be aligned.
+On this chord the phase belongs to the interval
+\[
+ [-1-2\gamma-2d-(1-u),\,1-2\gamma-d+\max(0,u+d-1)] .
+\]
+In fact the contributions from \(X,Y\) are nonnegative and
+at most one each, and that from \(Z\) lies between
+\(-(1-u)\) and \(\max(0,u+d-1)\). The interval has length less
+than four, so the integral has a phase there. Its difference
+from \(E_A+h\) is less than eight in absolute value, using
+the bounds on \(E_A\), \(0<h<2\), \(u+y>1\) and
+\(2\gamma\le1\). Thus its lift is exactly \(E_A+h\).
+These bounds also apply to the negative bypass at entry
+\(d=\gamma=0\), where \(D\) is the tail from \(A\) to \(B\).
 
 For $q\in[0,A]$ one has $\delta_Z(p)-\delta_Z(q)\le\psi$.
 At direction zero the contribution decreases with the radius, and
@@ -2584,6 +3227,16 @@ $\delta_Z(p)\le\max(0,u+d-1)$,
          E_A+h\le1-x-y-2d+\max(0,u+d-1).
 \end{equation}
 
+This last estimate also holds at entry, by the same bounds on the
+negative bypass. As \(\max(0,u+d-1)\le d\) we now have
+\[
+ -y<u-1\le E_A<1-x-y-d .
+\]
+Using \(0\le d\le x\le y\), \(x\le1/2\), \(d\le1/3\)
+and \(0<\beta<1\), the four right sides of \eqref{low:relations}
+all lie strictly between \(-4\) and \(4\). Each therefore gives
+the indicated principal lift, including at entry.
+
 \subsection{Exclusion of further contacts}
 
 At $d>0$ the only remaining directional coincidences are $y=x$ or
@@ -2595,7 +3248,7 @@ contradicting the common open semicircle proved for three aligned
 targets.
 
 \paragraph{A contact of $Y$ and $X$.}
-Suppose $y=x>d$, including the case of $d=0$ at entry.
+Suppose $y=x>d>0$.
 Then $u+x>1$ and $2x+d<1$. If $Y$ is nearer than $X$, the tail
 to $X$ gains a positive step at $Y$. The only possible additional
 increase comes from $Z$ and is at most $u+x-1<1$, since the
@@ -2630,8 +3283,7 @@ Subtracting the phase at $q$ from \eqref{low:chord} now gives at most
 \]
 This holds for every pair of integration points and hence for the
 lifted integral phases. Their difference by \eqref{low:relations}
-is $4+h$, a contradiction. In particular there is no simultaneous
-disjoint contact at entry.
+is $4+h$, a contradiction.
 
 \paragraph{A contact of $X$ and $B$.}
 Let $x=d>0$ and $y>x$. If $B$ is nearer than $X$, then
@@ -2690,13 +3342,10 @@ holds if other labels are provisionally allowed to align. Indeed
 split all the radial integrals at the distinct radii on a common ray.
 Since $A,B$ are adjacent, every third label has the same order
 relative to both and the sole change is the step at $A$ in the
-integral to $B$. The restored formulas exclude a triple by the
-open semicircle argument. The restored lifted difference from $A$
-to $B$ is two, since it is two modulo eight and the prefix and tail
-are in a common interval of length less than four. The other lifts
-are supplied by \eqref{low:relations}. Thus \eqref{low:entry}
-and the exclusion of $x=y$ at entry also preclude any simultaneous
-disjoint pair on return. A tangential contact preserves the same
+integral to $B$. The original-order argument leading to
+\eqref{low:entry} and the subsequent comparison for two disjoint
+pairs used only the radial formulas and the angular gaps. Thus
+neither a triple nor a second pair can occur on return. A tangential contact preserves the same
 description on both sides, since the local detour can be kept fixed
 and the two tip radii remain distinct near contact. This completes
 the induction, also when the prescribed lengths end at a contact.
@@ -2755,8 +3404,7 @@ The difficulty is to control the difference between two periods even
 when the corresponding axes have very different lengths. We replace
 each period by an angular average on a common family of circles.
 The first Fourier mode follows the motion of the averaging interval.
-The higher modes are estimated by the loss of area enclosed by the
-images of the circles. A weighted version of this estimate allows the
+The decrease of a signed area integral bounds the higher modes. A weighted version of this estimate allows the
 circle parameter to range over the whole real line. The proof uses
 finite rational inequalities, proved in Section~\ref{high:verification}.
 Every decimal in an inequality denotes an exact rational number.
@@ -2797,14 +3445,16 @@ Differentiation gives
 Thus \(A_j\) decreases strictly from one to zero, and
 \(0<A_j<u_j<1\) for \(0<s<\infty\), since \(u_j\) is the average of
 \(A_j\) on \([0,s]\). Holomorphicity gives \(f_\phi=i\rho_j f_s\).
-Integrating in \(\phi\) and integrating by parts in \(s\), then
-using the seam identity, yields
+Put \(J_j(s)=\int_0^{2\alpha} f(s,\phi)\hdif\phi\). The seam
+difference at fixed \(s\) is \(i\rho_j J_j'(s)\).
+Integrating by parts in \(s\) and using \eqref{seam} gives
 \begin{equation}\label{high:average}
  -2i\sin\alpha\,I_j=S_{j+1}-S_j
-    =-i\int_0^{2\alpha}\int_0^\infty A_j(s) f(s,\phi)\hdif s\hdif\phi .
+    =-i\int_0^\infty A_j(s)J_j(s)\hdif s .
 \end{equation}
-The boundary term \(\rho_j f\) vanishes at both ends by the estimates
-below. The sign here uses sector \(j\) between seams \(j\) and \(j+1\)
+Indeed \(|J_j|\le C e^{-x}\) by the uniform estimates below.
+They imply absolute convergence and \(\rho_j J_j\to0\)
+at both ends. The sign here uses sector \(j\) between seams \(j\) and \(j+1\)
 in the counterclockwise order.
 
 Fix the seam between the two sectors in question. Define
@@ -2826,43 +3476,75 @@ and \((sp)'/(sp)=b\), we have
 The field \(v\) is real, continuous and piecewise linear in
 \(\Theta\), with \(v(x,0)=0\).
 
-We record the regularity used in the integrations. The levels of \(s\)
-are simple closed curves. Each compact band is covered by finitely
-many pieces with bounded coordinate derivatives and bounded inverse
-derivatives, using the conformal chart at the tips described above.
-The traces match across the seams. Near the apex
-\(U_j(w)=r_j w^{2/k}(1+O(w^2))\) on the first half-sector.
-In particular \(\rho_j=s+O(s^{k+1})\),
-\(x=\kappa\log s+O(s^k)\), and \(\Theta\) is \(\kappa\) times the
-developed angle from the selected seam up to \(O(s^k)\).
-Using the cone coordinate of exponent \(\kappa\), we can normalize
-\(z\) so that \(g=e^{-i\Theta}+O(s^\kappa)\).
-At the other end
-\(U_j(w)=(2r_j/k)\log w+\mathrm{const}+O(w^{-2})\).
-Subtracting its value on the seam at the same \(\chi\) and reflecting
-in the second half gives developed cylinder coordinate
-\(s+i r_j\phi\) up to the transverse sector offset and an exponentially
-small error. With \(c=\sum_j r_j/k\), we have
-\(x=s/c+\mathrm{const}+O(e^{-\eta s})\) and the transverse coordinate
-is \(c\Theta+\mathrm{const}+O(e^{-\eta s})\) for some \(\eta>0\).
-The exponential coordinate at the end now gives
-\(g=c_\infty e^{-i\Theta}+O(e^{-\eta s})\) with \(c_\infty\ne0\),
-decreasing \(\eta\) if necessary. The error estimates for \(g\)
-hold also after one \(x\)- or \(\Theta\)-derivative in each open
-piece, by the same convergent local expansions. At the finitely
-many seams on a circle, including the chosen origin of angles,
-use \(-ig\) as the representative of \(g_\Theta\). This gives
-the uniform end estimate on the whole circle without requiring
-pointwise differentiability across a seam.
+Here are the regularity and endpoint estimates used below.
+We may take \(\sum_j2\alpha r_j=2\pi\), as the circumference of
+the end in the normalized metric is \(2\pi\). Thus
+\(c=\sum_j r_j/k=1\). Write \(Z=\chi+i\phi\) and
+\(V_j(Z)=U_j(\exp(k Z/2))\) on the first half-strip. Then
+\[
+ V_j'=r_j e^Z(1+e^{kZ})^{-1/k}.
+\]
+As \(\chi\to-\infty\), both \(V_j/(r_j e^Z)\) and
+\(V_j'/(r_j e^Z)\) tend uniformly to one. This follows first for
+the derivative and then by integrating along horizontal lines.
+As \(\chi\to+\infty\), \(V_j'\to r_j\) uniformly and vertical
+integration gives \(V_j(Z)-s-i r_j\phi\to0\) uniformly.
+Reflection supplies the corresponding estimates in the other
+half-strip. The inverse chart to the physical plane is conformal
+in the interior, including the tip in the regular coordinate above.
+It continues across each open horizontal side in the local flat
+coordinate. The traces on adjacent sectors coincide along their
+seam. On a compact band \(s\) stays between two positive finite
+bounds and \(\rho_j,\delta_j\) stay bounded away from zero.
+Thus \(g\) is locally Lipschitz with bounded first derivatives
+in each open sector on the band. The moving edges introduce no
+jump of the function. The one-sided bounds and matching traces
+give uniform Lipschitz bounds on compact bands by subdivision.
+
+Near the apex \(\rho_j/s\to1\) and
+\(1-A_j=(\rho_j/r_j)^k\le(s/r_j)^k\), so
+\(x=\kappa\log s+O(s^k)\) by integration. At the other end
+\(\rho_j\to r_j\) exponentially in \(\chi\), hence also in \(s\)
+since \(ds/d\chi\le r_j\). Thus \(sp=\sum_j\rho_j/k\to c\)
+and \(x-s/c\) tends to a constant. We have
+\(\delta_j\to1/N\) and \(\delta_j\to r_j/(kc)\), respectively.
+In particular \(q=p-b\to0\) at both ends. Since \(v(x,0)=0\),
+the bound \eqref{high:velocity} below, which uses only the slopes,
+gives \(|v|\le2\pi q\) and hence \(v\to0\) uniformly.
+
+The cone coordinate has exponent \(\kappa\) at the apex. At the
+outer end the coordinate vanishing at infinity is an analytic
+unit times the exponential of the negative developed coordinate.
+Applying these two local formulas to \(f=1/z\) and using the
+estimates for \(V_j,V_j'\), we obtain, uniformly in the open
+sectors,
+\[
+ -\frac{\partial_\chi f}{f}\longrightarrow\kappa,\ r_j,
+ \qquad \Theta_\phi=\frac{\rho_j}{sp}\longrightarrow\kappa,\ r_j
+\]
+at the inner and outer ends, respectively. Here
+\(\partial_\chi\) holds \(\phi\) fixed. On the chosen seam,
+after scaling \(z\), \(g\to 1,c_\infty\) with \(c_\infty\ne0\).
+Since \(f_\phi=i\partial_\chi f\), the angular derivative of
+\(e^{i\Theta}g\) is bounded by \(o(1)|g|\) on each sector.
+Integration around the circle gives uniform convergence of
+\(e^{i\Theta}g\) to the same constants. It also gives
+\(g_\Theta+ig\to0\) uniformly, using \(-ig\) as the representative
+of \(g_\Theta\) at the finitely many seams on each circle.
+Equation~\eqref{high:transport} then gives \(g_x\to0\) within
+the pieces. In particular \(\rho_j f\to0\) at the two ends,
+since \(f=O(s^{-\kappa})\) at zero with \(\kappa<1\), and
+\(f=O(e^{-s/c})\) at infinity. These bounds also justify
+absolute integration in \eqref{high:average}.
 
 \subsection{Two energy identities}\label{high:energy}
 
 Write \(\havg{\cdot}\) for the mean in \(d\Theta/(2\pi)\),
-\(v_0=\havg v\), \(\sigma^2=\havg{(v-v_0)^2}\), \(u=q/p\), and
+\(v_0=\havg v\), \(\sigma_v^2=\havg{(v-v_0)^2}\), \(u=q/p\), and
 \(C=1.814>\pi/\sqrt{3}\). We use
 \begin{equation}\label{high:velocity}
  \lvert v-v_0\rvert\le\pi q(1-u),\qquad
- \sigma\le Cq(1-u).
+ \sigma_v\le\sigma:=Cq(1-u).
 \end{equation}
 Put \(f(t)=v(2\pi t)\), with period one. Its slopes lie between
 \(-B\) and \(A\), where \(A=2\pi b,\ B=2\pi q\). Set
@@ -2880,7 +3562,7 @@ over one period gives
 \[
  \int_0^1 g_*(f)\ge\frac{4r^3}{3}\left(\frac1A+\frac1B\right).
 \]
-Thus \(\sigma^2\le r^2-2r^3/(3h)\le h^2/3\), since
+Thus \(\sigma_v^2\le r^2-2r^3/(3h)\le h^2/3\), since
 \((h-r)^2(h+2r)\ge0\). This includes \(r=0\).
 
 Unless otherwise specified, integrals of profiles are taken over
@@ -2889,15 +3571,22 @@ Unless otherwise specified, integrals of profiles are taken over
  g=\sum_{n\in\mathbb Z}g_n e^{-in\Theta},\quad m=g_1,\quad
  A=\sum_n n|g_n|^2,\qquad E=\sum_n n(n-1)|g_n|^2 .
 \]
-The image under \(g\) of each circle is a clockwise Jordan curve,
-since \(f\) has one simple pole on its inner side and no zero there.
-Thus \(A=-\Im\havg{\bar g g_\Theta}\) is its enclosed area divided
-by \(\pi\). Differentiating and using \eqref{high:transport} gives
+Parseval's identity for the piecewise smooth periodic trace gives
+\[
+ A=-\Im\havg{\bar g g_\Theta},\qquad
+ E=\havg{|g_\Theta|^2}-A\ge0 ,
+\]
+where nonnegativity follows from \(n(n-1)\ge0\) on the integers.
+Differentiating the signed area integral and using
+\eqref{high:transport} gives
 \begin{equation}\label{high:area}
  A'=-2E,\qquad 0<A\le A(-\infty)=1,\qquad |m|^2\le A+E/2 .
 \end{equation}
 Indeed \(A'=-2\Im\havg{\overline{g_x}g_\Theta}\), in which the
-real transport coefficient drops out. The last inequality follows
+real transport coefficient drops out. The uniform limits give
+\(A(-\infty)=1\) and \(A(+\infty)=|c_\infty|^2>0\).
+Since \(E\ge0\), monotonicity gives both bounds on \(A\).
+The last inequality follows
 by retaining only the negative frequencies in \(|m|^2-A\) and using
 \(|n|\le n(n-1)/2\) there.
 
@@ -2926,8 +3615,11 @@ The profiles used above are uniformly Lipschitz on compact bands,
 including the logarithm since \(g\) stays away from zero there.
 Away from the finitely many interfaces the derivatives are continuous.
 Divide by \(h\) and pass to the limit by dominated convergence.
-The end estimates justify integrations to infinity. Averaging the first equation and integrating
-the last, then applying Cauchy--Schwarz, gives
+The end limits of \(D\) and \(g_\Theta+ig\to0\) imply
+\(\havg{a_1D_2}\to0\) at both ends. Integrate the averaged
+first equation and the last identity on finite intervals,
+then take limits. The term \(\havg{v a_1}\) is
+\(\havg{(v-v_0)a_1}\) by periodicity. Cauchy--Schwarz gives
 \[
  D_1(+\infty)=\int\havg{a_1^2+a_2^2}
    =\int\havg{(v-v_0)a_1}\le\int\sigma^2 .
@@ -2948,7 +3640,7 @@ the first mode and the mean,
 \end{equation}
 For the first bound use Cauchy--Schwarz with weights \(n(n-1)\)
 on \(n\ne0,1\). The other squared factor is
-\(\sum_{n\ne0,1}n|v_{1-n}|^2/(n-1)=\sigma^2\), by pairing
+\(\sum_{n\ne0,1}n|v_{1-n}|^2/(n-1)=\sigma_v^2\le\sigma^2\), by pairing
 \(n=1\pm j\) and using \(v_{-j}=\overline{v_j}\).
 Here \(v_j\) denotes the Fourier coefficient in the same convention.
 For the mean, separate the term in \(m\). The pair \(n=\pm j\),
@@ -2972,7 +3664,8 @@ Set
  h=p\hprof,\qquad R(x)=\int_x^\infty h,\qquad \rho=h/R,\qquad y=1-p .
  \end{gathered}
 \]
-The end estimates give \(0<M_0<\infty\). We have
+Since \(Hp\,dx=e^{-x}\,ds\), the asymptotics of \(x\) at
+both ends give \(0<M_0<\infty\). We have
 \(\hprof'=-y\hprof\le h/N\), \(h'=(b-1)h\), and consequently
 \[
  \begin{gathered}
@@ -3137,38 +3830,36 @@ The spatial term is integrable by Lemma~\ref{high:spatial} and
 \(\int E<\infty\), since the denominator in \eqref{high:space}
 is bounded for fixed \(N\).
 
-Two further integrations by parts retain information on where the
-energy is spent. First, \eqref{high:area} and
-\eqref{high:probability} give
+Keep both integrations by parts on finite intervals.
+By \eqref{high:area} and \eqref{high:probability},
 \begin{equation}\label{high:FT}
- \int F T^2=1-\int G(2-\tfrac32\nu)E.
+ (-GA)'=FA+2GE=F T^2+G(2-\tfrac32\nu)E .
 \end{equation}
-Second, integrate \(2E=(|m|^2-A)'-2\Re(\bar m m')\) against
-\(R^2/2\). The end terms vanish since \(m(-\infty)=1\) and
-\(R(+\infty)=0\). The term \(-iv_0m\) makes no contribution, so
+For the other derivative the term \(-iv_0m\) in
+\eqref{high:low} has zero real pairing with \(m\). Hence
 \begin{equation}\label{high:Renergy}
  \begin{aligned}
- \int R^2 E&=\int Rh(|m|^2-A)-\int R^2\Re(\bar m\hres),\\
- \int R(R-h/2)E&\le\int R^2\sigma T\sqrt E
-                         \le\int CRFbT\sqrt E .
+ \left[\tfrac12 R^2(|m|^2-A)\right]'
+   &= R^2(E+\Re(\bar m\hres))-Rh(|m|^2-A)\\
+   &\ge R(R-h/2)E-CRFbT\sqrt E .
  \end{aligned}
 \end{equation}
-All integrals converge by \(R\le N\), \(F\le1\) and
-\(\int F(1+E)<\infty\).
-
-With \(B,J\) as in Lemma~\ref{high:spatial}, define
+Here \(|m|^2-A\le E/2\), \(|m|\le T\) and \(R\sigma\le CFb\).
+With \(B,J\) as in Lemma~\ref{high:spatial}, put
 \[
+ V_*=-dGA+\tfrac12 JR^2(|m|^2-A),\qquad
  Y=B+JR(R-h/2)+dG(2-\tfrac32\nu).
 \]
-Add to \eqref{high:basic} the nonnegative difference in
-\eqref{high:Renergy} multiplied by \(J\), and use \eqref{high:FT}
-to obtain
+The limits of \(V_*\) at the two ends are \(-d,0\), respectively,
+since \(G(-\infty)=A(-\infty)=m(-\infty)=1\) and
+\(G(+\infty)=R(+\infty)=0\). By \eqref{high:FT} and
+\eqref{high:Renergy}, the integrand on the right in
+\eqref{high:basic} is pointwise at most
 \[
- \herr\le BZ^2+d+\int
- \left\{ F(L_*T-dT^2)+[\hwt+CFb(V+JRT)]\sqrt E-YE\right\}.
+ BE+V_*'+F(L_*T-dT^2)+[\hwt+CFb(V+JRT)]\sqrt E-YE .
 \]
-For fixed \(T\) maximize the integrand over \(\sqrt E\) by
-completing the square. Since \(2-\tfrac32\nu\ge1/2\), the integral
+For fixed \(T\) maximize the last two terms over \(\sqrt E\)
+by completing the square. Since \(2-\tfrac32\nu\ge1/2\), the integral
 of the resulting \(\hwt^2/(4Y)\) is at most \(\hint_{d/2}/4\).
 Use \(\hwt\le\hwt_*\) in the mixed terms. With
 \[
@@ -3180,9 +3871,14 @@ set
  r_1=L_*+\frac{JR}{Y}(m_*+2q_*V),\qquad
  r_2=\frac{(JR)^2q_*}{Y}.
 \end{equation}
-The remaining integrand is bounded by
-\(F[r_0+r_1T-(d-r_2)T^2]\). Lemma~\ref{high:box} below proves
-\(r_2<d\). Maximizing over \(T\) gives
+The remaining terms, apart from \(BE+V_*'\) and the spatial
+square, are bounded by \(F[r_0+r_1T-(d-r_2)T^2]\).
+Lemma~\ref{high:box} below proves \(r_2<d\). Maximize over \(T\),
+integrate on a finite interval and then send its endpoints to
+infinity. The left integrand is nonnegative, the correction
+contributes \(d\) by its endpoint values, and the remaining upper
+bounds are integrable by \eqref{high:log}, Lemma~\ref{high:spatial}
+and the estimate for \(\int F\hnum\) below. This gives
 \begin{equation}\label{high:reduce}
  \herr\le BZ^2+d+\frac{\hint_{d/2}}4+\int F\hnum,\qquad
  \hnum=r_0+\frac{r_1^2}{4(d-r_2)} .
@@ -3371,7 +4067,38 @@ cover by charts and compact subarcs suffices.
 This is the exterior mother body assertion of \cite[Definition 1]{S}.
 It requires no inclusion of the frozen support in $K$.
 
-The complement of a finite planar tree is connected. Thus the germ
+For completeness we verify that the complement of this finite
+planar tree is connected, without requiring regularity of the arcs
+at the vertices. Suppose \(x\) belongs to a bounded complementary
+component \(V\). On each oriented edge take a continuous argument
+of \(z-x\). Fix its value at one vertex, and propagate the
+increments along the tree. There is no conflicting prescription,
+since there is a unique path from that vertex to every other one.
+By shifting each lift by an integral multiple of \(2\pi\), we thus
+obtain a continuous argument on the whole tree. Extend it to a
+continuous real function \(\theta\) on the plane by the Tietze
+extension theorem. On a neighborhood \(U\) of the tree avoiding
+\(x\), the function
+\[
+ L(z)=i\theta(z)+\log((z-x)e^{-i\theta(z)})
+\]
+is well defined with the principal logarithm. As a continuous lift
+it is locally holomorphic and \(L'(z)=1/(z-x)\).
+Take a smooth real function \(f\) compactly supported in \(V\)
+and equal to one near the compact set
+\(\overline V\setminus U\), which contains \(x\).
+The derivatives of \(f\) have compact support in \(U\).
+Using \(\partial_{\bar z}(1/(z-x))=\pi\delta_x\) and writing
+\(u=\Re z\), integration by parts gives
+\[
+ -\pi=\int\frac{\partial_{\bar z}f}{z-x}\,dA
+     =\int_U (\partial_u L)\,\partial_{\bar z}f\,dA
+     =-\int_U L\,\partial_{\bar z}(\partial_u f)\,dA=0 .
+\]
+This excludes bounded components, and compactness leaves only
+one unbounded component.
+
+Thus the germ
 \eqref{band} continues throughout it by the one-ray formula. Its
 jumps are \eqref{perioddiff} and \eqref{jump}. By Proposition~\ref{test}
 the class of Definition~\ref{admissible} contains $\mu_Q$ and places
@@ -3490,23 +4217,35 @@ The vertex $t$ has zero mass by continuity. Hence $\Omega_{ij}$ is
 a continuity set of $\sigma_t$, proving the first equality of
 \eqref{massperiod}.
 
-For the second, truncate the sector at a level above the support and
-use the Cauchy integral formula for a measure. To justify it at the
-vertex, multiply $C_{\sigma_t}$ by a smooth cutoff which is zero on
-$|z-t|\le r$ and one on $|z-t|\ge2r$, with derivative $O(1/r)$.
-Apply $\partial_{\bar z}C_{\sigma_t}=\pi\sigma_t$ and
-Cauchy--Green on the truncated sector. Equivalently smooth the product
-first, since it is smooth along the boundary and its distributional
-derivative is a measure giving that boundary zero mass. The term from
-the derivative of the cutoff is $O(r^{1+a})$ by \eqref{aux}.
-The omitted lengths on the two rays have the same bound. Letting
-$r\downarrow0$ gives the integral around the two rays and the top
-arc, all on the calibrated sheet. The equal radial lengths cancel.
-The top integral is $i$ times the positive angular gap, giving
-\eqref{massperiod} including its choice of lift modulo $2\pi i$.
-On an ordinary edge this cycle agrees with the difference of the
-actions in \eqref{jump} up to a locally constant end winding.
-Differentiation proves \eqref{variation}.
+Write \(\beta=(\theta_j-\theta_i)\bmod 2\pi\) for the positive
+terminal gap. For the two boundary rays alone the winding calculation
+in \S3 gives, off those rays,
+\[
+ 2\pi{\bf1}_{\Omega_{ij}}(w)
+       =\beta-\Delta_j(w)+\Delta_i(w).
+\]
+Each \(\Delta_i\) has mean zero for \(\sigma_t\). Indeed on a fixed
+time interval \([r,R]\subset(0,\infty)\) the ray stays a positive
+distance from the compact support. Fubini gives the mean change of
+argument on this interval as
+\[
+ \int_r^R \Im\bigl(\gamma_i'(s) C_{\sigma_t}(\gamma_i(s))\bigr)\,ds=0.
+\]
+Near each end the ray has strictly increasing projection on a fixed
+direction. Thus on either tail the absolute change of any continuous
+argument about \(w\) is at most \(2\pi\). A larger change would cross
+the line through \(w\) perpendicular to that direction twice.
+The middle part contributes a bounded function on the support, so
+dominated convergence proves the assertion. Averaging the winding
+identity gives \(\sigma_t(\Omega_{ij})=\beta/(2\pi)\).
+
+Finally the rays reach the same high level at equal times. Their
+integrals cancel in \(\gamma_{ij}\). In the end coordinate with
+primitive \(h_t+i\theta\), the connecting arc has constant height and
+angular increase \(\beta\), so its integral is \(i\beta\). This fixes
+the lift in \eqref{massperiod}. On an ordinary edge the sector
+fraction is \(1-b_e\) in \eqref{root:winding}, and \(db_e=-d\mu_Q\)
+by \eqref{jump}. This proves \eqref{variation}.
 \end{proof}
 
 The formula concerns a limit of actual counts along arbitrary
@@ -3516,19 +4255,36 @@ inside an eigenspace enters it.
 \begin{remark}[Moving boundaries at finite degree]
 In \eqref{massperiod} one may also count in the sector bounded by the
 two continued rays at $t_n$, even when one has ceased to minimize.
-Indeed near $t$ the cone charts and angular separation preserve the
-two initial arcs. On the compact middle portions regular geodesic
-continuation is $C^1$ after identifying endpoints. Embeddedness and
-disjointness persist by compactness away from the common vertex and
-local injectivity. The terminal half-lines remain distinct in the end
-coordinate. The sectors therefore vary by isotopy, with indicators
-eventually fixed on any compact set disjoint from the limiting boundary.
-For the moving sectors $\Omega_n$, the open sets
+Indeed the cone charts preserve the distinct initial
+directions. Regular local coordinates give local injectivity in
+the middle, and the terminal half-lines stay separated and
+injective in the end chart. Any new intersection would give a
+sequence of intersection times. Two bounded times have subsequential
+limits, contradicting the embedded limiting pair or local injectivity.
+One unbounded time is impossible by escape, and two are covered by
+the end charts.
+
+To see stability of the side of a point \(w\) off the two rays,
+write \(\gamma_q(s)\) for one continued boundary ray with mark
+\(q\). For \(u\) near \(w\), the ratio
+\[
+        \frac{\gamma_q(s)-u}{\gamma_t(s)-w}
+\]
+is uniformly close to one as \((q,u)\to(t,w)\). This follows
+by compactness on bounded times and the joint limit of
+\(e^{-s}\gamma_q(s)\) at the end. Thus the change in argument
+differs from the limiting one by the difference of the principal
+arguments of this ratio at the two ends. The two angular changes
+are distinct since their terminal directions differ. The sign of
+their difference therefore persists. By the winding formula this
+fixes membership locally, and hence uniformly on compact sets off
+the limiting boundary. For the moving sectors $\Omega_n$, the open sets
 $G_N=\operatorname{int}\bigcap_{n\ge N}\Omega_n$ increase to a set
 containing the interior of the limiting sector. Applying the open-set
 bound for weak convergence to each $G_N$ gives the required lower
 bound for the normalized counts. The same argument with the
-complements gives the upper bound, since the limiting boundary has
+complements gives the upper bound, since the corresponding increasing
+union contains the opposite open sector and the limiting boundary has
 zero mass. This proof applies to $S_n^{(l)}$ with normalization
 $n-l$ for each $0\le l\le k$.
 \end{remark}
@@ -3574,16 +4330,67 @@ the point mass for a collapsed segment. The same common-exterior
 argument gives the mother body, and the hull restriction alone gives
 uniqueness for \eqref{pf}. Equations \eqref{band}--\eqref{pf} remain
 valid as germ statements regardless of collisions of leading roots.
-For the transform on the complement of a nondegenerate segment,
-transport from infinity on the two sides of any open subinterval
-avoiding the roots gives two analytic branches by the ordinary
-equation. Their difference is \eqref{perioddiff} and the distributional
-Cauchy jump gives the oriented density in \eqref{jump}. In detail,
-$\partial_{\bar t} C_{\mu_Q}=\pi\mu_Q$ and integration on the two
-sides yields $(C_j-C_i)\,dt/(2\pi i)$. The Dirichlet image on a
-nondegenerate segment is absolutely continuous by projection, so no
-remaining mass is hidden at the finitely many leading roots. For
-$k=2$ the noncollinear weak limit and supporting tree are already
+For a nondegenerate segment the exterior equation holds on its
+whole complement by analytic continuation. Fix an interior point
+\(t_0\) where \(Q(t_0)\ne0\). To see that both branches extend across
+a common disk, write \eqref{pf} as a system
+\(Y'=f(t,Y)\) for the derivatives of orders \(0,\ldots,k-1\).
+The right side is affine in \(Y\), with holomorphic coefficients
+near \(t_0\). Choose a disk of radius \(r\) about \(t_0\) with
+\(\|f(t,0)\|\le K_0\), Lipschitz constant at most \(K_0\) in \(Y\)
+and \(2rK_0\le1/2\). Starting from any interior point with any
+initial value \(Y_0\), integrate successive right sides from that
+point, beginning with the constant \(Y_0\). The successive
+differences are bounded by \((1+\|Y_0\|)2^{-n}\), \(n\ge1\),
+by integration along chords. Uniform convergence of functions and
+derivatives gives a solution. Two solutions with the same initial
+value agree on any convex subdomain containing that point, by the
+same contraction estimate on each closed chord from it. Taking
+initial values from the two half disks gives holomorphic extensions
+\(C_i,C_j\) satisfying the same equation on the disk. Their
+difference solves the homogeneous equation.
+
+Orient the segment from \(\xi\) to \(\xi'\) and put
+\(b=(\xi'-\xi)/i\). The chart \(t=t_0+bz\) takes the positive
+imaginary direction to the chosen orientation. The two branches
+also have the relative-period description \eqref{perioddiff}.
+Indeed, for \(v=-b,b\), respectively, choose \(c=t_0-v\), set
+\(s=t-c\), and put
+\[
+ w=(1-x^k)/s,\qquad G(w)=\prod_\ell(1-w(\xi_\ell-c))^a .
+\]
+The principal factors are regular for \(0\le x\le1\) at \(t_0\)
+and on \(\Re((t-t_0)/v)>0\). In fact
+\(\Re((\xi_\ell-c)/v)=1\), whereas \(\Re(s/v)>1\) in the
+half-plane. Hence \((\xi_\ell-c)/s\) cannot be real and at least
+one there, or at \(t_0\) since it is a nonroot. Applying
+\eqref{band} after translation and continuing from infinity gives
+\[
+ C(t)=\int_0^1\frac{dx}{sG(w)} .
+\]
+Direct substitution on the cover gives the same integral of
+\(a\eta\) on \(z=c+1/w,\ y=xw/G(w)\), starting at \(t\) and
+ending with \(zy\to1\). Write \(P=1/G\). Up to a common constant
+the action is
+\[
+ A_c=-\log s+\int_0^1\frac{kx^k}{1-x^k}\,(P(w)-1)\,dx .
+\]
+Indeed the omitted integrand \(kx^k/(1-x^k)\) is independent of
+\(c,t\), and \(z(1-x^k)\to s\). The remainder is regular at
+\(x=1\) since \(P(0)=1\). Differentiating and integrating
+\((xP(w)/s)'\) in \(x\) gives \(A_c'=-C\).
+Thus subtraction uses two actual lifts with the same end
+normalization.
+
+In this chart the
+pulled-back Cauchy field is the holomorphic term \(b C_i\) plus
+\(b(C_j-C_i)\mathbf 1_{\Re z>0}\) almost everywhere. Multiplying a
+test function by the holomorphic jump and integrating as in
+\eqref{jump} gives \(d\mu_Q=(C_j-C_i)\,dt/(2\pi i)\).
+The Dirichlet image on a nondegenerate segment is absolutely
+continuous by projection, so there is no remaining mass at the
+finitely many leading roots. For
+\(k=2\) the noncollinear weak limit and supporting tree are already
 given in \cite[Theorem 2]{STT}, and the same moment argument gives
 the mother body.
 
@@ -3593,7 +4400,8 @@ $j(\xi'-\xi)/n$ for $0\le j\le n$ and $n\ge1$. Translating back
 gives the spectral points $\xi+j(\xi'-\xi)/n$ with multiplicities.
 The Riemann sums give the uniform segment law, including the point
 mass when $\xi=\xi'$. The mesh tends to zero, giving Hausdorff
-convergence as well.
+convergence as well. By the same moment comparison on the segment,
+this law is the Dirichlet average in order one.
 
 \begin{corollary}[A family with a leading root of large degree]\label{star}
 Let $Q(z)=z^{k+1}-z$, $k\ge3$. For any allowed lower coefficients,
@@ -3633,7 +4441,12 @@ probability. Both measures are therefore carried by $T_Q$. Theorem~\ref{main}
 has already given a finite tree of area zero with connected complement.
 Equality of exterior germs on this common support set identifies
 the two measures. Equality of their supports now gives the asserted
-formula for $T_Q$.
+formula for $T_Q$. The degree of the central root is exactly
+\(k\). Indeed, the rotations \(z\mapsto\zeta z\) with
+\(\zeta^k=1\) preserve the canceled metric and the high levels.
+Applied to any shortest ray from zero, they give \(k\) different
+rays, as a positive-time point is nonzero. The cancellation bound
+gives at most \(N-1=k\) rays. Now apply Theorem~\ref{root:theorem}.
 \end{proof}
 The moment computation also gives a direct example of the need for
 the support condition in Problem~3. Even before identifying the
@@ -3660,9 +4473,18 @@ On an edge with unit tangent $T$,
 \]
 The tangent factor in the middle expression is essential. For example,
 rotate the three-arm star of Corollary~\ref{star} by $i$, so that
-$Q(z)=z^4+iz$. On the entire open arm $(0,i)$ the jump period of
-$\eta$ is real and nonzero, by \eqref{jump}. Thus its real part does
-not vanish on that arm.
+$Q(z)=z^4+iz$. Every point of the open arm $(0,i)$ is ordinary.
+Indeed the local description in Section~\ref{sec:transfer} gives one
+disjoint half-arc per active ray, and an interval has room for
+only one on each side by the intermediate value theorem. On this
+entire arm the jump period of
+$\eta$ is real and nonzero, by \eqref{jump}. This can also be
+seen directly at every point \(t_0\) of the arm. Among the finitely
+many local branches, some pair ties along a sequence
+\(t_0+is_n\) with \(s_n\downarrow0\). Differentiating their
+real-part equality at \(s=0\) gives \(\Re(i(C_i-C_j))=0\).
+Separation gives \(C_i\ne C_j\). Thus the real part of this
+derivative period does not vanish on the arm.
 
 \begin{proposition}\label{rotation}
 Fix a noncollinear simple-root quartic and any ordinary open edge.
@@ -3678,9 +4500,41 @@ The identification $y\mapsto y/b$ preserves $\omega$ and multiplies
 $\eta$ by $1/b$. The metric is preserved, so the edge rotates too.
 Use integral cycles represented by finite sums of oriented
 \(C^1\) pieces in the regular part of the cover, with integer
-multiplicities and zero total boundary. As usual, representatives
-can avoid the finitely many branch points and ends. The following
-argument counts their period germs directly.
+multiplicities and zero total boundary. Representatives can
+avoid the finitely many branch points and ends.
+
+Here is the reduction explicitly for the period of a jump. Cut the
+two paths at small positive times and again far out at the normalized
+end. In each punctured chart connect the two cut points \(u_0,u_1\)
+by \(\exp((1-x)\log u_0+x\log u_1)\), \(0\le x\le1\), staying
+within the larger endpoint radius. Use \(z=t+u^k\), \(y=uF(z)\)
+at the tip and \(u=1/z\) at the end. Different choices of \(F\) in
+the first chart differ by a constant \(k\)-th root of unity absorbed
+in \(u\). For the mark \(s\) near \(t\), transport the connecting
+arcs by keeping their projections fixed. In the tip chart the new
+coordinate is \(u(1-(s-t)/(z-t))^a\). On the end chart the point
+stays on the normalized sheet. The two local forms for \(a\eta\) are
+\[
+ F(s+u^k)\,du,\qquad -a\,\frac{p_s(u)}{1-su}\,du .
+\]
+Both have primitives on the full disks. Thus the connectors give
+exactly the differences of the removed integrals as germs. The two
+middle pieces, with opposite signs, and the connectors form an
+integral cycle for \(k(C_i-C_j)\). On that very cycle the
+\(\omega\)-period gives \(A_i-A_j\) up to an integer multiple
+of \(2\pi i\) fixed in the neighborhood. Indeed at the base
+point the initial connector integrates \(k u^k F(t+u^k)\,du\).
+On the terminal connector use the primitive
+\[
+ -\log u-\int_0^u\frac{p_t(v)-1}{v}\,dv,
+\]
+taking the linear interpolation of logarithms in the exponential
+parametrization. Both evaluations recover the corresponding endpoint
+differences in \eqref{action}. In the neighborhood the derivatives
+of the two expressions coincide by differentiation of the compact
+ordinary arcs and \eqref{perioddiff}.
+
+We now count period germs directly.
 
 The moving regular surface in \((t,z,y)\)-space is second countable.
 Take a countable cover by open charts on which, for fixed parameter
@@ -3709,6 +4563,11 @@ as a holomorphic germ cannot vanish on an open subarc. Hence for
 each remaining rotation the real part of its rotated value is a
 nontrivial real analytic germ on the subarc. Its zeros are isolated
 for each representing function and chart, so their union is countable.
+The exceptional rotations cannot exhaust the unit circle, whose real
+projection contains an interval. Likewise the image of any nonempty
+open edge under the imaginary part of a local action difference
+contains an interval by \eqref{jump}. Thus the countable locus cannot
+exhaust the rotated edge.
 \end{proof}
 A period germ identically zero cannot give the nonzero jump density.
 The proposition concerns the literal derivative-period equation with
@@ -3800,9 +4659,10 @@ To treat the other coefficient, put
  U_*=\frac{v_0-v}{\pi q(1-u)},\qquad y_0=\frac{\Theta}{2\pi}.
 \]
 This function of \(y_0\) has mean zero and \(|U_*|\le1\)
-by \eqref{high:velocity}. By \eqref{high:transport} its derivative
-is \(2(u-\chi)/(u(1-u))\), where
-\(\chi=(v_\Theta+q)/p\) takes values in \([0,1]\) and has mean \(u\).
+by \eqref{high:velocity}. On every open piece the derivative
+\(-2v_\Theta/(q(1-u))\) lies in \([-2/u,2/(1-u)]\)
+by \eqref{high:transport}. By continuity and subdivision,
+every secant slope lies in the same interval.
 For an arc \(I\) of fractional length \(s_0\),
 \begin{equation}\label{high:arc}
  \left|\int_I U_*\hdif y_0\right|\le s_0(1-s_0).
@@ -4145,12 +5005,16 @@ be the Maclaurin polynomials for cosine and sine of degrees 12 and
  T(x)=-2p^2z C_{12}(pz)=\sum_{j=0}^{13}d_jx^j,\qquad
  T'(x)=4p^2[C_{12}(pz)-pz S_{11}(pz)].
 \]
-On this interval \(|F'-T|\le .003\) and \(|F''-T'|\le .1\).
-Indeed replacing \(\pi\) by \(p\) in the exact centered formulas
-with cosine and sine costs at most \(10^{-5}\) times the respective
-bounds \(4p+2p^2\) and \(8p(1+p)+4p^2(2+p)\)
-for the parameter derivatives. The truncation errors are at most
-\(2p^2 p^{14}/14!\) and \(4p^2(p^{14}/14!+p^{14}/13!)\).
+For \(|z|\le1\) put \(r=\pi z\), \(t=pz\). The next terms bound
+\(|\cos t-C_{12}(t)|\le.000105\) and
+\(|\sin t-S_{11}(t)|\le.000467\). Using
+\(|\pi-p|\le.00001\), \(|\pi^2-p^2|\le.00007\),
+\(|\pi^3-p^3|\le.00031\) and the Lipschitz bounds for cosine and sine gives
+\[
+ |\pi^2\cos r-p^2 C_{12}(t)|\le.0013,\qquad
+ |\pi^2 r\sin r-p^2 t S_{11}(t)|\le.017 .
+\]
+Hence \(|F'-T|\le.003\) and \(|F''-T'|\le.1\).
 Set
 \[
  P(x)=2+\sum_{j=1}^{14} b_j x^j,\qquad
@@ -4542,9 +5406,11 @@ using its equivalent form
 Neither refinement changes the target inequality.
 The separate calculation uses \(1\,114\) subboxes of the six starting
 boxes and \(211\,357\) leaves, for \(422\,708\) nodes including the
-initial splits. The file \texttt{check\_lean\_plans.py} compares
-regenerated data with the subdivision files. This comparison alone
-does not certify the inequalities at the leaves.
+initial splits. Of the subboxes, \(177\) use the initial enclosure
+and \(937\) the refinements. The file \texttt{check\_lean\_plans.py}
+compares regenerated data with the subdivision files. The Lean
+proofs independently recompute and verify the inequalities on the
+leaves and combine the bounds for each of the six starting boxes.
 
 \subsection{Final scalar comparisons}
 \label{high:totalsproof}

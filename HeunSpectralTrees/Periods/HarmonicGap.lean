@@ -39,7 +39,7 @@ theorem harmonic_gap (hs : IsCompact (μ : Measure ℂ).support)
   have hi : Integrable (fun x => logBump r (t-x)) (μ : Measure ℂ) := by
     have hc := (continuous_logBump hr).comp ((continuous_const (y := t)).sub continuous_id)
     have hu' := hc.continuousOn.integrableOn_compact (μ := (μ : Measure ℂ)) hs
-    rw [IntegrableOn,Measure.restrict_eq_self_of_ae_mem (μ : Measure ℂ).support_mem_ae] at hu'
+    rw [IntegrableOn,Measure.restrict_eq_self_of_ae_mem (s := (μ : Measure ℂ).support) (μ : Measure ℂ).support_mem_ae] at hu'
     exact hu'
   have hz := (integral_eq_zero_iff_of_nonneg (fun x => logBump_nonneg hr (t-x)) hi).mp h₀
   have hnull : (μ : Measure ℂ) (ball t (r/2)) = 0 := by
@@ -65,9 +65,11 @@ theorem two_branch_gap (hs : IsCompact (μ : Measure ℂ).support)
   rcases lt_or_gt_of_ne hn with h₁|h₁
   · refine harmonic_gap hs (A := fun u => -A u-(c:ℂ)) (hz.neg.sub analyticAt_const) ?_
     filter_upwards [h,ha'.eventually_lt hb' h₁] with u hu hu'
+    change (A u).re < (B u).re at hu'
     simp only [hu,max_eq_left (neg_le_neg hu'.le),Complex.sub_re,Complex.neg_re,Complex.ofReal_re]
   · refine harmonic_gap hs (A := fun u => -B u-(c:ℂ)) (hw.neg.sub analyticAt_const) ?_
     filter_upwards [h,hb'.eventually_lt ha' h₁] with u hu hu'
+    change (B u).re < (A u).re at hu'
     simp only [hu,max_eq_right (neg_le_neg hu'.le),Complex.sub_re,Complex.neg_re,Complex.ofReal_re]
 
 end HeunSpectralTrees.Periods

@@ -67,7 +67,7 @@ theorem term_le {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) (he : t ≠ centre Q i j) :
 theorem ae_centres (Q : Fin (k+1) → ℂ) (i : Fin (k+1)) :
     ∀ᵐ t ∂(volume.restrict (Ioo (0:ℝ) 1)), t ∈ Ioo (0:ℝ) 1 ∧ ∀ j, t ≠ centre Q i j := by
   refine (ae_restrict_mem measurableSet_Ioo).and (ae_all_iff.mpr fun j => ?_)
-  exact ae_restrict_of_ae (ae_neq _ _)
+  exact ae_restrict_of_ae (ae_iff.mpr (by simp))
 
 end
 end HeunSpectralTrees.LowRadial

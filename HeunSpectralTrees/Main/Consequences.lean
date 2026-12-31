@@ -12,14 +12,11 @@ open Bornology Metric Operator
 
 variable {k : ℕ} (A : Operator k)
 
-/-- The remaining joint connectivity and separation statements
-are displayed as hypotheses. In particular, the support is the locus of
+/-- Joint connectivity of the simple stratum is the remaining hypothesis. In particular, the support is the locus of
 shortest rays for the original metric. -/
 theorem spectral_consequences (hk : 1 < k)
     (hn : ¬ Collinear ℝ ((A.Q k).roots.toFinset : Set ℂ))
-    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable})
-    (ha : ∀ w ∈ spectralTree k (A.Q k), (A.Q k).eval w ≠ 0 →
-      DistinctActiveAt (fun t => metricHeight k (A.Q k) t - heightConstant k) w) :
+    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable}) :
     ∃ μ : ProbabilityMeasure ℂ,
       Tendsto A.spectralMeasure atTop (𝓝 μ) ∧
       Tendsto (fun i => hausdorffDist ((A.spectralRoots i).toFinset : Set ℂ)
@@ -44,8 +41,10 @@ theorem spectral_consequences (hk : 1 < k)
         convexHull ℝ ((A.Q k).rootSet ℂ) ∧ (ν : Measure ℂ) ≪ volume ∧
         solvesExterior k (A.Q k) ν ∧
         ∀ᶠ z in cobounded ℂ, cauchy ν z = cauchy μ z := by
-  obtain ⟨μ,hw,hpot,hs,hK,hhaus,had,haux,hsu⟩ := limit_from_geometry A hk hn hc ha
+  obtain ⟨μ,hw,hpot,hs,hK,hhaus,had,haux,hsu⟩ := limit_from_geometry A hk hn hc
   have hm := multiplicity_lt_order A.degree_top hn
+  have ha (w : ℂ) (hw : w ∈ spectralTree k (A.Q k)) :=
+    Energy.active_at_tie hk A.degree_top A.monic hm hw
   have hK' : IsCompact (μ : Measure ℂ).support := hs ▸ hK
   obtain ⟨he,hi,h0,hu⟩ := spectral_height_identity A hm hK' hpot
   have hdim := spectral_tree_dimension A hm ha

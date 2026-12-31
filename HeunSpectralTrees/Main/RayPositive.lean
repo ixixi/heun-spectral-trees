@@ -53,29 +53,33 @@ theorem positive_mass (hk : 0 < k) (hQ : Q.Monic)
   let G := massDensity k Q t D
   have hh : ContinuousAt G z := by
     have ha := rational_analytic hξ ht hq F
-    unfold G
-    simp_rw [massDensity_eq]
-    exact ha.continuousAt.mul (multiplier_law hk ht hq ha).1.continuousAt
+    have hx := ha.continuousAt.mul (multiplier_law hk ht hq ha).1.continuousAt
+    refine hx.congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
+    exact massDensity_eq k Q t D w
   have hp : 0 < (G z).re := massDensity_pos k ht hq hD
   let b := (G z).re / 2
   have hb : 0 < b := half_pos hp
   obtain ⟨u,hu',v,hv,h⟩ := eventually_prod_iff.mp (exhaust_plateau hξ ht hq)
   have he : ∀ᶠ w in 𝓝 z, b ≤ (G w).re :=
-    hh.re.eventually (ge_mem_nhds (half_lt_self hp))
+    (Complex.continuous_re.continuousAt.comp hh).eventually (le_mem_nhds (half_lt_self hp))
   obtain ⟨r,hr,h₀⟩ := Metric.eventually_nhds_iff_ball.mp (hv.and he)
   have hv' : 0 < volume.real (ball z r) :=
     ENNReal.toReal_pos (measure_ball_pos volume z hr).ne' (measure_ball_lt_top.ne)
   refine ⟨volume.real (ball z r)*b,mul_pos hv' hb,?_⟩
   filter_upwards [hu'] with n hn
   have hi := massDensity_integrable hk hQ hξ F (hu.smooth n)
-  rw [← integral_re hi]
+  have eqR : (∫ w, massDensity k Q t (rationalPart ξ t F) w * exhaust ξ t n w).re =
+      ∫ w, (massDensity k Q t (rationalPart ξ t F) w * exhaust ξ t n w).re := (integral_re hi).symm
+  rw [eqR]
   have hj : ∫ w, (ball z r).indicator (fun _ => b) w = volume.real (ball z r)*b := by
     rw [integral_indicator measurableSet_ball, setIntegral_const,smul_eq_mul]
   rw [← hj]
   refine integral_mono_of_nonneg (ae_of_all _ fun _ => indicator_nonneg (fun _ _ => hb.le) _)
     hi.re (ae_of_all _ fun w => ?_)
+  dsimp only
   by_cases hw : w ∈ ball z r
-  · rw [indicator_of_mem hw,h hn (h₀ w hw).1,mul_one]
+  · have hex : exhaust ξ t n w = 1 := h hn (h₀ w hw).1
+    rw [indicator_of_mem hw,hex,mul_one]
     exact (h₀ w hw).2
   obtain ⟨a,ha,he'⟩ := hu.range n w
   rw [indicator_of_notMem hw,he',mul_re,ofReal_re,ofReal_im,mul_zero,sub_zero]

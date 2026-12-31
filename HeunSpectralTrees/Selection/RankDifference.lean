@@ -25,6 +25,7 @@ theorem analytic_differences (ha : ∀ i, AnalyticAt ℂ (A i) X) (i : ι) :
     AnalyticAt ℂ (actionDifferences A i) X :=
   AnalyticAt.pi fun j : {j // j ≠ i} ↦ (ha j.val).sub (ha i)
 
+omit [Fintype ι] in
 theorem differences_derivative (ha : ∀ i, AnalyticAt ℂ (A i) X)
     (i : ι) (v : κ → ℂ) (j : {j // j ≠ i}) :
     fderiv ℂ (actionDifferences A i) X v j =
@@ -36,6 +37,7 @@ theorem differences_derivative (ha : ∀ i, AnalyticAt ℂ (A i) X)
   rw [fderiv_fun_sub (ha j.val).differentiableAt (ha i).differentiableAt]
   rfl
 
+omit [Fintype ι] in
 theorem differences_section (ha : ∀ i, AnalyticAt ℂ (A i) X)
     (hs : Function.Surjective (fun v : κ → ℂ ↦ fun i ↦ fderiv ℂ (A i) X v))
     {T : κ → ℂ} (ht : ∀ i, fderiv ℂ (A i) X T = 1) (i : ι)

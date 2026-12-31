@@ -11,6 +11,7 @@ noncomputable section
 variable {X Y ι : Type} [TopologicalSpace X] [TopologicalSpace Y]
   [Fintype ι] [DecidableEq ι]
 
+omit [Fintype ι] in
 theorem product_continuousAt (s : Finset ι) {g : X → ι → ℂ} {x : X}
     (h : ∀ j ∈ s, ContinuousAt (fun z => g z j) x) :
     ContinuousAt (fun z => ∏ j ∈ s, g z j) x := by

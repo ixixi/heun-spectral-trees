@@ -80,7 +80,7 @@ theorem energy_positive (hγ : ∀ i, IsShortestRay k Q t (Γ i))
   have hu := exhaust_cut hγ hk hd hQ hm hq hξ hc ht
   obtain ⟨z,hz,hz',hD⟩ := nonzero_regular hγ hk' hQ hm hq hξ hinj hn
   obtain ⟨a,ha,he⟩ := positive_mass hk' hQ hξ hu hz hz' hD
-  have h := ha.trans_le (ge_of_tendsto (energy_limit hγ hk hd hQ hm hq hξ hc ht).re he)
+  have h := ha.trans_le (ge_of_tendsto ((continuous_re.tendsto _).comp (energy_limit hγ hk hd hQ hm hq hξ hc ht)) he)
   rw [mul_re,ofReal_re,ofReal_im,zero_mul,sub_zero] at h
   exact pos_of_mul_pos_right h Real.pi_pos.le
 

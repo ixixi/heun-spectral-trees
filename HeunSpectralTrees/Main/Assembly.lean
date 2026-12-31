@@ -2,15 +2,14 @@ module
 
 public import HeunSpectralTrees.Main.Patch
 public import HeunSpectralTrees.Main.RootClosure
-public import HeunSpectralTrees.Main.Regularity
+public import HeunSpectralTrees.Main.RayPair
 public import HeunSpectralTrees.Main.Hull
 public import HeunSpectralTrees.Main.Product
 
-/-! # Reduction to the remaining geometric assertions
+/-! # Selection from joint connectivity
 
-The hypotheses in this section are explicit proof obligations. In particular
-connectivity and separation of active derivatives
-still have to be supplied from the geometry.
+The fixed-slice energy identity supplies separation of the active derivatives.
+The joint connectivity hypothesis concerns only the simple stratum.
 -/
 @[expose] public noncomputable section
 
@@ -22,9 +21,7 @@ variable {k : ℕ} (A : Operator k) {μ ν : ProbabilityMeasure ℂ}
 
 theorem limit_from_multiplicity (hk : 1 < k)
     (hm : ∀ z, (A.Q k).rootMultiplicity z < k)
-    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable})
-    (ha : ∀ w ∈ spectralTree k (A.Q k), (A.Q k).eval w ≠ 0 →
-      DistinctActiveAt (fun t => metricHeight k (A.Q k) t - heightConstant k) w) :
+    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable}) :
     ∃ μ : ProbabilityMeasure ℂ, Tendsto A.spectralMeasure atTop (𝓝 μ) ∧
       logKernel μ =ᵐ[volume] (fun t => metricHeight k (A.Q k) t - heightConstant k) ∧
       (μ : Measure ℂ).support = spectralTree k (A.Q k) ∧
@@ -43,7 +40,7 @@ theorem limit_from_multiplicity (hk : 1 < k)
     (fun _ hx => centeredHeight_continuous A.pos hx) ((local_ray_formula A.pos).analytic A.pos) (fun _ h => h.2.1)
     (oneRay_exclusion A.pos) hp
     (by rw [he,hu]; exact fun _ _ hq => (local_ray_formula A.pos).envelope A.pos A.degree_top A.monic hm hq)
-    (by rw [he,hu]; exact ha)
+    (by rw [he,hu]; exact fun _ => Energy.active_at_tie hk A.degree_top A.monic hm)
     (by rw [he]; exact fun _ => root_in_closure A.pos A.degree_top A.monic hm)
   rw [he,hu] at h
   obtain ⟨μ,hw,hpot,hs,hK,hhaus⟩ := h
@@ -56,9 +53,7 @@ theorem limit_from_multiplicity (hk : 1 < k)
 
 theorem limit_from_geometry (hk : 1 < k)
     (hn : ¬ Collinear ℝ ((A.Q k).roots.toFinset : Set ℂ))
-    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable})
-    (ha : ∀ w ∈ spectralTree k (A.Q k), (A.Q k).eval w ≠ 0 →
-      DistinctActiveAt (fun t => metricHeight k (A.Q k) t - heightConstant k) w) :
+    (hc : IsPreconnected {x ∈ oneRayDomain k | (monicPolynomial x.1).Separable}) :
     ∃ μ : ProbabilityMeasure ℂ, Tendsto A.spectralMeasure atTop (𝓝 μ) ∧
       logKernel μ =ᵐ[volume] (fun t => metricHeight k (A.Q k) t - heightConstant k) ∧
       (μ : Measure ℂ).support = spectralTree k (A.Q k) ∧
@@ -68,7 +63,7 @@ theorem limit_from_geometry (hk : 1 < k)
       admissible k (A.Q k) μ ∧
       auxiliaryLocus k (A.Q k) = spectralTree k (A.Q k) ∧
       (μ : Measure ℂ).support ⊆ convexHull ℝ ((A.Q k).rootSet ℂ) := by
-  exact limit_from_multiplicity A hk (multiplicity_lt_order A.degree_top hn) hc ha
+  exact limit_from_multiplicity A hk (multiplicity_lt_order A.degree_top hn) hc
 
 theorem recovery_from_limit (h : Tendsto A.spectralMeasure atTop (𝓝 μ)) :
     Operator.recoverPolynomial k (fun m => ∫ z, z^m ∂(μ : Measure ℂ)) = A.Q k := by

@@ -35,7 +35,7 @@ theorem IsShortestRay.center_ratio_deriv (hγ : IsShortestRay k Q t γ) (hk : 0 
       ((k:ℂ) + (γ s-ξ)/(γ s-t) -
         (γ s-ξ)*deriv (fun z => Q.eval z) (γ s) / Q.eval (γ s)) / k := by
     have hq := (hγ.regular hk hd hm hs).2
-    linear_combination (norm := field_simp; ring) ((γ s-ξ) / (γ s-t)) * h₂
+    linear_combination (norm := (field_simp; ring)) ((γ s-ξ) / (γ s-t)) * h₂
   rw [h₄,h₃,show (γ s-ξ)/(γ s-t) = 1 + (t-ξ)/(γ s-t) by field_simp; ring] at h₁
   convert! h₁ using 1
   ring
