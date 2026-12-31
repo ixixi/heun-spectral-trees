@@ -1,0 +1,64 @@
+import HeunSpectralTrees.Finite.BoxPlan
+
+namespace HeunSpectralTrees.Finite.High.Generated
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLUUU : Verified 1 ⟨⟨1111979166,1130208333⟩,⟨203125000,218750000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 7) (bits := 0x18d4e27130e263502c6271363531a986b5b89c4c14)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLUUL : Verified 1 ⟨⟨1093750000,1111979166⟩,⟨203125000,218750000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 6) (bits := 0x1ce20c682c6273587318814)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLUU : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨203125000,218750000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 0 row1_ULUUUULUUUUUULLUUU row1_ULUUUULUUUUUULLUUL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLULUU : Verified 1 ⟨⟨1111979166,1130208333⟩,⟨187500000,203125000⟩,⟨937500000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 8) (bits := 0x18ac614c627116c702631163813188b0c6a635362b1853189c4582)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLULUL : Verified 1 ⟨⟨1111979166,1130208333⟩,⟨187500000,203125000⟩,⟨875000000,937500000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 7) (bits := 0x18d4c6a6c5630a62b18530e271363531a982)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLULU : Verified 1 ⟨⟨1111979166,1130208333⟩,⟨187500000,203125000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 2 row1_ULUUUULUUUUUULLULUU row1_ULUUUULUUUUUULLULUL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLULL : Verified 1 ⟨⟨1093750000,1111979166⟩,⟨187500000,203125000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 7) (bits := 0x18d4e27130e263502c6271363531a98735b189c4c14)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLUL : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨187500000,203125000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 0 row1_ULUUUULUUUUUULLULU row1_ULUUUULUUUUUULLULL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLU : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨187500000,218750000⟩,⟨875000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 1 row1_ULUUUULUUUUUULLUU row1_ULUUUULUUUUUULLUL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLLU : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨203125000,218750000⟩,⟨750000000,875000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 7) (bits := 0x18c2c687014c707017131a835c40a0)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLLL : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨187500000,203125000⟩,⟨750000000,875000000⟩,⟨875000000,1000000000⟩⟩ := by
+  apply Verified.packed (fuel := 8) (bits := 0x18e0c602e263506b8814c626b18d07318817b18d31a98d4c31a9ec6340a0)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULLL : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨187500000,218750000⟩,⟨750000000,875000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 1 row1_ULUUUULUUUUUULLLU row1_ULUUUULUUUUUULLLL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUUUULL : Verified 1 ⟨⟨1093750000,1130208333⟩,⟨187500000,218750000⟩,⟨750000000,1000000000⟩,⟨875000000,1000000000⟩⟩ := by
+  exact Verified.join 2 row1_ULUUUULUUUUUULLU row1_ULUUUULUUUUUULLL
+
+end HeunSpectralTrees.Finite.High.Generated

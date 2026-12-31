@@ -1,0 +1,33 @@
+# Local research and administrative files
+/AGENTS.md
+/AGENT.md
+/docs/
+/notes/
+/reviews/
+/control/
+/audit/
+/source/
+/reference/
+/scratch/
+/proof-notes/
+/*.zip
+/.env*
+__pycache__/
+*.pyc
+
+# Lean and verification output
+/.lake
+/build/
+/.cache/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ir.sig
+*.log
+
+# Keep the manuscript and its matching PDF
+/paper/*
+!/paper/main.tex
+!/paper/main.pdf

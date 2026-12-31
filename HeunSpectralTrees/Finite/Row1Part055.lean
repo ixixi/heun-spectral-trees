@@ -1,0 +1,37 @@
+import HeunSpectralTrees.Spatial.Proofs.Tight
+
+namespace HeunSpectralTrees.Finite.High.Generated
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUUUU : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨968750000,1000000000⟩,⟨968750000,1000000000⟩⟩ := by
+  apply Speed.tightPacked (fuel := 8) (bits := 0x18c2e610f6171b884c61630b630b185a0d62862b1842630b118502)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUUUL : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨968750000,1000000000⟩,⟨937500000,968750000⟩⟩ := by
+  apply Speed.tightPacked (fuel := 7) (bits := 0x18ac610c617b084c461630b185a0d6862b142630b118502)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUUU : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨968750000,1000000000⟩,⟨937500000,1000000000⟩⟩ := by
+  exact Verified.join 3 row1_ULUUUULUUUULULUUULUUUUUU row1_ULUUUULUUUULULUUULUUUUUL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUULU : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨937500000,968750000⟩,⟨968750000,1000000000⟩⟩ := by
+  apply Speed.tightPacked (fuel := 7) (bits := 0x1ad0c56284c616230a0c606b4262b18502)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUULL : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨937500000,968750000⟩,⟨937500000,968750000⟩⟩ := by
+  apply Speed.tightPacked (fuel := 7) (bits := 0x1ad0d6284c61630a0c60634262b18502)
+  decide +kernel
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUUL : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨937500000,968750000⟩,⟨937500000,1000000000⟩⟩ := by
+  exact Verified.join 3 row1_ULUUUULUUUULULUUULUUUULU row1_ULUUUULUUUULULUUULUUUULL
+
+set_option maxHeartbeats 20000000 in
+theorem row1_ULUUUULUUUULULUUULUUUU : Verified 1 ⟨⟨1139322916,1148437500⟩,⟨148437500,156250000⟩,⟨937500000,1000000000⟩,⟨937500000,1000000000⟩⟩ := by
+  exact Verified.join 2 row1_ULUUUULUUUULULUUULUUUUU row1_ULUUUULUUUULULUUULUUUUL
+
+end HeunSpectralTrees.Finite.High.Generated
