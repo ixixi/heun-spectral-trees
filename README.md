@@ -1,16 +1,22 @@
-# Proposed answers to Problems 1–3 of Boris Shapiro
+# Van Vleck spectral trees for high-order Heun operators
 
-This project proposes answers to the three problems in §§6–7, pp. 22–23 of Boris Shapiro’s [*Van Vleck spectra of high-order Heun operators: finite-band universality and exterior asymptotics*](https://doi.org/10.1007/s13324-026-01290-8), *Analysis and Mathematical Physics* **17**, article 6 (2027). All problem and equation numbers below follow that published edition.
+**Proposed answers to Boris Shapiro’s Problems 1–3**
 
-**Preprint, 31 December 2026 (s03).** Read the [paper](paper/main.pdf) or its [single-file TeX source](paper/main.tex). The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
+This project addresses the three problems in §§6–7, pp. 22–23 of Boris Shapiro’s [*Van Vleck spectra of high-order Heun operators: finite-band universality and exterior asymptotics*](https://doi.org/10.1007/s13324-026-01290-8), *Analysis and Mathematical Physics* **17**, article 6 (2027). All problem and equation numbers below follow that published edition.
+
+**[Read the illustrated paper](paper/main.pdf)** · [Single-file TeX source](paper/main.tex)
+
+**Preprint, 31 December 2026 (s04).** The manuscript has not been peer reviewed. The accompanying files include Lean proofs and arithmetic certificates.
 
 Shapiro determined the limiting holomorphic moments of the spectral zeros and proved weak convergence when the leading roots are collinear. For noncollinear roots, a probability with a planar density can have the same moments as a measure on a tree. **Which measure do the spectral zeros select?**
+
+Start with [Figure 1, p. 2](paper/main.pdf#page=2). The Dirichlet probability measure on the shaded triangle and the limiting spectral probability measure on the three arms have the same holomorphic moments. [Figure 2, p. 10](paper/main.pdf#page=10) shows how competing shortest rays select a branch, and [Figure 4, p. 24](paper/main.pdf#page=24) relates the switch to the mass on an edge.
 
 The proposed answers below concern Heun operators of Fuchs index one and order $k\ge 3$. The monic leading polynomial $Q$ has degree $k+1$ and noncollinear roots, possibly repeated. The lower coefficients are arbitrary fixed polynomials with $\deg Q_j\le j+1$.
 
 ## Problem 1. A positive mother body
 
-The normalized counting measures of the linear Van Vleck parameters converge weakly to a positive measure on a finite tree. Its logarithmic potential agrees with that of Shapiro’s averaged frozen Toeplitz measure on the unbounded component of the complement of the two supports. Every leaf is a root of $Q$. A root can also be a branch point, as at the center of the $k$-armed star for $Q(z)=z^{k+1}-z$. [Colbrook](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/1032-heun-star-counterexample/aim1032.pdf) gives the full-sequence limit for $k=3$ with zero lower coefficients. Section 6 of that manuscript (p. 5) also states the same star and probability law for all $k\ge3$ along $n=kq$, again with zero lower coefficients. Here the result holds along the full sequence for every $k\ge3$ and arbitrary fixed lower coefficients satisfying the degree bounds.
+The normalized counting measures of the linear Van Vleck parameters converge weakly to a positive measure on a finite tree. Its logarithmic potential agrees with that of Shapiro’s averaged frozen Toeplitz measure on the unbounded component of the complement of the union of the two supports. Every leaf is a root of $Q$. A root can also be a branch point, as at the center of the $k$-armed star for $Q(z)=z^{k+1}-z$. [Colbrook](https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/research/solutions/1032-heun-star-counterexample/aim1032.pdf) gives the full-sequence limit for $k=3$ with zero lower coefficients. Section 6 of that manuscript (p. 5) also states the same star and probability law for all $k\ge3$ along $n=kq$, again with zero lower coefficients. Here the result holds along the full sequence for every $k\ge3$ and arbitrary fixed lower coefficients satisfying the degree bounds.
 
 ## Problem 2. Convergence and support
 
@@ -22,7 +28,7 @@ $$
 
 ## Problem 3. Periods, jumps and uniqueness
 
-Write $\omega=y\,dz$ on the curve $y^k=(z-t)/Q(z)$. The exterior Cauchy transform is the relative period $\frac{1}{k}\int_b\omega/(z-t)$ along the outgoing path from the point above $t$ to the end where $zy\to1$. When the shortest ray changes across an oriented edge, the jump is $C_i-C_j=-\Pi'(t)$. The WKB action period $\Pi$ integrates $\omega$ out along the ray selected on the left and back along the one selected on the right.
+Write $\omega=y\,dz$ on the curve $y^k=(z-t)/Q(z)$. The exterior Cauchy transform is the relative period $\frac{1}{k}\int_b\omega/(z-t)$ along the outgoing path from the point above $t$ to the end where $zy\to1$. When the shortest ray changes across an oriented ordinary edge, the jump is $C_i-C_j=-\Pi'(t)$. The WKB action period $\Pi$ integrates $\omega$ out along the ray selected on the left and back along the one selected on the right.
 
 For quartic $Q$ ($k=3$), Shapiro’s equation (25) near infinity determines the spectral measure uniquely within the following class. A compactly supported finite positive measure $\rho$ is admissible if, for each $t$ in its support with $Q(t)\ne 0$, there exists a compactly supported probability $\sigma_t$ in the $z$-plane whose Cauchy transform satisfies
 

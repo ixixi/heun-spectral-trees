@@ -5,11 +5,31 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{tikz}
+
+% Spectral-tree figures. The manuscript already loads TikZ.
+\definecolor{hstInk}{HTML}{152F44}
+\definecolor{hstOcean}{HTML}{006B78}
+\definecolor{hstClay}{HTML}{A94416}
+\definecolor{hstSlate}{HTML}{536775}
+\tikzset{
+  hst/.style={x=1cm,y=1cm,>=stealth,draw=hstInk,text=hstInk,
+    line cap=round,line join=round,font=\small,inner sep=2pt},
+  hst head/.style={font=\small\sffamily\bfseries,text=hstInk},
+  hst note/.style={font=\footnotesize\sffamily,text=hstSlate},
+  hst guide/.style={draw=hstSlate!75,line width=.48pt,dash pattern=on 2.2pt off 2.4pt},
+  hst fine/.style={draw=hstSlate,line width=.55pt},
+  hst main/.style={draw=hstOcean,line width=1.24pt},
+  hst alt/.style={draw=hstClay,line width=1.13pt},
+  hst root/.style={circle,minimum size=4.8pt,inner sep=0pt,draw=hstInk,
+    line width=.85pt,fill=white},
+  hst dot/.style={circle,minimum size=4.2pt,inner sep=0pt,fill=hstInk,draw=none}
+}
+
 \usepackage[hidelinks,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Proposed answers to Problems 1--3 of Boris Shapiro
-  on Van Vleck spectra of high-order Heun operators},
+\hypersetup{pdftitle={Van Vleck spectral trees for high-order Heun operators.
+  Proposed answers to Boris Shapiro's Problems 1--3},
   pdfauthor={YURI ODAGIRI},
-  pdfsubject={Preprint, 31 December 2026 (s03)}}
+  pdfsubject={Preprint, 31 December 2026 (s04)}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,8 +52,8 @@
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
-\title{Proposed answers to Problems 1--3 of Boris Shapiro\\[4pt]
-\large on Van Vleck spectra of high-order Heun operators}
+\title{Van Vleck spectral trees for high-order Heun operators\\[4pt]
+\large Proposed answers to Boris Shapiro's Problems~1--3}
 \author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
 \date{Preprint \enspace$\cdot$\enspace 31 December 2026}
 \begin{document}
@@ -41,37 +61,34 @@
 \begin{center}
 \begin{minipage}{0.9\linewidth}
 \small\centering
-This preprint has not been peer reviewed. The accompanying files
-include the Lean proofs and the arithmetic certificates for the
-computer-assisted estimates.
+This preprint has not been peer reviewed. The companion repository
+\href{https://github.com/ixixi/heun-spectral-trees}{\texttt{ixixi/heun-spectral-trees}}
+contains the Lean proofs, arithmetic certificates and instructions for reproducing the checks.
 \end{minipage}
 \end{center}
 \begin{abstract}
-This paper proposes answers to Problems~1--3 of Boris Shapiro on the
-Van Vleck spectra of Heun operators of Fuchs index one and order
-$k\ge3$. Shapiro's holomorphic moments determine the exterior
-potential, yet a probability with a planar density can have the same
-moments as a measure on a tree. Which measure do the spectral zeros
-select?
+This paper addresses Problems~1--3 of Boris Shapiro for Heun operators
+of Fuchs index one and order $k\ge3$. The limiting holomorphic moments
+of the Van Vleck zeros can describe both a measure with a planar
+density and a measure on a tree. Which measure do the zeros select?
 
-For a leading polynomial $Q$ with noncollinear roots, including
-repeated roots, the proposed weak limit is a positive mother body
-on a finite tree. Every leaf is a root of $Q$. The spectra converge
-in Hausdorff distance to the union of the roots and the parameters
-$t$ for which two or more shortest rays run from $t$ to infinity in
-the metric $|(z-t)/Q(z)|^{1/k}|dz|$. The argument identifies the
-limit before using computer-assisted estimates to exclude cycles.
+Suppose the leading polynomial $Q$ has noncollinear roots, possibly
+repeated. For any fixed lower coefficients satisfying the degree
+bounds, the normalized counting measures converge weakly to a positive
+mother body on a finite tree. Every leaf is a root of $Q$. The spectra
+converge in Hausdorff distance to the union of the roots and the
+nonroots $t$ admitting at least two shortest rays from $t$ to infinity in the
+metric $|(z-t)/Q(z)|^{1/k}|dz|$. We identify the limit before using
+computer-assisted estimates to exclude cycles.
 
-The proposed formula for the exterior Cauchy transform is a relative
-period. Switching between shortest rays gives a jump equal to the
-negative derivative of a WKB action period. For a quartic $Q$ with
-noncollinear roots, the proposed limit is the unique compactly
-supported finite positive measure $\rho$ whose Cauchy transform solves
-Shapiro's third-order equation near infinity and which passes the
-following test. For each $t\in\operatorname{supp}\rho$ with $Q(t)\ne0$,
-there is a compactly supported probability $\sigma_t$ whose Cauchy
-transform satisfies $C_{\sigma_t}(z)^3=(z-t)/Q(z)$ for planar almost
-every $z$.
+The exterior Cauchy transform is a relative period. Across an ordinary
+edge its jump is the negative derivative of the action difference
+between the two shortest rays. For quartic $Q$ with noncollinear roots the limit
+is the unique compactly supported finite positive measure $\rho$ whose Cauchy transform solves
+Shapiro's third-order equation near infinity and which satisfies the
+following local condition. For each $t\in\supp\rho$ with $Q(t)\ne0$
+there is a compactly supported probability $\sigma_t$ such that
+$C_{\sigma_t}(z)^3=(z-t)/Q(z)$ for planar almost every $z$.
 \end{abstract}
 
 \section{Shapiro's three problems}\label{sec:intro}
@@ -115,20 +132,70 @@ roots the Dirichlet average following \eqref{moment2} has a planar
 density on $K$ and the same limiting moments. These moments alone
 cannot establish concentration on a tree.
 
-The proposed answer in Theorem~\ref{main} is that the spectral zeros
-select a positive measure on a finite tree. Its logarithmic potential
-agrees with that of Shapiro's averaged frozen Toeplitz measure on the
-unbounded component of the complement of the two supports
-\cite[Definition~1 and Proposition~5]{S}. Every leaf is a root of $Q$.
-A root can also be a branch point. For example, for $Q(z)=z^{k+1}-z$
-the tree in Corollary~\ref{star} has $k$ arms meeting at the root $0$.
+Theorem~\ref{main} identifies the limit as a positive measure on a
+finite tree. Its logarithmic potential agrees with that of Shapiro's
+averaged frozen Toeplitz measure on the unbounded component of the
+complement of the union of the two supports
+\cite[Definition~1 and Proposition~5]{S}.
+Every leaf is a root of $Q$, but a root can be a branch point.
+Figure~\ref{fig:hst-supports} compares the Dirichlet average with the
+spectral limit for $Q(z)=z^4-z$. The root at $0$ joins the three arms.
+See Corollary~\ref{star} and, for zero lower coefficients in this
+example, Colbrook~\cite{C}.
 
-\paragraph{Problem 2. How can the support be recovered?}
-For fixed $k$, Section~\ref{sec:finish} recovers $Q$ from the first
-$k+2$ Laurent coefficients of the exterior Cauchy transform by
-inverting \eqref{moment2}. The next step is a distance comparison
-for each proposed spectral parameter $t$. It gives a candidate for
-both the support of the weak limit and the Hausdorff limit of the spectra.
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \foreach \dx in {0,8.2}{
+    \begin{scope}[xshift=\dx cm]
+      \coordinate (O) at (0,0);
+      \coordinate (R) at (0:1.80);
+      \coordinate (U) at (120:1.80);
+      \coordinate (D) at (240:1.80);
+      \ifdim\dx pt=0pt
+        \node[hst head] at (.32,2.12) {Dirichlet average};
+        \fill[hstOcean!9] (R)--(U)--(D)--cycle;
+        \begin{scope}
+          \clip (R)--(U)--(D)--cycle;
+          \foreach \s in {-3.0,-2.82,...,3.3}
+            \draw[hstOcean!45,line width=.35pt] (\s,-1.7)--++(2.2,3.4);
+        \end{scope}
+        \draw[hstOcean,line width=.75pt] (R)--(U)--(D)--cycle;
+        \node at (.32,-2.08) {Support $K$};
+      \else
+        \node[hst head] at (.32,2.12) {Spectral limit};
+        \draw[hst guide] (R)--(U)--(D)--cycle;
+        \foreach \p in {R,U,D} \draw[hst main,line width=1.65pt] (O)--(\p);
+        \node at (.32,-2.08) {Support $T_Q$};
+      \fi
+      \foreach \p in {R,U,D,O} \node[hst root] at (\p) {};
+      \node[left=3pt] at (U) {$\zeta$};
+      \node[left=3pt] at (D) {$\zeta^2$};
+      \node[right=3pt] at (R) {$1$};
+      \node[left=3pt,fill=white,inner sep=1pt] at (O) {$0$};
+    \end{scope}
+  }
+  \node at (4.42,.51) {$Q(z)=z^4-z$};
+  \draw[hstSlate!55] (3.14,.05)--(5.70,.05);
+  \node[hst note] at (4.42,-.34) {Same holomorphic moments};
+  \node at (4.42,-.80) {$M_0,M_1,M_2,\ldots$};
+\end{tikzpicture}
+\caption{Two supports for the same exterior Cauchy germ, with
+$\zeta=e^{2\pi i/3}$. Hatching indicates support only.
+The spectral zeros select the three arms on the right. Circles mark
+roots of $Q$, including the branch point at $0$.}
+\label{fig:hst-supports}
+\end{figure}
+
+
+\paragraph{Problem 2. How does the exterior germ determine the support?}
+For noncollinear roots and fixed $k$, reconstruction has two steps. First recover $Q$
+from the first $k+2$ Laurent coefficients $M_0,\ldots,M_{k+1}$ of the
+exterior Cauchy transform by inverting \eqref{moment2}
+(Section~\ref{sec:finish}). Then include every root and each
+nonroot with at least two shortest rays to infinity. At an ordinary
+edge both local branches extend holomorphically across the edge.
+The distance comparison selects a different branch on each side.
 
 For noncollinear roots each multiplicity is at most $k-1$. Use the
 metric completion at the finite singularities of
@@ -144,11 +211,10 @@ high level $L$ define
 \end{equation}
 A \emph{shortest ray} is a shortest segment to such a level continued
 normally to infinity. A \emph{tie} means that two or more such rays
-exist. Define
+exist. The metric changes with the point being tested. Define
 \begin{equation}\label{tree}
  T_Q=Z(Q)\cup\{t\notin Z(Q):\text{there is a tie at }t\}.
 \end{equation}
-Here the metric changes with the point being tested.
 
 \begin{theorem}[Spectral selection and tree]\label{main}
 For noncollinear roots, with arbitrary fixed lower coefficients,
@@ -165,12 +231,12 @@ the roots a tie of $d$ rays has degree $d$. The measure is a positive
 mother body for the averaged frozen measure of \cite{S}.
 \end{theorem}
 
-\paragraph{Problem 3. Which periods determine the jumps?}
-The proposed rule selects the branch associated with a shortest ray.
-When two rays exchange roles, the derivative of their action difference
-determines the jump. For the uniqueness question we use a local test
-suggested by the zeros of the polynomial solutions $S$. The auxiliary
-probability in the $z$-plane may depend on the spectral parameter $t$.
+\paragraph{Problem 3. Which periods give the jumps? What ensures uniqueness for quartics?}
+The jump comes from differentiating an action difference when two
+shortest rays exchange roles. For uniqueness we supplement the
+exterior equation with a local test suggested by the zeros of the
+polynomial solutions $S$. The auxiliary probability in the $z$-plane
+may depend on the spectral parameter $t$.
 
 \begin{definition}\label{admissible}
 A compactly supported positive finite measure is \emph{admissible for $Q$}
@@ -210,29 +276,43 @@ is precisely the equation in \cite[(25)]{S}. The exterior germ and
 the pointwise test \eqref{aux} recover the whole support.
 \end{theorem}
 
-Admissibility confines all candidates to one tree
-(Proposition~\ref{test}). For a quartic with noncollinear roots, the planar law following
-\eqref{moment2} also has a transform satisfying \cite[(25)]{S} near
-infinity. With the appropriate winding at the end, $\Pi/(2\pi i)$ gives
-the limiting fraction of Stieltjes zeros between the rays
+For any quartic with noncollinear roots the Cauchy transform of
+the planar Dirichlet law also solves \cite[(25)]{S} near infinity.
+Figure~\ref{fig:hst-supports} illustrates why an additional condition
+is needed. Proposition~\ref{prop:pf} fixes the exterior germ.
+By Proposition~\ref{test} the support of every admissible candidate
+is contained in $T_Q$.
+Since this tree has area zero and connected complement, the germ then
+determines the measure (Section~\ref{sec:finish}).
+
+With the end arc taken counterclockwise from $i$ to $j$, $\Pi/(2\pi i)$
+gives the limiting fraction of Stieltjes zeros in that sector
 (Theorem~\ref{counts}). Its variation gives the Van Vleck mass.
+On an ordinary edge $\Re\Pi=0$. Differentiation along the edge gives
+$\Re(T\Pi')=0$, where $T$ is the unit tangent.
 For a quartic with simple noncollinear roots, fix an ordinary open
 edge. Proposition~\ref{rotation} shows that for all but countably many
 rotations, the condition in \cite[(26)]{S} for integral cycles with
 nonzero period germs can hold at only countably many points of the
-rotated edge. The jump condition includes the tangent.
+rotated edge. Figure~\ref{fig:hst-rotation} illustrates the role of $T$.
 
 \paragraph{Plan of the argument.}
-Sections~\ref{sec:band}--\ref{sec:selection} continue the exterior data
-in the joint space of coefficients and parameters to identify the
-limit before establishing the tree property. Section~\ref{root:section}
-counts the half-arcs at each root. Section~\ref{sec:transfer}
-constructs the finite graph and excludes cycles subject to an
-orientation condition on a polygon. Sections~\ref{low:section}
-and~\ref{high:section} establish this orientation with the arithmetic
-checks in the appendix. Section~\ref{sec:finish} assembles the
-argument, treats the collinear case and recalls the classical
-order-two result of \cite[Theorem~2]{STT}.
+The key to spectral selection is connectedness in the \emph{joint}
+space of pairs $(Q,t)$ with $Q$ simple, $Q(t)\ne0$ and one shortest
+ray (Corollary~\ref{connected}). Sections~\ref{sec:band}--\ref{sec:selection}
+use this space to continue the exterior data before the topology of
+$T_Q$ for a fixed $Q$ is known. To rule out spectral accumulation
+at nonroots with a unique shortest ray, we need only the implication
+from \eqref{aux} to a tie.
+The converse follows after convergence in Section~\ref{det-selection}.
+
+Section~\ref{root:section} counts the half-arcs at each root.
+Section~\ref{sec:transfer} constructs the finite graph and reduces
+the exclusion of cycles to an orientation test for a polygon of periods.
+Sections~\ref{low:section} and~\ref{high:section} prove the required
+orientation with the arithmetic checks in the appendix.
+Section~\ref{sec:finish} assembles the argument, treats the collinear
+case and recalls the classical order-two result of \cite[Theorem~2]{STT}.
 \smallskip
 \tableofcontents
 
@@ -426,7 +506,7 @@ $a\int_{M_\ell b-b}\eta$, using transport of the lifted chain. This
 describes monodromy separately from switching the selected branch.
 
 \begin{proposition}\label{prop:pf}
-For $k\ge 2$ put $\alpha=1-a$. All these germs satisfy
+For $k\ge 2$ put $\alpha=1-a$. Each germ $C_b$ in \eqref{action} satisfies
 \begin{equation}\label{pf}
  \mathcal L_k C_b=-\frac1{k-1},\qquad
  \mathcal L_k=\sum_{j=0}^k
@@ -647,6 +727,11 @@ The cone angle is \(N(a_i-a_j)/k\), proving the second equality.
 In particular every sector contains a root. A direction determines its ray by the cone chart and ordinary
 geodesic uniqueness, so their number is at most $N$.
 
+Figure~\ref{fig:hst-rays} shows how the larger of two local heights
+gives $H_Q$. The two panels distinguish the variable $z$ along a ray
+from the parameter $t$ that determines the metric.
+
+
 \begin{lemma}\label{localmax}
 If the minimizing rays are $b_1,\ldots,b_d$ at a parameter, then in a
 neighborhood in $t$ and the labelled roots,
@@ -658,6 +743,51 @@ The branches in this formula are holomorphic actions continued from
 the base point. A continuing ray minimizes exactly when its branch
 attains the maximum. Splitting a multiple root is allowed.
 \end{lemma}
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (2.78,2.22) {Two shortest rays at $t_0$};
+  \fill[hstOcean!6] (3.62,-1.42) rectangle (5.85,1.42);
+  \draw[hst guide] (3.62,-1.42)--(3.62,1.42);
+  \draw[hst fine] (5.0,-1.42)--(5.0,1.42);
+  \node[above] at (5.0,1.42) {$h_{t_0}=L$};
+  \node[hst note] at (4.35,0) {end};
+  \draw[hst main,->] (0,0) .. controls (1.14,-1.30) and (2.31,-.86) ..
+    (3.62,-.86)--(5.80,-.86);
+  \draw[hst alt,->] (0,0) .. controls (1.14,1.30) and (2.31,.86) ..
+    (3.62,.86)--(5.80,.86);
+  \node[hst dot] at (0,0) {};
+  \node[left=3pt] at (0,0) {$t_0$};
+  \node[text=hstOcean] at (1.76,-1.25) {$b_i$};
+  \node[text=hstClay] at (1.76,1.25) {$b_j$};
+  \foreach \s in {1,-1}{
+    \node[hst dot] at (5,\s*.86) {};
+    \draw[hst fine] (4.78,\s*.86)--(4.78,\s*.64)--(5,\s*.64);
+  }
+  \node at (2.78,-1.94) {$\dist_{ds_{t_0}}(t_0,\{h_{t_0}=L\})=L-H_Q(t_0)$};
+  \begin{scope}[xshift=10.35cm]
+    \node[hst head] at (0,2.22) {Across the tie};
+    \draw[hst fine,->] (-2.66,-1.23)--(2.68,-1.23);
+    \draw[hst guide] (0,-1.23)--(0,.21);
+    \draw[hst alt,dashed,line width=.85pt] (-2.42,-.86)--(0,.21);
+    \draw[hst main,dashed,line width=.85pt] (0,.21)--(2.42,-.86);
+    \draw[hst main,line width=1.65pt] (-2.42,1.28)--(0,.21);
+    \draw[hst alt,line width=1.65pt] (0,.21)--(2.42,1.28);
+    \node[text=hstOcean,above] at (-2.15,1.25) {$H_i$};
+    \node[text=hstClay,above] at (2.15,1.25) {$H_j$};
+    \node[hst dot] at (0,.21) {};
+    \node[below] at (0,-1.23) {$t_0$};
+    \node at (0,-1.94) {$H_Q=\max(H_i,H_j)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{An ordinary tie, schematically. Left, the rays in the $z$-plane
+meet a high level normally at distinct points. Right, a transverse
+slice in the $t$-plane. As $t$ varies, so does the metric. The shorter
+continuation gives the higher branch. In the right panel the solid portions trace $H_Q$.}
+\label{fig:hst-rays}
+\end{figure}
+
 \begin{proof}
 Start on a small circle about $t$ using the cone coordinate with the
 chosen label in \eqref{gaps}. Continue $dz/ds=1/y$ in a regular tube
@@ -1327,6 +1457,54 @@ width vector of sum $2\pi$ gives a full tie by cyclic gluing along
 the seams. The marked surface varies continuously in projective
 root coordinates.
 \end{lemma}
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (2.55,3.94) {Half-sector in the flat metric};
+  \fill[hstOcean!8] (0,0)--(5.52,0)--(5.52,1.85)--(1.85,1.85)--cycle;
+  \draw[->,hst fine] (0,0)--(0,2.86) node[above] {$Y$};
+  \draw[->,hstInk,line width=.8pt] (0,0)--(5.84,0) node[right] {$X$};
+  \draw[hst main,line width=1.65pt] (0,0)--(1.85,1.85)
+      node[midway,above left] {$\ell_j$};
+  \draw[hst alt,dashed] (1.85,1.85)--(5.52,1.85);
+  \node[hst dot] at (0,0) {};
+  \node[below=2pt] at (0,0) {$0$};
+  \node[hst root] at (1.85,1.85) {};
+  \node[above=3pt] at (1.85,1.85) {tip};
+  \draw[<->,hst fine] (5.18,.06)--(5.18,1.79) node[midway,left=2pt] {$L_j/2$};
+  \draw[hst fine] (.82,0) arc(0:45:.82);
+  \node at (1.26,.40) {$\alpha_0$};
+  \node[below=2pt] at (3,0) {seam $j$};
+  \begin{scope}[xshift=8.5cm]
+    \node[hst head] at (2.05,3.94) {Sector cut along its axis};
+    \fill[hstOcean!8] (0,0) rectangle (4.85,1.55);
+    \fill[hstOcean!4] (0,1.55) rectangle (4.85,3.1);
+    \foreach \yy in {0,3.1}{
+      \draw[->,hstInk,line width=.8pt] (0,\yy)--(4.85,\yy);
+      \node[left=3pt] at (0,\yy) {apex};
+      \draw[hst main,line width=1.65pt] (0,\yy)--(0,1.55);
+      \draw[hst main,->] (0,\yy)--(0,{.60*1.55+.40*\yy});
+      \node[hst dot] at (0,\yy) {};
+    }
+    \draw[hst alt,dashed] (0,1.55)--(4.85,1.55);
+    \draw[<->,hst fine] (4.48,.06)--(4.48,3.04)
+       node[pos=.32,left=2pt] {$L_j$};
+    \node[hst root] at (0,1.55) {};
+    \node[left=3pt] at (0,1.55) {tip};
+    \node[below=2pt] at (2.33,0) {seam $j$};
+    \node[above=2pt] at (2.33,3.1) {seam $j+1$};
+    \node[hst note] at (2.05,2.31) {reflected copy};
+    \node[hst note] at (2.05,.77) {first copy};
+  \end{scope}
+\end{tikzpicture}
+\caption{Doubling a half-sector for $k=4$. The dashed sides of the
+two copies are glued together. The right panel shows the topology
+after cutting the axis. Identify the two thick segments in the
+directions of the arrows to recover the sector.}
+\label{fig:sector}
+\end{figure}
+
 \begin{proof}
 Fix one open sector \(U\), with apex zero, root \(q\), width \(L\)
 and boundary rays \(\gamma_0,\gamma_1\) in this counterclockwise
@@ -1561,42 +1739,6 @@ axis lengths established above.
 This proves the assertion for projective root coordinates.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=.94,>=stealth]
-\fill[blue!7] (0,0)--(5,0)--(5,1.6)--(1.6,1.6)--cycle;
-\draw[->,thick] (0,0)--(5.25,0) node[right] {$X$};
-\draw[thick] (0,0)--(1.6,1.6)--(5,1.6);
-\draw[blue!60!black,very thick] (0,0)--(1.6,1.6) node[midway,above left] {$\ell_j$};
-\fill (0,0) circle(2pt) node[below] {$0$};
-\fill (1.6,1.6) circle(2pt) node[above] {tip};
-\draw[<->] (4.6,.05)--(4.6,1.55) node[midway,left] {$L_j/2$};
-\draw (.8,0) arc(0:45:.8);
-\node at (1.22,.42) {$\alpha_0$};
-\node at (2.65,-.35) {seam $j$};
-\begin{scope}[xshift=8cm]
-\fill[blue!7] (0,0)--(3.8,0)--(3.8,3.2)--(0,3.2)--cycle;
-\draw[thick,->] (0,0)--(3.8,0);
-\draw[thick,->] (0,3.2)--(3.8,3.2);
-\draw[dashed] (0,1.6)--(3.8,1.6);
-\draw[blue!60!black,very thick] (0,0)--(0,3.2);
-\draw[<->] (3.55,.05)--(3.55,3.15) node[pos=.36,left] {$L_j$};
-\fill (0,1.6) circle(2pt);
-\fill (0,0) circle(2pt);
-\fill (0,3.2) circle(2pt);
-\node[left] at (0,0) {apex};
-\node[left] at (0,3.2) {apex};
-\node at (1.85,.34) {seam $j$};
-\node at (1.85,2.86) {seam $j+1$};
-\node[right] at (.08,1.93) {tip};
-\node at (1.9,-.35) {sector cut along its axis};
-\end{scope}
-\end{tikzpicture}
-\caption{One half-sector in metric coordinates for $k=4$ (left).
-The cut sector on the right is a topological diagram. Identify the
-two thick segments from the copies of the apex to the tip.}
-\label{fig:sector}
-\end{figure}
 
 \begin{corollary}\label{connected}
 The open locus of pairs $(Q,t)$ with $Q$ simple, $Q(t)\ne0$ and
@@ -1710,13 +1852,66 @@ the normal derivative of the continuous potential, together with
  d\mu_Q=\frac{|C_i-C_j|}{2\pi}|dt|
        =\frac{C_j-C_i}{2\pi i}\,dt=\frac{d\Im\Pi}{2\pi}.
 \end{equation}
-For a local verification, center the action difference at a point
-\(t_0\) of the edge. The coordinate \(z=\Pi(t)-\Pi(t_0)\) has
-a holomorphic inverse \(t=w(z)\) by separation. The left side is
-\(\Re z<0\), where the Cauchy transform equals \(-A_i'\)
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (0,2.14) {Oriented edge in the $t$-plane};
+  \begin{scope}
+    \clip (-2.55,-1.54) rectangle (2.55,1.54);
+    \fill[hstOcean!8] (-2.55,-1.54)--(-1.03,-1.54)
+      .. controls (-.49,-1.10) and (0,-.42) .. (0,0)
+      .. controls (0,.42) and (.49,1.10) .. (1.03,1.54)
+      --(-2.55,1.54)--cycle;
+    \fill[hstClay!7] (2.55,-1.54)--(-1.03,-1.54)
+      .. controls (-.49,-1.10) and (0,-.42) .. (0,0)
+      .. controls (0,.42) and (.49,1.10) .. (1.03,1.54)
+      --(2.55,1.54)--cycle;
+  \end{scope}
+  \draw[hstInk,line width=1.28pt,->] (-1.03,-1.54)
+    .. controls (-.49,-1.10) and (0,-.42) .. (0,0)
+    .. controls (0,.42) and (.49,1.10) .. (1.03,1.54);
+  \draw[hst main,->] (0,0)--(-1.12,0) node[midway,above=2pt] {$iT$};
+  \draw[hst fine,->] (0,0)--(0,1.36) node[left=3pt] {$T$};
+  \node[hst dot] at (0,0) {};
+  \node[below right] at (.04,-.05) {$t_0$};
+  \node[text=hstOcean] at (-1.63,.85) {$C_i$};
+  \node[text=hstClay] at (1.65,.85) {$C_j$};
+  \node[text=hstOcean] at (-1.76,-.85) {$H_i>H_j$};
+  \node[text=hstClay] at (1.49,-.85) {$H_j>H_i$};
+  \node at (0,-1.97) {$C_j-C_i=\Pi'$};
+  \draw[hst fine,->] (3.05,0)--(5.42,0)
+    node[midway,above=3pt] {$t\mapsto \zeta$};
+  \begin{scope}[xshift=8.45cm]
+    \node[hst head] at (0,2.14) {Action coordinate $\zeta=\Pi(t)-\Pi(t_0)$};
+    \fill[hstOcean!8] (-2.55,-1.54) rectangle (0,1.54);
+    \fill[hstClay!7] (0,-1.54) rectangle (2.55,1.54);
+    \draw[hstInk,line width=1.28pt,->] (0,-1.54)--(0,1.54);
+    \node[hst dot] at (0,0) {};
+    \node[below right] at (.02,-.04) {$0$};
+    \node[above right] at (0,1.01) {$iu$};
+    \node[text=hstOcean] at (-1.28,.63) {$\Re\zeta<0$};
+    \node[text=hstClay] at (1.33,.63) {$\Re\zeta>0$};
+    \node[text=hstOcean] at (-1.28,-.68) {$-A_i'$};
+    \node[text=hstClay] at (1.33,-.68) {$-A_j'$};
+    \node at (0,-1.97) {$2\pi\,d\mu_Q=du$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The sign of the jump. The unit tangent $T$ points along the
+edge and $iT$ points to its left. The action coordinate sends the
+oriented edge to the upward imaginary axis. The branch on the left
+has smaller real action, and $2\pi$ times the edge mass is the increment of $u=\Im\zeta$.}
+\label{fig:hst-jump}
+\end{figure}
+
+For a local verification, use the two coordinates in
+Figure~\ref{fig:hst-jump}. Center the action difference at a point
+\(t_0\) of the edge. The coordinate \(\zeta=\Pi(t)-\Pi(t_0)\) has
+a holomorphic inverse \(t=w(\zeta)\) by separation. The left side is
+\(\Re \zeta<0\), where the Cauchy transform equals \(-A_i'\)
 by differentiation of the potential. On the right it equals
-\(-A_j'\). Thus \(w'(z)C_{\mu_Q}(w(z))\) is the sum of
-\(-w'(z)A_i'(w(z))\) and the indicator of \(\Re z>0\) a.e.
+\(-A_j'\). Thus \(w'(\zeta)C_{\mu_Q}(w(\zeta))\) is the sum of
+\(-w'(\zeta)A_i'(w(\zeta))\) and the indicator of \(\Re \zeta>0\) a.e.
 For a compactly supported real \(C^1\) test \(p\) in the chart,
 applying \(\partial_{\bar t} C_{\mu_Q}=\pi\mu_Q\) and changing
 variables gives
@@ -2203,6 +2398,51 @@ Subtract the discarded length \(s_R\), let \(r\to0\) for fixed
 
 \subsection{Counting the incident arcs}
 
+Figure~\ref{fig:hst-root} compares a transition between signed lifts
+of one label with transitions between adjacent labels.
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (0,2.30) {One direction, $d_0=1$};
+  \draw[hst fine] (0,0) circle(1.50);
+  \draw[hstInk,line width=.94pt,->] (0,0)--(1.50,0);
+  \node[right=2pt] at (1.50,0) {$u_1$};
+  \draw[hst main,dashed] (0,0)--(-1.50,0);
+  \fill[hstOcean] (-1.50,0) circle(2.4pt);
+  \node[left=3pt,text=hstOcean] at (-1.50,0) {$-u_1$};
+  \draw[hst alt,->] (160:1.08) arc(160:20:1.08);
+  \draw[hst alt,->] (-160:1.08) arc(-160:-20:1.08);
+  \node at (0,.68) {$-\pi$};
+  \node at (0,-.68) {$+\pi$};
+  \node[hst root] at (0,0) {};
+  \node[hst note] at (0,-2.11) {One transition at the antipode};
+  \begin{scope}[xshift=7.30cm]
+    \node[hst head] at (0,2.30) {Three directions, $d_0=3$};
+    \draw[hst fine] (0,0) circle(1.50);
+    \foreach \a/\j in {60/1,180/2,300/3}{
+      \draw[hstInk,line width=.94pt,->] (0,0)--(\a:1.50);
+      \node at (\a:1.87) {$u_\j$};
+      \draw[hst main,dashed] (0,0)--({\a-60}:1.50);
+      \fill[hstOcean] ({\a-60}:1.50) circle(2.4pt);
+    }
+    \draw[hst alt,->] (5:1.11) arc(5:57:1.11);
+    \draw[hst alt,->] (-5:1.11) arc(-5:-57:1.11);
+    \node[right=3pt,text=hstOcean] at (1.50,0) {midpoint};
+    \node[hst root] at (0,0) {};
+    \node[hst note] at (0,-2.11) {One transition per gap};
+  \end{scope}
+\end{tikzpicture}
+\caption{Limiting directions at a leading root translated to $0$.
+Radial arrows give the initial directions of the shortest rays after
+cancellation. Dots mark limiting directions of incident half-arcs.
+Curved arrows show signed angles from a transition direction to
+the competing ray directions. When $d_0=1$, the two signed lifts at the antipode share
+one outer label. For $d_0>1$, adjacent labels compete at each gap midpoint.}
+\label{fig:hst-root}
+\end{figure}
+
+
 \begin{proof}[Proof of Theorem~\ref{root:theorem}]
 We have already proved continuity and the absence of atoms.
 For \(d_0\ge2\), Lemmas~\ref{root:actions} and~\ref{root:trial} imply
@@ -2497,6 +2737,50 @@ coordinate $C_j=a S_j$ by \eqref{action}. Changing the common scale
 multiplies the list by a single nonzero complex number and preserves
 all orientations. The next two sections therefore prove precisely
 the full-tie hypothesis of Proposition~\ref{transfer}.
+
+Figure~\ref{fig:hst-polygon} shows the order of the seams and the
+required order of the period vertices.
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (0,2.44) {Seams in the $z$-plane};
+  \fill[hstOcean!8] (0,0)--(0:1.65) arc(0:72:1.65)--cycle;
+  \foreach \n in {0,...,4}{
+    \draw[->,hst fine] (0,0)--({72*\n}:1.69);
+    \node at ({72*\n}:1.97) {$\n$};
+  }
+  \draw[hst main] (0,0)--(36:1.30);
+  \node[hst root] at (36:1.30) {};
+  \node[text=hstOcean] at (54:1.12) {$\gamma_0$};
+  \node[hst dot] at (0,0) {};
+  \draw[hst alt,->] (105:1.28) arc(105:136:1.28);
+  \node[hst note] at (0,-2.43) {Counterclockwise labels};
+  \node at (4.29,.42) {$S_1-S_0=-2i\sin(\pi/k)\,I_0$};
+  \node at (4.29,-.39) {$C_j=a S_j$};
+  \begin{scope}[xshift=8.59cm]
+    \node[hst head] at (0,2.44) {Seam periods};
+    \foreach \n in {0,...,4} {
+      \coordinate (V\n) at ({-72*\n}:1.64);
+      \node at ({-72*\n}:2.045) {$S_{\n}$};
+    }
+    \fill[hstSlate!5] (V0)--(V1)--(V2)--(V3)--(V4)--cycle;
+    \foreach \m/\n in {1/2,2/3,3/4,4/0}{
+      \draw[draw=hstInk,line width=.80pt,->,shorten >=3pt] (V\m)--(V\n);
+    }
+    \draw[hst main,line width=1.7pt,->,shorten >=3pt] (V0)--(V1);
+    \foreach \n in {0,...,4} \node[hst dot] at (V\n) {};
+    \draw[hst alt,->] (-105:1.00) arc(-105:-136:1.00);
+    \node[hst note] at (0,-2.43) {Clockwise vertices};
+  \end{scope}
+\end{tikzpicture}
+\caption{The orientation test at a full tie, drawn schematically for
+$k=4$. The axis $\gamma_0$ between seams $0$ and $1$ determines the
+directed side from $S_0$ to $S_1$. The formula $C_j=aS_j$ uses the original
+translated coordinate. Regular spacing is for illustration only.}
+\label{fig:hst-polygon}
+\end{figure}
+
 
 In both sections we may prescribe the length ratios arbitrarily.
 Indeed \(L_j=2\ell_j\sin(\pi/k)\) by \eqref{halfstrip}. Normalize
@@ -3017,7 +3301,8 @@ continued old radial integrals satisfy
        J_A^{\rm old}=J_A^r,\qquad
        J_B^{\rm old}=J_A^r+\lambda(J_B^r-J_A^r).
 \end{equation}
-Indeed at contact split the radial path to \(B\) at \(A\).
+At contact split the radial path to \(B\) at \(A\), as in
+Figure~\ref{fig:hst-bypass}.
 The first part is common, while beyond \(A\) just one factor
 changes, from phase \(+\alpha\) on the old side to \(-\alpha\)
 on the new side. This proves the relation for every moment at
@@ -3026,6 +3311,56 @@ In radial order \(B,A\), applying \(T^+\) to the weighted pair
 gives the continued entries in order \(A,B\). Reversing the move
 uses \(T^-\). At the cyclic boundary the extra factor \(\lambda\)
 from the lift is canceled by the weight, since \(\lambda^N=\lambda\).
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \foreach \dx/\a/\name in {0/17/{Before contact},5/0/{At contact},10/-17/{After contact}} {
+    \begin{scope}[xshift=\dx cm]
+      \node[hst head] at (1.75,2.04) {\name};
+      \coordinate (O) at (0,0);
+      \coordinate (A) at (1.55,0);
+      \coordinate (B) at (\a:3.50);
+      \draw[hst guide] (0,0)--(3.92,0);
+      \draw[hstInk,line width=1.1pt] (O)--(A);
+      \ifnum\a=0
+        \draw[hst main,->,shorten >=4pt] (A)..controls(1.95,.42) and (3.10,.42)..(B);
+        \draw[hst alt,dashed,->,shorten >=4pt] (A)..controls(1.95,-.42) and (3.10,-.42)..(B);
+        \node[text=hstOcean] at (2.50,.65) {$+\alpha$};
+        \node[text=hstClay] at (2.50,-.65) {$-\alpha$};
+        \node[above left=1pt] at (A) {$A$};
+        \node[right=3pt] at (B) {$B$};
+        \node[hst note] at (1.75,-1.66) {One-sided phases on $AB$};
+      \else
+        \ifnum\a>0
+          \draw[hst main] (O)--(B);
+          \node[above=2pt] at (B) {$B$};
+          \node[below=2pt] at (A) {$A$};
+          \draw[hst fine,->] (0:2.5) arc(0:17:2.5);
+          \node[hst note] at (1.75,-1.66) {Radial order $A,B$};
+        \else
+          \draw[hst alt,dashed] (O)--(B);
+          \node[right=2pt] at (B) {$B$};
+          \node[above=2pt] at (A) {$A$};
+          \draw[hst fine,->] (-17:2.5) arc(-17:0:2.5);
+          \node[hst note] at (1.75,-1.66) {Radial order $B,A$};
+        \fi
+      \fi
+      \node[hst dot] at (O) {};
+      \node[left=3pt] at (O) {$0$};
+      \node[hst root] at (A) {};
+      \node[hst root] at (B) {};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{An exchange of radial order in the fourth-order argument.
+At contact the part from $0$ to $A$ is common. The sides of $AB$ are drawn apart.
+Beyond $A$ the limiting phases of $(1-z/A)^{-a}$ are $+\alpha$ and
+$-\alpha$. The ratio of the old phase factor to the new one is
+$\lambda=e^{2i\alpha}$.}
+\label{fig:hst-bypass}
+\end{figure}
+
 
 For the rest of this proof ordinary arguments are in units of $\pi$
 and arguments of integrals in units of $\alpha$. Write
@@ -3767,6 +4102,54 @@ For \(0\le\lambda_\pm\le1\) we shall prove
 Estimating the two periods
 together is essential when their nominal directions are close.
 
+Figure~\ref{fig:hst-turn} shows the geometry of the comparison
+when one of the two coefficients is one.
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (.20,2.31) {Adjacent angular averages};
+  \draw[hst guide] (0,0) circle(1.66);
+  \fill[hstOcean!9] (0,0)--(0:1.66) arc(0:66:1.66)--cycle;
+  \fill[hstClay!8] (0,0)--(0:1.66) arc(0:-40:1.66)--cycle;
+  \draw[hst fine] (66:1.66)--(0,0)--(-40:1.66);
+  \draw[hst main,->] (0:1.66) arc(0:66:1.66);
+  \draw[hst alt,->] (0:1.66) arc(0:-40:1.66);
+  \draw[hstInk,line width=.9pt] (0,0)--(1.94,0) node[right] {$\Theta=0$};
+  \node[hst dot] at (0,0) {};
+  \node[text=hstOcean] at (34:.93) {$+$};
+  \node[text=hstClay] at (-20:.96) {$-$};
+  \node[right,text=hstOcean] at (.93,1.53) {$2\pi\delta_+$};
+  \node[right,text=hstClay] at (1.56,-1.10) {$-2\pi\delta_-$};
+  \node[hst note] at (.20,-2.17) {Intervals at a fixed level};
+  \begin{scope}[xshift=5.82cm]
+    \node[hst head] at (2.78,2.31) {Nominal directions};
+    \coordinate (O) at (0,0);
+    \coordinate (M) at (20:4.47);
+    \coordinate (P) at (-20:4.47);
+    \coordinate (F) at (20:{4.47*cos(40)});
+    \draw[hst guide,->] (0,0)--(5.35,0);
+    \draw[hst alt,->] (O)--(M) node[right=3pt] {$W_-^0$};
+    \draw[hst main,->] (O)--(P) node[right=3pt] {$W_+^0$};
+    \draw[hst fine] (20:1.22) arc(20:-20:1.22);
+    \node[fill=white] at (1.83,0) {$2\theta_0$};
+    \node[hst dot] at (O) {};
+    \node[left=2pt] at (O) {$0$};
+    \draw[hstInk,densely dashed,line width=.81pt] (F)--(P);
+    \draw[hst fine] (F) ++(-70:.23)--++(20:.23)--++(110:.23);
+    \node[hst note,anchor=west,fill=white] at (4.15,-.34) {distance};
+    \node at (2.78,-2.17) {$|W_+^0|\sin(2\theta_0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two sectors share the seam $\Theta=0$ (schematic). The nominal
+vectors have arguments $\mp\theta_0$ for the $+$ and $-$ sectors,
+respectively. For $\lambda_+=1$ and $0\le\lambda_-\le1$, the dashed perpendicular gives
+a lower bound for $|W_+^0-\lambda_-W_-^0|$. Reflection gives the case
+$\lambda_-=1$.}
+\label{fig:hst-turn}
+\end{figure}
+
+
 For the mean mode we use the convolution
 \begin{equation}\label{high:conv}
  P_j(x)=\int_{-\infty}^x e^{v-x}a_j(v)\hdif v
@@ -4212,6 +4595,8 @@ The probabilities in the local test have a direct spectral meaning.
 In this subsection $S_n$ denotes an eigenpolynomial. All the domains
 below lie in the $z$-plane. We use the two sides of a sector in the
 order in which they occur around the moving point.
+Figure~\ref{fig:hst-mass} compares the two complementary angular
+gaps in the ordinary two-ray case.
 
 \begin{theorem}\label{counts}
 Let $Q$ have noncollinear roots, $t\in T_Q$, and choose any sequence
@@ -4251,6 +4636,54 @@ this edge the sector fraction is $1-b_e$ in \eqref{root:winding}.
 It increases strictly in this orientation. Both the probability
 and the sector move with $t$.
 \end{theorem}
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (0,2.64) {A sector in the $z$-plane};
+  \coordinate (R) at (32:1.77);
+  \coordinate (L) at (148:1.77);
+  \fill[hstOcean!8] (0,-.19)..controls(.48,.39) and (.97,.61)..(R)
+    arc(32:148:1.77)..controls(-.97,.61) and (-.48,.39)..(0,-.19);
+  \draw[hst alt,dashed,->,shorten >=2pt] (L) arc(148:392:1.77);
+  \draw[hst main,->] (0,-.19)..controls(.48,.39) and (.97,.61)..(R);
+  \draw[hst main,->] (R) arc(32:148:1.77);
+  \draw[hst main,->,shorten >=3pt] (L)..controls(-.97,.61) and (-.48,.39)..(0,-.19);
+  \draw[hst main,->] (65:1.77) arc(65:99:1.77);
+  \node[hst dot] at (0,-.19) {};
+  \node[below=2pt] at (0,-.19) {$t$};
+  \node[above right] at (R) {$\theta_i$};
+  \node[above left] at (L) {$\theta_j$};
+  \node at (1.03,.17) {$i$};
+  \node at (-1.03,.17) {$j$};
+  \node at (0,.82) {$\Omega_{ij}$};
+  \node[text=hstOcean] at (0,2.02) {$\beta$};
+  \node[text=hstClay] at (0,-1.29) {$2\pi-\beta$};
+  \node[hst note] at (0,-2.42) {Out on $i$, back on $j$};
+  \begin{scope}[xshift=7.23cm]
+    \node[hst head] at (0,2.64) {An edge in the $t$-plane};
+    \node[text=hstOcean] at (0,1.87) {$\sigma_t(\Omega_{ij})=\beta/(2\pi)$};
+    \draw[hst main,->] (-2.60,1.06)--(2.60,1.06)
+       node[midway,above=1pt,fill=white,hst note,text=hstOcean] {increases};
+    \node at (0,.38) {$i$ wins};
+    \draw[hstInk,line width=1.12pt,->] (-2.60,-.08)--(2.60,-.08)
+      node[right=2pt] {$e$};
+    \node[hst dot] at (0,-.08) {};
+    \node at (0,-.47) {$j$ wins};
+    \draw[hst alt,dashed,->] (-2.60,-1.01)--(2.60,-1.01)
+       node[midway,below=1pt,fill=white,hst note,text=hstClay] {decreases};
+    \node[text=hstClay] at (0,-1.85) {$b_e=(2\pi-\beta)/(2\pi)$};
+    \node at (0,-2.42) {$d\mu_Q=d[\sigma_t(\Omega_{ij})]=-db_e$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Complementary angular gaps at an ordinary edge. Shading shows
+the part of $\Omega_{ij}$ up to a high level. The solid arc on the
+terminal cylinder runs counterclockwise from $i$ to $j$ through angle $\beta$. The fraction
+$\beta/(2\pi)$ of Stieltjes zeros in the limit varies along the edge.
+Its variation gives the Van Vleck mass. The dashed arc gives $b_e$.}
+\label{fig:hst-mass}
+\end{figure}
+
 
 \begin{proof}
 Existence of spectral sequences at every $t\in T_Q$ follows from
@@ -4524,10 +4957,11 @@ gives at most \(N-1=k\) rays. Now apply Theorem~\ref{root:theorem}.
 \end{proof}
 The moment computation also gives a direct example of the need for
 the support condition in Problem~3. Even before identifying the
-spectral limit, the product law in the corollary and the Dirichlet
-law are probability solutions of the same exterior equation inside
-the same convex hull. The former is carried by finitely many line
-segments, a set of area zero, while the latter has an area density.
+spectral limit, we know that the product law in the corollary and the
+Dirichlet law are supported in the same convex hull. Their Cauchy
+transforms solve the same equation near infinity. The product law is
+carried by finitely many line segments, a set of area zero, while the
+Dirichlet law has an area density.
 
 For zero lower coefficients, Colbrook \cite[(1)--(2), \S\S1--5]{C}
 gives a proof of the full-sequence limit for $k=3$.
@@ -4554,7 +4988,8 @@ and $T=dt/ds$ is the unit tangent. Then
    a\left|\int_\gamma\eta\right|=2\pi\,\frac{d\mu_Q}{ds}.
 \]
 The tangent factor in the middle expression is essential. For example,
-rotate the three-arm star of Corollary~\ref{star} by $i$, so that
+rotate the three-arm star of Corollary~\ref{star} by $i$ as in
+Figure~\ref{fig:hst-rotation}, so that
 $Q(z)=z^4+iz$. Every point of the open arm $(0,i)$ is ordinary.
 Indeed the local description in Section~\ref{sec:transfer} gives one
 disjoint half-arc per active ray, and an interval has room for
@@ -4567,6 +5002,53 @@ many local branches, some pair ties along a sequence
 real-part equality at \(s=0\) gives \(\Re(i(C_i-C_j))=0\).
 Separation gives \(C_i\ne C_j\). Thus the real part of this
 derivative period does not vanish on the arm.
+
+\begin{figure}[htbp]
+\centering\small
+\begin{tikzpicture}[hst]
+  \node[hst head] at (0,2.27) {The original star};
+  \foreach \a in {120,240}{
+    \draw[hstSlate,line width=1pt] (0,0)--(\a:1.77);
+    \node[hst root] at (\a:1.77) {};
+  }
+  \draw[hst main,line width=1.7pt] (0,0)--(1.77,0);
+  \node[hst root] at (0,0) {};
+  \node[hst root] at (1.77,0) {};
+  \node[left=3pt] at (0,0) {$0$};
+  \node[right=3pt] at (1.77,0) {$1$};
+  \node at (0,-2.04) {$Q(z)=z^4-z$};
+  \draw[hst alt,->] (3.53,-.23) arc(0:90:.81);
+  \node[hst note] at (3.11,-.61) {$z\mapsto iz$};
+  \begin{scope}[xshift=5.90cm]
+    \node[hst head] at (0,2.27) {A quarter-turn};
+    \foreach \a in {210,330}{
+      \draw[hstSlate,line width=1pt] (0,0)--(\a:1.77);
+      \node[hst root] at (\a:1.77) {};
+    }
+    \draw[hst main,line width=1.7pt] (0,0)--(0,1.77);
+    \node[hst root] at (0,0) {};
+    \node[hst root] at (0,1.77) {};
+    \node[right=3pt] at (0,1.77) {$i$};
+    \node[below=2pt] at (0,0) {$0$};
+    \draw[hst fine,->] (.39,.29)--(.39,1.40) node[midway,right=2pt] {$T=i$};
+    \node at (0,-2.04) {$Q(z)=z^4+iz$};
+  \end{scope}
+  \begin{scope}[xshift=10.25cm]
+    \node[hst head] at (0,2.27) {On the open vertical arm};
+    \node at (0,1.05) {$\displaystyle\int_\gamma\eta\ \in\ \mathbb{R}\setminus\{0\}$};
+    \draw[hstSlate!55] (-1.65,.28)--(1.65,.28);
+    \node at (0,-.45) {$\displaystyle\Re\!\left(T\!\int_\gamma\eta\right)=0$};
+    \node at (0,-1.43) {$\displaystyle\Re\!\int_\gamma\omega=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The star of Figure~\ref{fig:hst-supports} returns in the
+quartic jump test. On the open arm $(0,i)$ the jump cycle $\gamma$
+has a real, nonzero $\eta$-period. Multiplication by the unit tangent
+makes the product purely imaginary. The action period itself has
+zero real part.}
+\label{fig:hst-rotation}
+\end{figure}
+
 
 \begin{proposition}\label{rotation}
 Fix a noncollinear simple-root quartic and any ordinary open edge.
