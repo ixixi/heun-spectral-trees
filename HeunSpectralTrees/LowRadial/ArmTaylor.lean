@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Bending
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import HeunSpectralTrees.LowRadial.Bending
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! # Testing a linear relation of arm integrals against holomorphic functions -/
 

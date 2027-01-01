@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.RawCut
-import HeunSpectralTrees.LowContact.CutRate
-import HeunSpectralTrees.LowContact.SheetSwap
+module
+
+public import HeunSpectralTrees.LowContact.RawCut
+public import HeunSpectralTrees.LowContact.CutRate
+public import HeunSpectralTrees.LowContact.SheetSwap
+
+@[expose] public section
 
 /-! # The common initial segment on adjacent radial arms -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighPhysicalEnds
-import HeunSpectralTrees.Main.MarkPolygon
+module
+
+public import HeunSpectralTrees.Finite.HighPhysicalEnds
+public import HeunSpectralTrees.Main.MarkPolygon
+
+@[expose] public section
 
 /-! # Full-tie orientation from physical sector charts and the numerical estimate -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueTransferSeam
-import HeunSpectralTrees.Finite.PairDisjoint
+module
+
+public import HeunSpectralTrees.Selection.GlueTransferSeam
+public import HeunSpectralTrees.Finite.PairDisjoint
+
+@[expose] public section
 
 /-! # Every point off the rays lies in exactly one of the open sectors -/
 

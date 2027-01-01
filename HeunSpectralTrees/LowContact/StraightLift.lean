@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.StraightRadius
-import HeunSpectralTrees.LowRadial.JointRoot
+module
+
+public import HeunSpectralTrees.LowContact.StraightRadius
+public import HeunSpectralTrees.LowRadial.JointRoot
+
+@[expose] public section
 
 /-! # A common choice of sheet along the distinguished radius -/
 

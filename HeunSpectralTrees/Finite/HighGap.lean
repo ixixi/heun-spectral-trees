@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighTable
-import HeunSpectralTrees.Finite.HighFinal
+module
+
+public import HeunSpectralTrees.Finite.HighTable
+public import HeunSpectralTrees.Finite.HighFinal
+
+@[expose] public section
 
 /-! # Applying the six scalar comparisons to an arbitrary order -/
 

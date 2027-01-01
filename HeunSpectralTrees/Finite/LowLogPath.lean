@@ -1,7 +1,13 @@
-import HeunSpectralTrees.Finite.LowContinuation
-import HeunSpectralTrees.LowRadial.Tube
-import Mathlib.Analysis.Complex.BranchLogRoot
-import Mathlib.Analysis.Convex.Contractible
+module
+
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Topology.Homotopy.Lifting
+public import HeunSpectralTrees.Finite.LowContinuation
+public import HeunSpectralTrees.LowRadial.Tube
+public import Mathlib.Analysis.Complex.BranchLogRoot
+public import Mathlib.Analysis.Convex.Contractible
+
+@[expose] public section
 
 /-! # Simultaneous logarithms along a path of ordered tips -/
 

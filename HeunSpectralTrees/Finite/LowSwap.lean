@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Gap
-import HeunSpectralTrees.Finite.LowContinuation
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.Ring.Fin
+module
+
+public import HeunSpectralTrees.LowRadial.Gap
+public import HeunSpectralTrees.Finite.LowContinuation
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Algebra.Ring.Fin
+
+@[expose] public section
 
 /-! # A moving adjacent transposition in logarithmic coordinates -/
 

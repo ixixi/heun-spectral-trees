@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Geometry.Regular
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import HeunSpectralTrees.Geometry.Regular
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! # A simple branch coordinate from the differential equation at the tip -/
 

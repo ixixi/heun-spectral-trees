@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighHalfQuotient
-import HeunSpectralTrees.Finite.HighHalfLimit
+module
+
+public import HeunSpectralTrees.Finite.HighHalfQuotient
+public import HeunSpectralTrees.Finite.HighHalfLimit
+
+@[expose] public section
 
 /-! # End limits for logarithmic derivatives in actual sectors -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GluePhysicalPower
-import HeunSpectralTrees.Selection.GlueOpenHalf
+module
+
+public import HeunSpectralTrees.Selection.GluePhysicalPower
+public import HeunSpectralTrees.Selection.GlueOpenHalf
+
+@[expose] public section
 
 /-! # The physical sector, its unique principal root, and the flat differential equation -/
 

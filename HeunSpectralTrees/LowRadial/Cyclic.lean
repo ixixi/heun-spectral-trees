@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Boundary
-import HeunSpectralTrees.LowRadial.Reindex
-import HeunSpectralTrees.Finite.LowExchange
-import Mathlib.Data.List.Rotate
+module
+
+public import HeunSpectralTrees.LowRadial.Boundary
+public import HeunSpectralTrees.LowRadial.Reindex
+public import HeunSpectralTrees.Finite.LowExchange
+public import Mathlib.Data.List.Rotate
+
+@[expose] public section
 
 /-! # Passing from one oriented closed boundary to each adjacent pair -/
 

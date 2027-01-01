@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.FanScale
+module
+
+public import HeunSpectralTrees.LowRadial.FanScale
+
+@[expose] public section
 
 /-! # The starting datum at the prescribed end and the lengths at intermediate times -/
 

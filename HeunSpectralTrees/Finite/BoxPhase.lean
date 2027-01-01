@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxInputs
+module
+
+public import HeunSpectralTrees.Finite.BoxInputs
+
+@[expose] public section
 
 /-! # Upper bounds for the two phase factors inside a closed box -/
 

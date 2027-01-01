@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.StarRank
-import HeunSpectralTrees.LowRadial.LocalAnalytic
+module
+
+public import HeunSpectralTrees.LowRadial.StarRank
+public import HeunSpectralTrees.LowRadial.LocalAnalytic
+
+@[expose] public section
 
 /-! # Local analytic inversion along the interpolated lengths -/
 

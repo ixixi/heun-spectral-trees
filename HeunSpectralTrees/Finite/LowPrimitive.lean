@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowSector
+module
+
+public import HeunSpectralTrees.Finite.LowSector
+
+@[expose] public section
 
 /-! # A primitive on an open strip from its horizontal tails -/
 

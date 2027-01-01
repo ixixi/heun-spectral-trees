@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Circle
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import HeunSpectralTrees.Spatial.Circle
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-! # Angular conjugation and translation of Fourier indices -/
 

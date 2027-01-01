@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Motion
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import HeunSpectralTrees.LowRadial.Motion
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-! # Polynomial coordinates for nearby configurations -/
 

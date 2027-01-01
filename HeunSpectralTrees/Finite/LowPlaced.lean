@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowReturn
-import HeunSpectralTrees.LowContact.Exchanged
+module
+
+public import HeunSpectralTrees.Finite.LowReturn
+public import HeunSpectralTrees.LowContact.Exchanged
+
+@[expose] public section
 
 /-! # Rotation, reflection and scale on the exchanged side -/
 

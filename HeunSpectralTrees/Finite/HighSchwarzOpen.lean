@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! # Openness and the connected target of the strip map -/
 

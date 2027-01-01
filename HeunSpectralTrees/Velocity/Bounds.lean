@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Velocity.Variance
-import HeunSpectralTrees.Finite.HighFlow
-import HeunSpectralTrees.Finite.HighTrace
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import HeunSpectralTrees.Velocity.Variance
+public import HeunSpectralTrees.Finite.HighFlow
+public import HeunSpectralTrees.Finite.HighTrace
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! # The deviation and variance of the velocity trace -/
 

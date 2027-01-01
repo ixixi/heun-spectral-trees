@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.AxisExtension
-import HeunSpectralTrees.Finite.PhysicalOrder
-import HeunSpectralTrees.Finite.LowTrace
+module
+
+public import HeunSpectralTrees.LowRadial.AxisExtension
+public import HeunSpectralTrees.Finite.PhysicalOrder
+public import HeunSpectralTrees.Finite.LowTrace
+
+@[expose] public section
 
 /-! # Regular axes in cyclic order, with an arbitrary choice of common scale -/
 

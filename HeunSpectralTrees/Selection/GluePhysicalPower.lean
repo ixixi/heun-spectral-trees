@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueSeamGerm
+module
+
+public import HeunSpectralTrees.Selection.GlueSeamGerm
+
+@[expose] public section
 
 /-! # The inverse differential equation on the open half-strip -/
 

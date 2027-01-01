@@ -1,8 +1,12 @@
-import HeunSpectralTrees.Spatial.Slope
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.FieldSimp
+module
+
+public import HeunSpectralTrees.Spatial.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-! # Integrating the slope along a whole cell or any terminal subinterval -/
 

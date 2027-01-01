@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowLiftScale
+module
+
+public import HeunSpectralTrees.Finite.LowLiftScale
+
+@[expose] public section
 
 /-! # The effect of one position on the weighted radical -/
 

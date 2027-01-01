@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighEndTime
-import HeunSpectralTrees.Finite.HighWidth
+module
+
+public import HeunSpectralTrees.Finite.HighEndTime
+public import HeunSpectralTrees.Finite.HighWidth
+
+@[expose] public section
 
 /-! # Two-sided error estimates for the angular coordinate -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.BendArc
+module
+
+public import HeunSpectralTrees.LowContact.BendArc
+
+@[expose] public section
 
 /-! # Joint convergence along the transported arms -/
 

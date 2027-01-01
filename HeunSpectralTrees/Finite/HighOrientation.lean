@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighOrders
-import HeunSpectralTrees.Finite.PhysicalRealization
-import HeunSpectralTrees.Finite.PhysicalMoments
+module
+
+public import HeunSpectralTrees.Finite.HighOrders
+public import HeunSpectralTrees.Finite.PhysicalRealization
+public import HeunSpectralTrees.Finite.PhysicalMoments
+
+@[expose] public section
 
 /-! # Unconditional orientation at a full tie in every order at least five -/
 

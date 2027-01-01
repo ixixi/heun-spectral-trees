@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.FanParameter
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import HeunSpectralTrees.LowRadial.FanParameter
+public import Mathlib.Order.Interval.Finset.Fin
+
+@[expose] public section
 
 /-! # Prescribing normalized ends by successive positive widths -/
 

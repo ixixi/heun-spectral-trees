@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Geometry.Labelled
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
+module
+
+public import HeunSpectralTrees.Geometry.Labelled
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! # Bounds on powers of the inverse chart near both endpoints of the edge -/
 

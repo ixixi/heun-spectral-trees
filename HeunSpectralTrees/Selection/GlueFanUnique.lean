@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueEntire
-import HeunSpectralTrees.Selection.GlueAffine
+module
+
+public import HeunSpectralTrees.Selection.GlueEntire
+public import HeunSpectralTrees.Selection.GlueAffine
+
+@[expose] public section
 
 /-! # The terminal coefficients determine the full marked configuration -/
 

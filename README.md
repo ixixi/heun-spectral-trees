@@ -12,7 +12,7 @@ Shapiro determined the limiting holomorphic moments of the spectral zeros and pr
 
 We prove that the normalized counting measures converge weakly to a probability measure whose support is a finite tree. We consider Heun operators of Fuchs index one and order $k\ge 3$. The monic leading polynomial $Q$ has degree $k+1$ and noncollinear roots, possibly repeated. The lower coefficients are arbitrary fixed polynomials with $\deg Q_j\le j+1$.
 
-**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper is proved in Lean 4 under its stated hypotheses. The proofs cover the unnumbered results and the bounds obtained by finite comparisons. They assume no unproved external theorem. The [audit](checks/Verify.lean) shows that their transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
+**Lean 4 formalization.** Every theorem, lemma, proposition and corollary in this paper is proved in Lean 4 under its stated hypotheses. The proofs cover the unnumbered results and the bounds obtained by finite comparisons. They assume no unproved external theorem. The [audit](checks/) shows that their transitive axiom dependencies are confined to `propext`, `Classical.choice` and `Quot.sound`.
 
 Start with [Figure 1, p. 2](paper/main.pdf#page=2). The Dirichlet probability measure on the shaded triangle and the limiting spectral probability measure on the three arms have the same holomorphic moments.
 
@@ -51,10 +51,32 @@ The project uses Lean 4.35.0 and [mathlib at commit 56a0058](https://github.com/
 
 ~~~sh
 lake build HeunSpectralTrees
-lake env lean checks/Verify.lean
+for check in checks/Verify*.lean
+do
+  lake env lean "$check" || exit 1
+done
 ~~~
 
-The first command builds the library. The second loads it and prints the types, definitions or proofs, and axiom dependencies listed in [the verification file](checks/Verify.lean). On systems with limited memory, the checks can be split into batches of a few hundred declarations. Keep the initial import and all three commands for each declaration.
+The first command builds the library. Each of the nine [verification files](checks/) then prints the types, definitions or proofs, and axiom dependencies of 2,161 declarations.
+
+## Palomar comparison
+
+The [configuration](comparator.json) selects four statements in the namespace `PalomarHST`. Each starts with the polynomials of the operator. The conclusions use the full sequence of normalized spectral measures, including when the leading polynomial has repeated roots.
+
+| Statement | Conclusions compared |
+| --- | --- |
+| `spectral_selection` | Weak convergence, Hausdorff convergence to the tree of roots and ties, the potential formula, vertex degrees, the mother body property and recovery of $Q$ from moments |
+| `exterior_selection` | The pointwise test for the support, uniqueness among admissible measures and a distinct planar probability with the same exterior germ |
+| `quartic_selection` | The characterization in order three with the coefficients of equation (25) |
+| `period_jump` | The two branches at an ordinary point, their jump from an action period on a closed chain and the local mass formula |
+
+The [Challenge](PalomarHST/Challenge.lean) imports only Mathlib and has one deliberate `sorry` for each statement. The [Solution](PalomarHST/Solution.lean) imports the proofs independently. Both modules define the same names, so inspect them in separate Lean sessions. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. To compile both modules, run
+
+~~~sh
+lake build PalomarHST.Challenge PalomarHST.Solution
+~~~
+
+The [metadata](formalization.yaml) links the statements to Theorems 1.1 and 1.3. The library also proves the separate relative integral along an outgoing ray, constructs the closed chain from the two rays, and treats the star family and the rotation result. These proofs lie outside the four selected statements.
 
 ## Reproducing the finite comparisons
 
@@ -75,3 +97,9 @@ python3 -B certificate/check_lean_plans.py --cpp
 ~~~
 
 Omit `--cpp` to check the generated source using the supplied subdivisions. Either command checks reproducibility. The mathematical verification requires Lean.
+
+## Authorship and licenses
+
+YURI ODAGIRI is the author and responsible maintainer of this formalization. AI systems generated most of the work. YURI ODAGIRI understands parts of it. Only AI agents reviewed the Lean code.
+
+The original code is available under the [Apache License 2.0](LICENSE). The paper and its LaTeX source are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party dependencies retain their own licenses and notices.

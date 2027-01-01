@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Sector
+module
+
+public import HeunSpectralTrees.LowRadial.Sector
+
+@[expose] public section
 
 /-! # Angular coordinates on a closed sector -/
 

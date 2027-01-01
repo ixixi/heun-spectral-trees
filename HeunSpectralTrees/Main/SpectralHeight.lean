@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Main.Convergence
-import HeunSpectralTrees.Main.Laplacian
+module
+
+public import HeunSpectralTrees.Main.Convergence
+public import HeunSpectralTrees.Main.Laplacian
+
+@[expose] public section
 
 /-! # The distributional and pointwise formulas for the selected measure -/
 

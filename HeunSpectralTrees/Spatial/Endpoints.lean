@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Paired
+module
+
+public import HeunSpectralTrees.Spatial.Paired
+
+@[expose] public section
 
 /-! # Zero angular width and the boundary of the two-interval domain -/
 

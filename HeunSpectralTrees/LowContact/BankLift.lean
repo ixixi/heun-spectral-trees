@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TurnedArgument
+module
+
+public import HeunSpectralTrees.LowContact.TurnedArgument
+
+@[expose] public section
 
 /-! # The lifted angle of each branch factor -/
 

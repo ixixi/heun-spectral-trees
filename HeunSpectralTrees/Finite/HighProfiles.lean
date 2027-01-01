@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.BoxPlan
-import HeunSpectralTrees.Finite.HighDerivative
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+public import HeunSpectralTrees.Finite.BoxPlan
+public import HeunSpectralTrees.Finite.HighDerivative
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 /-! # From the integrated profile to the four independent variables
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowSwap
+module
+
+public import HeunSpectralTrees.Finite.LowSwap
+
+@[expose] public section
 
 /-! # The crossing gap reverses and the other gaps agree at contact -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowExit
-import HeunSpectralTrees.Finite.HighOrientation
+module
+
+public import HeunSpectralTrees.Finite.LowExit
+public import HeunSpectralTrees.Finite.HighOrientation
+
+@[expose] public section
 
 /-! # Clockwise orientation for every admissible order -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.EntryLift
-import HeunSpectralTrees.LowContact.TwoContact
-import HeunSpectralTrees.Finite.LowEntrance
+module
+
+public import HeunSpectralTrees.LowContact.EntryLift
+public import HeunSpectralTrees.LowContact.TwoContact
+public import HeunSpectralTrees.Finite.LowEntrance
+
+@[expose] public section
 
 /-! # From an initial contact to the actual zero-gap lift equations -/
 

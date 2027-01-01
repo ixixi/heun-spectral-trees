@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.PhysicalAxis
-import HeunSpectralTrees.LowRadial.JointChartPower
+module
+
+public import HeunSpectralTrees.LowRadial.PhysicalAxis
+public import HeunSpectralTrees.LowRadial.JointChartPower
+
+@[expose] public section
 
 /-! # A common domain for the changing physical wedges -/
 

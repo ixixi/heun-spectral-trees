@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Monomial
+module
+
+public import HeunSpectralTrees.LowRadial.Monomial
+
+@[expose] public section
 
 /-! # Variation at a fixed base point and cancellation of the poles -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Velocity.Consequences
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import HeunSpectralTrees.Velocity.Consequences
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! # The variance of the actual transport speed, before use of the pointwise bound -/
 

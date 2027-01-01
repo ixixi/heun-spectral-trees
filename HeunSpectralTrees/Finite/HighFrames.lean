@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighReference
+module
+
+public import HeunSpectralTrees.Finite.HighReference
+
+@[expose] public section
 
 /-! # Cyclic phase normalization at the seams -/
 

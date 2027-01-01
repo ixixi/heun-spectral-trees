@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.CircleParseval
-import HeunSpectralTrees.Spatial.CirclePieces
-import Mathlib.Analysis.PSeries
+module
+
+public import HeunSpectralTrees.Spatial.CircleParseval
+public import HeunSpectralTrees.Spatial.CirclePieces
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 /-! # Absolute convergence and pointwise recovery from finitely many smooth arcs -/
 

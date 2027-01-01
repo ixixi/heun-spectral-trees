@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.RealizePath
+module
+
+public import HeunSpectralTrees.LowRadial.RealizePath
+
+@[expose] public section
 
 /-! # Realization of cyclically symmetric terminal directions -/
 

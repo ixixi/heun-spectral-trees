@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSplice
-import HeunSpectralTrees.Finite.PhysicalSides
+module
+
+public import HeunSpectralTrees.Finite.HighSplice
+public import HeunSpectralTrees.Finite.PhysicalSides
+
+@[expose] public section
 
 /-! # Analytic gluing on each open real seam -/
 

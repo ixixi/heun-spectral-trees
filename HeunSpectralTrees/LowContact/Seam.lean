@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.RayJump
-import HeunSpectralTrees.LowContact.ApexContour
-import HeunSpectralTrees.Finite.PhysicalPaths
+module
+
+public import HeunSpectralTrees.LowContact.RayJump
+public import HeunSpectralTrees.LowContact.ApexContour
+public import HeunSpectralTrees.Finite.PhysicalPaths
+
+@[expose] public section
 
 /-! # Seam differences for the inverse of a physical sector chart -/
 

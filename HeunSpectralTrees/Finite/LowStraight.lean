@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowEquations
+module
+
+public import HeunSpectralTrees.Finite.LowEquations
+
+@[expose] public section
 
 /-! # Identification with the period on each clear radius -/
 

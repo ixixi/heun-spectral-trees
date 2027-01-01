@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.ActedDerivative
-import HeunSpectralTrees.LowContact.MarkedOne
-import HeunSpectralTrees.LowRadial.MomentChart
+module
+
+public import HeunSpectralTrees.LowContact.ActedDerivative
+public import HeunSpectralTrees.LowContact.MarkedOne
+public import HeunSpectralTrees.LowRadial.MomentChart
+
+@[expose] public section
 
 /-! # Recovering the second differential from ordinary moments -/
 

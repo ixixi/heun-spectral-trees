@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BranchPowers
-import HeunSpectralTrees.LowRadial.Continuity
+module
+
+public import HeunSpectralTrees.LowContact.BranchPowers
+public import HeunSpectralTrees.LowRadial.Continuity
+
+@[expose] public section
 
 /-! # Marked lifts of the ordered radial periods -/
 

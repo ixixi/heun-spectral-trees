@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxProducts
-import HeunSpectralTrees.Finite.BoxRadius
+module
+
+public import HeunSpectralTrees.Finite.BoxProducts
+public import HeunSpectralTrees.Finite.BoxRadius
+
+@[expose] public section
 
 /-! # Enclosures for the three ratios used in the cost -/
 

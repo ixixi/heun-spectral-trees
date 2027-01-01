@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighPair
+module
+
+public import HeunSpectralTrees.Finite.HighPair
+
+@[expose] public section
 
 /-! # Combining the spatial and angular estimates for an adjacent pair -/
 

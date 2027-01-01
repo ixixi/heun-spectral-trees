@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.ArmLift
+module
+
+public import HeunSpectralTrees.LowContact.ArmLift
+
+@[expose] public section
 
 /-! # Transporting the differential by a polynomial motion -/
 

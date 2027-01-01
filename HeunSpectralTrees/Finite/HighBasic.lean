@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighCoarse
+module
+
+public import HeunSpectralTrees.Finite.HighCoarse
+
+@[expose] public section
 
 /-! # Local integrability of the simultaneous upper bound -/
 

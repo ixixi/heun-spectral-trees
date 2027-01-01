@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.HighJoinedAnalytic
-import HeunSpectralTrees.Finite.HighHalfPair
-import HeunSpectralTrees.Finite.HighFixedEnds
-import HeunSpectralTrees.Finite.HighRay
+module
+
+public import HeunSpectralTrees.Finite.HighJoinedAnalytic
+public import HeunSpectralTrees.Finite.HighHalfPair
+public import HeunSpectralTrees.Finite.HighFixedEnds
+public import HeunSpectralTrees.Finite.HighRay
+
+@[expose] public section
 
 /-! # From the physical half-sector charts to the ray integrals -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Row0
-import HeunSpectralTrees.Finite.HighOrdersSix
+module
+
+public import HeunSpectralTrees.Finite.Row0
+public import HeunSpectralTrees.Finite.HighOrdersSix
+
+@[expose] public section
 
 /-! # The four-variable inequality in all orders at least five -/
 

@@ -1,9 +1,13 @@
-import HeunSpectralTrees.LowRadial.ChartUnique
-import HeunSpectralTrees.LowRadial.ChartCompact
-import HeunSpectralTrees.LowRadial.ChartControl
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.Sequences
+module
+
+public import HeunSpectralTrees.LowRadial.ChartUnique
+public import HeunSpectralTrees.LowRadial.ChartCompact
+public import HeunSpectralTrees.LowRadial.ChartControl
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 /-! # Joint continuity on the closed wedge from continuity along the horizontal seam -/
 

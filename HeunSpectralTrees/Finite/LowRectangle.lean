@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! # Vanishing of the integral on a horizontal line in the upper half-plane -/
 

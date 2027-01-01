@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Radial
+module
+
+public import HeunSpectralTrees.LowRadial.Radial
+
+@[expose] public section
 
 /-! # A half-angle chart for the specified order on coinciding rays -/
 

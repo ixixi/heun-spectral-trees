@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! # Alternating polynomial bounds for the target sine factors -/
 

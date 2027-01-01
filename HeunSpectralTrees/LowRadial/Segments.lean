@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Trace
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import HeunSpectralTrees.LowRadial.Trace
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+@[expose] public section
 
 /-! # Evaluating the contour and the radial path by the same interval lengths -/
 

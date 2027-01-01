@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Main.ThreeProblems
-import HeunSpectralTrees.Periods.VerticalPeriod
-import HeunSpectralTrees.Periods.QuarticTest
+module
+
+public import HeunSpectralTrees.Main.ThreeProblems
+public import HeunSpectralTrees.Periods.VerticalPeriod
+public import HeunSpectralTrees.Periods.QuarticTest
+
+@[expose] public section
 
 /-! # The quartic equation and the elementary star family -/
 

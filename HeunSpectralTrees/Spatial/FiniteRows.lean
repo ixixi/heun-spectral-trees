@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Cover
-import HeunSpectralTrees.Spatial.Cutoffs
-import HeunSpectralTrees.Spatial.CheckRow
+module
+
+public import HeunSpectralTrees.Spatial.Cover
+public import HeunSpectralTrees.Spatial.Cutoffs
+public import HeunSpectralTrees.Spatial.CheckRow
+
+@[expose] public section
 
 /-! # Soundness of the exact finite row certificate -/
 

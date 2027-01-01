@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! # Gluing Lipschitz estimates on a finite closed cover of a convex set -/
 

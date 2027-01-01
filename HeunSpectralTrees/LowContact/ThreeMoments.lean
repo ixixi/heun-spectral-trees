@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.PairedRecovery
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+module
+
+public import HeunSpectralTrees.LowContact.PairedRecovery
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! # Passing a three-arm identity to the reciprocal differential -/
 

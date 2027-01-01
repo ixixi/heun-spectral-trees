@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighOrigin
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighOrigin
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 /-! # Differentiation of the angular average on a moving interval -/
 

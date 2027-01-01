@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Reindex
-import HeunSpectralTrees.LowRadial.HalfAngle
+module
+
+public import HeunSpectralTrees.LowRadial.Reindex
+public import HeunSpectralTrees.LowRadial.HalfAngle
+
+@[expose] public section
 
 /-! # Starting a new turn at an arbitrary marked ray -/
 

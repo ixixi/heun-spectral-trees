@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighBandLipschitz
+module
+
+public import HeunSpectralTrees.Finite.HighBandLipschitz
+
+@[expose] public section
 
 /-! # Passing the two local strip estimates to the angular field -/
 

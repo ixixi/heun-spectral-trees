@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowPrimitive
+module
+
+public import HeunSpectralTrees.Finite.LowPrimitive
+
+@[expose] public section
 
 /-! # Green's formula in each open sector -/
 

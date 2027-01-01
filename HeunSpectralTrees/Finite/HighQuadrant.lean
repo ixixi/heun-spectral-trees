@@ -1,4 +1,9 @@
-import HeunSpectralTrees.Finite.HighSchwarzOnto
+module
+
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import HeunSpectralTrees.Finite.HighSchwarzOnto
+
+@[expose] public section
 
 /-! # The conformal parameter on the first quadrant -/
 

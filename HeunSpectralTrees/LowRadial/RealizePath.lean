@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.EndSpacing
-import HeunSpectralTrees.Finite.PhysicalRealization
+module
+
+public import HeunSpectralTrees.LowRadial.EndSpacing
+public import HeunSpectralTrees.Finite.PhysicalRealization
+
+@[expose] public section
 
 /-! # Realizing the entire width path while retaining the given last chart -/
 

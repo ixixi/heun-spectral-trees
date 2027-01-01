@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxCost
-import HeunSpectralTrees.Finite.BoxPolynomial
+module
+
+public import HeunSpectralTrees.Finite.BoxCost
+public import HeunSpectralTrees.Finite.BoxPolynomial
+
+@[expose] public section
 
 /-! # Soundness of the four-variable interval checker
 

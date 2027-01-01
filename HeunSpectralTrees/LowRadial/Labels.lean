@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Sort
-import HeunSpectralTrees.LowRadial.Axis
+module
+
+public import HeunSpectralTrees.LowRadial.Sort
+public import HeunSpectralTrees.LowRadial.Axis
+
+@[expose] public section
 
 /-! # Local angular labels on each of the two rays -/
 

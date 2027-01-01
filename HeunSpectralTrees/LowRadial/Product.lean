@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Crossing
+module
+
+public import HeunSpectralTrees.LowRadial.Crossing
+
+@[expose] public section
 
 /-! # Modulus and argument of the entire integrand -/
 

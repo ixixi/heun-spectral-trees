@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.ShoreTurn
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import HeunSpectralTrees.LowRadial.ShoreTurn
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 /-! # The seam relations and the radial integral up to the tip -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxCalculation
+module
+
+public import HeunSpectralTrees.Finite.BoxCalculation
+
+@[expose] public section
 
 /-! # Named intermediate quantities of the integer checker
 

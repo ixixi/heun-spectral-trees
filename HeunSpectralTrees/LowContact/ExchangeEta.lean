@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.PreservedScale
-import HeunSpectralTrees.LowContact.ThreeMoments
+module
+
+public import HeunSpectralTrees.LowContact.PreservedScale
+public import HeunSpectralTrees.LowContact.ThreeMoments
+
+@[expose] public section
 
 /-! # The same two branches for reciprocal periods -/
 

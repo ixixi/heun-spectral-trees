@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighResponse
-import HeunSpectralTrees.Finite.HighPhaseBounds
+module
+
+public import HeunSpectralTrees.Finite.HighResponse
+public import HeunSpectralTrees.Finite.HighPhaseBounds
+
+@[expose] public section
 
 /-! # Pointwise estimate for a pair of sectors -/
 

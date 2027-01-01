@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Axis
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import HeunSpectralTrees.LowRadial.Axis
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-! # Boundary values of real powers from either side of the cut -/
 

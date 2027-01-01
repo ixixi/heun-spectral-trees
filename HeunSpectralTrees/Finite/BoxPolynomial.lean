@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxRadius
+module
+
+public import HeunSpectralTrees.Finite.BoxRadius
+
+@[expose] public section
 
 /-! # Lower bounds for the polynomial and the two nonnegative fractions -/
 

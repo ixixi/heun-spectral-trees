@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighTransport
-import HeunSpectralTrees.Velocity.Jacobian
+module
+
+public import HeunSpectralTrees.Finite.HighTransport
+public import HeunSpectralTrees.Velocity.Jacobian
+
+@[expose] public section
 
 /-! # Angular integrability of the transported field and its derivatives -/
 

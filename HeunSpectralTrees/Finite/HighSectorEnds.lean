@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSector
+module
+
+public import HeunSpectralTrees.Finite.HighSector
+
+@[expose] public section
 
 /-! # The limiting sector speed -/
 

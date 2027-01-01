@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Phase.Cap
+module
+
+public import HeunSpectralTrees.Phase.Cap
+
+@[expose] public section
 
 /-! Rational majorants for the two elementary functions in the mass cap. -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighLocal
-import HeunSpectralTrees.Finite.HighMotion
+module
+
+public import HeunSpectralTrees.Finite.HighLocal
+public import HeunSpectralTrees.Finite.HighMotion
+
+@[expose] public section
 
 /-! # Compact-band estimates and transport away from finitely many seams -/
 

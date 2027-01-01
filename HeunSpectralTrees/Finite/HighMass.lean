@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighDecay
-import HeunSpectralTrees.Finite.HighSector
+module
+
+public import HeunSpectralTrees.Finite.HighDecay
+public import HeunSpectralTrees.Finite.HighSector
+
+@[expose] public section
 
 /-! # Mass normalization from the sector differential equations -/
 

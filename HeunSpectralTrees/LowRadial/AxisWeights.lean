@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Group.Integral
-import HeunSpectralTrees.LowRadial.Counts
-import HeunSpectralTrees.LowRadial.Segments
-import HeunSpectralTrees.LowRadial.Lengths
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Group.Integral
+public import HeunSpectralTrees.LowRadial.Counts
+public import HeunSpectralTrees.LowRadial.Segments
+public import HeunSpectralTrees.LowRadial.Lengths
+
+@[expose] public section
 
 /-! # The interval data supplied by a real-axis contour -/
 

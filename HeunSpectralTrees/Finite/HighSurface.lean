@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighModeEnds
-import HeunSpectralTrees.Finite.HighFourier
-import HeunSpectralTrees.Velocity.LogData
+module
+
+public import HeunSpectralTrees.Finite.HighModeEnds
+public import HeunSpectralTrees.Finite.HighFourier
+public import HeunSpectralTrees.Velocity.LogData
+
+@[expose] public section
 
 /-! # The energy, transport and Fourier estimates on a normalized band -/
 

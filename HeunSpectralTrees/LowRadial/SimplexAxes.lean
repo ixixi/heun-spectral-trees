@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.ParametricAxes
-import HeunSpectralTrees.LowRadial.SimplexEnds
+module
+
+public import HeunSpectralTrees.LowRadial.ParametricAxes
+public import HeunSpectralTrees.LowRadial.SimplexEnds
+
+@[expose] public section
 
 /-! # Continuity of the marked seams, axes and projective tips on the open simplex -/
 

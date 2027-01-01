@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowContact.BankPrincipal
-import HeunSpectralTrees.LowContact.PrescribedPhase
-import HeunSpectralTrees.LowContact.InitialRotation
-import HeunSpectralTrees.LowContact.OffBank
+module
+
+public import HeunSpectralTrees.LowContact.BankPrincipal
+public import HeunSpectralTrees.LowContact.PrescribedPhase
+public import HeunSpectralTrees.LowContact.InitialRotation
+public import HeunSpectralTrees.LowContact.OffBank
+
+@[expose] public section
 
 /-! # Real lifts of radial directions and the cyclic increment -/
 

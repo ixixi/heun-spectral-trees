@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Turns
-import Mathlib.Topology.Separation.CompletelyRegular
+module
+
+public import HeunSpectralTrees.Finite.Turns
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 /-! # Invariance of the total turn under a clockwise deformation -/
 

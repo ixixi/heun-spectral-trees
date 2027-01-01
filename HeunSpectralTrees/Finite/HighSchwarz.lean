@@ -1,5 +1,10 @@
-import HeunSpectralTrees.Finite.HighHalf
-import HeunSpectralTrees.Finite.HighLength
+module
+
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import HeunSpectralTrees.Finite.HighHalf
+public import HeunSpectralTrees.Finite.HighLength
+
+@[expose] public section
 
 /-! # The Schwarz–Christoffel differential in logarithmic coordinates -/
 

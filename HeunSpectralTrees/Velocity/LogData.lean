@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Velocity.LogEnd
-import HeunSpectralTrees.Velocity.Mixed
-import HeunSpectralTrees.Velocity.Trace
-import HeunSpectralTrees.Finite.HighLevels
+module
+
+public import HeunSpectralTrees.Velocity.LogEnd
+public import HeunSpectralTrees.Velocity.Mixed
+public import HeunSpectralTrees.Velocity.Trace
+public import HeunSpectralTrees.Finite.HighLevels
+
+@[expose] public section
 
 /-! # Logarithmic displacement on a cylinder with a moving velocity field -/
 

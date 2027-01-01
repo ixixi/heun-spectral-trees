@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Main.SpectralHeight
-import HeunSpectralTrees.Selection.ChartIdentity
+module
+
+public import HeunSpectralTrees.Main.SpectralHeight
+public import HeunSpectralTrees.Selection.ChartIdentity
+
+@[expose] public section
 
 /-! # A two-sided auxiliary test, including the distributional witness -/
 

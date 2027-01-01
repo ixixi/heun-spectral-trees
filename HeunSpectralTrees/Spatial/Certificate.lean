@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Coefficients
-import HeunSpectralTrees.Spatial.AngularChecks
+module
+
+public import HeunSpectralTrees.Spatial.Coefficients
+public import HeunSpectralTrees.Spatial.AngularChecks
+
+@[expose] public section
 
 /-! # The two polynomial estimates on the entire unit square -/
 

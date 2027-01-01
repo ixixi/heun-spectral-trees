@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Velocity.Branch
-import HeunSpectralTrees.Velocity.Change
-import HeunSpectralTrees.Finite.HighEndpoints
+module
+
+public import HeunSpectralTrees.Velocity.Branch
+public import HeunSpectralTrees.Velocity.Change
+public import HeunSpectralTrees.Finite.HighEndpoints
+
+@[expose] public section
 
 /-! # Constancy of the winding after removing the first angular mode -/
 

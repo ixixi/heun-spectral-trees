@@ -1,0 +1,11 @@
+{
+  "challenge_module": "PalomarHST.Challenge",
+  "solution_module": "PalomarHST.Solution",
+  "theorem_names": [
+    "PalomarHST.spectral_selection",
+    "PalomarHST.exterior_selection",
+    "PalomarHST.quartic_selection",
+    "PalomarHST.period_jump"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueDevelop
-import HeunSpectralTrees.Selection.GlueRim
-import HeunSpectralTrees.Selection.GlueGlobal
+module
+
+public import HeunSpectralTrees.Selection.GlueDevelop
+public import HeunSpectralTrees.Selection.GlueRim
+public import HeunSpectralTrees.Selection.GlueGlobal
+
+@[expose] public section
 
 /-! # Holomorphic continuation across the positive real seams -/
 

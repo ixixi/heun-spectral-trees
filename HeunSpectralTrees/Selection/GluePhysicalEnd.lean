@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueRealModels
-import HeunSpectralTrees.Selection.GluePropagate
+module
+
+public import HeunSpectralTrees.Selection.GlueRealModels
+public import HeunSpectralTrees.Selection.GluePropagate
+
+@[expose] public section
 
 /-! # Exact reciprocal exponential model at the outer end -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.SectorChart
-import HeunSpectralTrees.LowContact.AxisCauchy
+module
+
+public import HeunSpectralTrees.LowContact.SectorChart
+public import HeunSpectralTrees.LowContact.AxisCauchy
+
+@[expose] public section
 
 /-! # The Cauchy formula on both halves of a sector -/
 

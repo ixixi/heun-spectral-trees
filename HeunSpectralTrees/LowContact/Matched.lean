@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BypassEta
-import HeunSpectralTrees.LowRadial.Cuts
+module
+
+public import HeunSpectralTrees.LowContact.BypassEta
+public import HeunSpectralTrees.LowRadial.Cuts
+
+@[expose] public section
 
 /-! # The state of the continued weighted axes -/
 

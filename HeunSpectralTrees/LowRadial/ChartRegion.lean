@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.Wedge
-import HeunSpectralTrees.Finite.HighSplice
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import HeunSpectralTrees.LowContact.Wedge
+public import HeunSpectralTrees.Finite.HighSplice
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! # A fixed bounded wedge and uniqueness from the lower side -/
 

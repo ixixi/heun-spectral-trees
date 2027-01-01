@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.Radial
-import HeunSpectralTrees.LowRadial.Radial
+module
+
+public import HeunSpectralTrees.LowContact.Radial
+public import HeunSpectralTrees.LowRadial.Radial
+
+@[expose] public section
 
 /-! # Identifying the integrand on the strict chamber
 

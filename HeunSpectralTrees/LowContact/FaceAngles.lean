@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.OffOrder
+module
+
+public import HeunSpectralTrees.LowContact.OffOrder
+
+@[expose] public section
 
 /-! # Cyclic parameters of a first tie -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSlitEnds
-import HeunSpectralTrees.Finite.BoxOrder
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import HeunSpectralTrees.Finite.HighSlitEnds
+public import HeunSpectralTrees.Finite.BoxOrder
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-! # Analytic chart models for the apex and the cylindrical end -/
 

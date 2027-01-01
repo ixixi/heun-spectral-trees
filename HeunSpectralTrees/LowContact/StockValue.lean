@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.TripleInside
-import HeunSpectralTrees.Finite.LowStock
+module
+
+public import HeunSpectralTrees.LowContact.TripleInside
+public import HeunSpectralTrees.Finite.LowStock
+
+@[expose] public section
 
 /-! # Real factors of a normalized stock -/
 

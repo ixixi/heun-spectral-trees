@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Physical
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import HeunSpectralTrees.Finite.Physical
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! # Integrable bounds for the reciprocal of the physical coordinate -/
 

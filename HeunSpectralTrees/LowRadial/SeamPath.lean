@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.MovingSeam
+module
+
+public import HeunSpectralTrees.LowRadial.MovingSeam
+
+@[expose] public section
 
 /-! # Motion of fully tied rays with ordered terminal coefficients -/
 

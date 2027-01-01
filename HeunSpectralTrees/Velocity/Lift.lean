@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Complex.BranchLogRoot
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Convex.Contractible
-import HeunSpectralTrees.Finite.HighTransport
+module
+
+import Mathlib.Analysis.Complex.CoveringMap
+import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Complex.BranchLogRoot
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Convex.Contractible
+public import HeunSpectralTrees.Finite.HighTransport
+
+@[expose] public section
 
 /-! # A branch of the logarithm on the unwrapped cylinder -/
 

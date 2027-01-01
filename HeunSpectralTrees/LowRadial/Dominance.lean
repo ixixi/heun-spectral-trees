@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.LocalDensity
-import HeunSpectralTrees.LowRadial.Ends
+module
+
+public import HeunSpectralTrees.LowRadial.LocalDensity
+public import HeunSpectralTrees.LowRadial.Ends
+
+@[expose] public section
 
 /-! # A common integrable bound for all rays of a closed sector -/
 

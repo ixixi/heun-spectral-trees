@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowClearPeriod
-import HeunSpectralTrees.LowContact.StockEvaluate
-import HeunSpectralTrees.LowContact.AtZero
+module
+
+public import HeunSpectralTrees.Finite.LowClearPeriod
+public import HeunSpectralTrees.LowContact.StockEvaluate
+public import HeunSpectralTrees.LowContact.AtZero
+
+@[expose] public section
 
 /-! # The exchanged frame at a zero gap -/
 

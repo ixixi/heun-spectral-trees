@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.ThreeSigns
+module
+
+public import HeunSpectralTrees.LowContact.ThreeSigns
+
+@[expose] public section
 
 /-! # Recovering the outer value of the exchanged pair -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.KernelLimit
-import HeunSpectralTrees.LowRadial.Disk
+module
+
+public import HeunSpectralTrees.LowRadial.KernelLimit
+public import HeunSpectralTrees.LowRadial.Disk
+
+@[expose] public section
 
 /-! # Strict positivity of the limiting normal component -/
 

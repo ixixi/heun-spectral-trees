@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowFluxJump
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import HeunSpectralTrees.Finite.LowFluxJump
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-! # Summing the cuts round the apex -/
 

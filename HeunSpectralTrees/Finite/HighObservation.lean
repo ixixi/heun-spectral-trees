@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSeam
-import HeunSpectralTrees.Finite.HighSurface
+module
+
+public import HeunSpectralTrees.Finite.HighSeam
+public import HeunSpectralTrees.Finite.HighSurface
+
+@[expose] public section
 
 /-! # Positive normalization of the measured axis periods -/
 

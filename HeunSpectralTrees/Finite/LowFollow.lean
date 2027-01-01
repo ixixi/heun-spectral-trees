@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowMeasured
+module
+
+public import HeunSpectralTrees.Finite.LowMeasured
+
+@[expose] public section
 
 /-! # A single branch covers each closed interval between contacts -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Sectors
+module
+
+public import HeunSpectralTrees.Velocity.Sectors
+
+@[expose] public section
 
 /-! # The motion of each point of a sector, at fixed local angle -/
 

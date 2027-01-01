@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.PhysicalUnivalent
-import HeunSpectralTrees.Finite.PhysicalDecay
-import HeunSpectralTrees.LowContact.StripFormula
+module
+
+public import HeunSpectralTrees.Finite.PhysicalUnivalent
+public import HeunSpectralTrees.Finite.PhysicalDecay
+public import HeunSpectralTrees.LowContact.StripFormula
+
+@[expose] public section
 
 /-! # From local end models to plane charts -/
 

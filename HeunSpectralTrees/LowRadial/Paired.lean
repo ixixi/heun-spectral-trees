@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.AxisField
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import HeunSpectralTrees.LowRadial.AxisField
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-! # A bound for the sum of the two normal kernels -/
 

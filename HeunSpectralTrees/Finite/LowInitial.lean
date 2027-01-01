@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowContinuous
+module
+
+public import HeunSpectralTrees.Finite.LowContinuous
+
+@[expose] public section
 
 /-! # Each initial turn is the angle of the regular polygon -/
 

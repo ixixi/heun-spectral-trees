@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Phase.Cap
-import HeunSpectralTrees.Finite.HighConvolution
+module
+
+public import HeunSpectralTrees.Phase.Cap
+public import HeunSpectralTrees.Finite.HighConvolution
+
+@[expose] public section
 
 /-! The two upper bounds for the actual masses and their combination. -/
 

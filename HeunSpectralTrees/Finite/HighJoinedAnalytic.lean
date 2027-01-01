@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighJoined
+module
+
+public import HeunSpectralTrees.Finite.HighJoined
+
+@[expose] public section
 
 /-! # Analytic continuation at the two real seams -/
 

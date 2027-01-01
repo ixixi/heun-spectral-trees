@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighBand
+module
+
+public import HeunSpectralTrees.Finite.HighBand
+
+@[expose] public section
 
 /-! # The signed area decreases at twice the dissipation rate -/
 

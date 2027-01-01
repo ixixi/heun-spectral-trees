@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.MarkedOne
-import HeunSpectralTrees.LowRadial.Propagate
+module
+
+public import HeunSpectralTrees.LowContact.MarkedOne
+public import HeunSpectralTrees.LowRadial.Propagate
+
+@[expose] public section
 
 /-! # Continuation of relations between different families of arcs -/
 

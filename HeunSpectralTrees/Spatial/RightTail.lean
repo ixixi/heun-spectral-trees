@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Cutoffs
+module
+
+public import HeunSpectralTrees.Spatial.Cutoffs
+
+@[expose] public section
 
 /-! # Normalizing the tail on the descending branch of the tent
 

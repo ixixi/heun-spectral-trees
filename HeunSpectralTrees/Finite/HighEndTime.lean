@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighCylinder
+module
+
+public import HeunSpectralTrees.Finite.HighCylinder
+
+@[expose] public section
 
 /-! # Asymptotic expansion of time at the cylindrical end -/
 

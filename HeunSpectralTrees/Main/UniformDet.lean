@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Main.Convergence
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+module
+
+public import HeunSpectralTrees.Main.Convergence
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+
+@[expose] public section
 
 /-! # Local uniformity and pluriharmonicity on the joint domain -/
 

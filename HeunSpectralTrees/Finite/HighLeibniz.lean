@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSubarc
+module
+
+public import HeunSpectralTrees.Finite.HighSubarc
+
+@[expose] public section
 
 /-! # Variation of a sector integral with a moving endpoint -/
 

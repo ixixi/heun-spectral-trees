@@ -119,12 +119,13 @@ def main():
             print(len(batches))
             return
     def output(batch):
+        print("module\n")
         if batch == "join":
             for j in range(len(batches)):
-                print(f"import HeunSpectralTrees.Finite.Row{args.row}Part{j:03d}")
+                print(f"public import HeunSpectralTrees.Finite.Row{args.row}Part{j:03d}")
         else:
-            print("import HeunSpectralTrees.Finite.BoxPlan")
-        print("\nnamespace HeunSpectralTrees.Finite.High.Generated\n")
+            print("public import HeunSpectralTrees.Finite.BoxPlan")
+        print("\n@[expose] public section\n\nnamespace HeunSpectralTrees.Finite.High.Generated\n")
 
         def emit(tree, coords, path):
             name = f"row{args.row}_" + ("sample_" if args.sample else "") + (path or "root")

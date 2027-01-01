@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.Wedge
-import HeunSpectralTrees.Finite.HighHalf
+module
+
+public import HeunSpectralTrees.LowContact.Wedge
+public import HeunSpectralTrees.Finite.HighHalf
+
+@[expose] public section
 
 /-! # The half-sector is a wedge in the two affine coordinates -/
 

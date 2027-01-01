@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighLength
+module
+
+public import HeunSpectralTrees.Finite.HighLength
+
+@[expose] public section
 
 /-! # A global change of scale for log arclength -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.PairWidths
-import HeunSpectralTrees.Selection.RankArea
+module
+
+public import HeunSpectralTrees.Finite.PairWidths
+public import HeunSpectralTrees.Selection.RankArea
+
+@[expose] public section
 
 /-! # Different adjacent pairs have disjoint open sectors -/
 

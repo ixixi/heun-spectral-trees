@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Spatial.Tails
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Calculus.Deriv.Pow
+module
+
+public import HeunSpectralTrees.Spatial.Tails
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+
+@[expose] public section
 
 /-! # A rational comparison primitive for the unrestricted row
 

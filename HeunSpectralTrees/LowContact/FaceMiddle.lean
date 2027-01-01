@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceAngles
+module
+
+public import HeunSpectralTrees.LowContact.FaceAngles
+
+@[expose] public section
 
 /-! # The angular position of the middle remaining pole -/
 

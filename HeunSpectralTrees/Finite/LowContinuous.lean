@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowFollow
+module
+
+public import HeunSpectralTrees.Finite.LowFollow
+
+@[expose] public section
 
 /-! # Continuity of the reciprocal integrals through the changes of branch -/
 

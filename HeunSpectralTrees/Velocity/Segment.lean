@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Change
+module
+
+public import HeunSpectralTrees.Velocity.Change
+
+@[expose] public section
 
 /-! # From the short interval estimate to global angular Lipschitz continuity -/
 

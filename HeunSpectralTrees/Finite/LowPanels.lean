@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowLogChange
-import HeunSpectralTrees.Finite.LowClosedArea
-import HeunSpectralTrees.LowRadial.Exterior
+module
+
+public import HeunSpectralTrees.Finite.LowLogChange
+public import HeunSpectralTrees.Finite.LowClosedArea
+public import HeunSpectralTrees.LowRadial.Exterior
+
+@[expose] public section
 
 /-! # The strips partition one logarithmic turn -/
 

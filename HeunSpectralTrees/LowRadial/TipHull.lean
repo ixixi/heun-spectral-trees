@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.SectorTraces
-import HeunSpectralTrees.LowRadial.ApexTips
+module
+
+public import HeunSpectralTrees.LowRadial.SectorTraces
+public import HeunSpectralTrees.LowRadial.ApexTips
+
+@[expose] public section
 
 /-! # The axes and the convex hull of the tips -/
 

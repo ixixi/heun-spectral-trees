@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Cells
+module
+
+public import HeunSpectralTrees.Spatial.Cells
+
+@[expose] public section
 
 /-! # No gaps in the piecewise bounds
 

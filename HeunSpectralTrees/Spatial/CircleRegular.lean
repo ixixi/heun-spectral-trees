@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Circle
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import HeunSpectralTrees.Spatial.Circle
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-! # A bounded angular derivative away from finitely many seams is in L² -/
 

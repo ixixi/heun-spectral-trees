@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueTransfer
+module
+
+public import HeunSpectralTrees.Selection.GlueTransfer
+
+@[expose] public section
 
 /-! # Agreement of the transfer with the germ prescribed by the two arclength charts -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.EntryValues
-import HeunSpectralTrees.Finite.LowEquations
+module
+
+public import HeunSpectralTrees.LowContact.EntryValues
+public import HeunSpectralTrees.Finite.LowEquations
+
+@[expose] public section
 
 /-! # Lift identities for the actual exchanged periods -/
 

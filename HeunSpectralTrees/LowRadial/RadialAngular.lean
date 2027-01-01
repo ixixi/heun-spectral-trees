@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.LowAxis
-import HeunSpectralTrees.LowRadial.Pullback
-import HeunSpectralTrees.LowRadial.Continuity
-import HeunSpectralTrees.LowRadial.Conclusion
+module
+
+public import HeunSpectralTrees.Finite.LowAxis
+public import HeunSpectralTrees.LowRadial.Pullback
+public import HeunSpectralTrees.LowRadial.Continuity
+public import HeunSpectralTrees.LowRadial.Conclusion
+
+@[expose] public section
 
 /-! # Angular signs for the actual ordered radial integrals -/
 

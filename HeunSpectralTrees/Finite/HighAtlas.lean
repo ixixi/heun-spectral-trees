@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighGluing
-import HeunSpectralTrees.Finite.HighAngularLimit
+module
+
+public import HeunSpectralTrees.Finite.HighGluing
+public import HeunSpectralTrees.Finite.HighAngularLimit
+
+@[expose] public section
 
 /-! # The high-order theorem for the developing strips -/
 

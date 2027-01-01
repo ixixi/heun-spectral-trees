@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarz
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarz
+
+@[expose] public section
 
 /-! # Positivity of the real and oblique components of the differential -/
 

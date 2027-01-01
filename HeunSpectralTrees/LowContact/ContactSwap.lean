@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.JoinCuts
-import HeunSpectralTrees.LowContact.RawSwap
+module
+
+public import HeunSpectralTrees.LowContact.JoinCuts
+public import HeunSpectralTrees.LowContact.RawSwap
+
+@[expose] public section
 
 /-! # Adjacent contact formulas for every moment and either ordering -/
 

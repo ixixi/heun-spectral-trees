@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalDecay
+module
+
+public import HeunSpectralTrees.Finite.PhysicalDecay
+
+@[expose] public section
 
 /-! # Convergence of reciprocal-coordinate integrals on chart edges -/
 

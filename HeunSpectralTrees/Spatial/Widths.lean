@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.MeanBounds
-import HeunSpectralTrees.Spatial.Comparison
+module
+
+public import HeunSpectralTrees.Spatial.MeanBounds
+public import HeunSpectralTrees.Spatial.Comparison
+
+@[expose] public section
 
 /-! # Moving angular intervals, compared at the common reference width -/
 

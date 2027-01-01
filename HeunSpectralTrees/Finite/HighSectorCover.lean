@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighMotion
+module
+
+public import HeunSpectralTrees.Finite.HighMotion
+
+@[expose] public section
 
 /-! # Every angle outside finitely many seams is an interior point of a sector -/
 

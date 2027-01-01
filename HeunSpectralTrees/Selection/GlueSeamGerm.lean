@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueInverseSeam
-import HeunSpectralTrees.Selection.GlueInverseLocal
+module
+
+public import HeunSpectralTrees.Selection.GlueInverseSeam
+public import HeunSpectralTrees.Selection.GlueInverseLocal
+
+@[expose] public section
 
 /-! # A seam as a germ of the inverse chart -/
 

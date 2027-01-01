@@ -1,5 +1,10 @@
-import HeunSpectralTrees.Finite.LowEnumeration
-import HeunSpectralTrees.Finite.Block17
+module
+
+import Mathlib.Order.Basic
+public import HeunSpectralTrees.Finite.LowEnumeration
+public import HeunSpectralTrees.Finite.Block17
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.Low
 

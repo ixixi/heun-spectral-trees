@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSplice
-import HeunSpectralTrees.Finite.HighSchwarzTrace
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+module
+
+public import HeunSpectralTrees.Finite.HighSplice
+public import HeunSpectralTrees.Finite.HighSchwarzTrace
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+
+@[expose] public section
 
 /-! # Reflection of the half-sector map about the real seam -/
 

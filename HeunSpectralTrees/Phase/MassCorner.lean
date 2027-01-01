@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Phase.CapLimit
+module
+
+public import HeunSpectralTrees.Phase.CapLimit
+
+@[expose] public section
 
 /-! Evaluation on a rectangle of masses. The ordered-width case also includes the
 diagonal comparison needed when the shorter interval carries the larger mass. -/

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowOrdered
+module
+
+public import HeunSpectralTrees.Finite.LowOrdered
+
+@[expose] public section
 
 /-! # The order Y, X, B, A, Z after a crossing in degree four -/
 

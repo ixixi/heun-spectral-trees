@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighPrimitive
+module
+
+public import HeunSpectralTrees.Finite.HighPrimitive
+
+@[expose] public section
 
 /-! # Limits of the probability tail and the corrected primitive -/
 

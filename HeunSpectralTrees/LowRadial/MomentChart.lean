@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.ArmVariation
-import HeunSpectralTrees.LowRadial.Safety
-import HeunSpectralTrees.LowRadial.ArmTaylor
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import HeunSpectralTrees.LowRadial.ArmVariation
+public import HeunSpectralTrees.LowRadial.Safety
+public import HeunSpectralTrees.LowRadial.ArmTaylor
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-! # Holomorphic tests under a small motion of the star -/
 

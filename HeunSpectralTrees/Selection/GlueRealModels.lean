@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueModelLift
+module
+
+public import HeunSpectralTrees.Selection.GlueModelLift
+
+@[expose] public section
 
 /-! # Simple analytic models of the real traces at both ends -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Lift
+module
+
+public import HeunSpectralTrees.Velocity.Lift
+
+@[expose] public section
 
 /-! # Bounds for a continuous branch in a disk and along a short interval -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighArea
-import HeunSpectralTrees.Finite.HighVariance
-import HeunSpectralTrees.Finite.HighLowModes
+module
+
+public import HeunSpectralTrees.Finite.HighArea
+public import HeunSpectralTrees.Finite.HighVariance
+public import HeunSpectralTrees.Finite.HighLowModes
+
+@[expose] public section
 
 /-! # The low-mode estimates on a moving sector surface -/
 

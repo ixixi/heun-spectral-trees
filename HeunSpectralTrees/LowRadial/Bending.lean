@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import HeunSpectralTrees.Finite.LowContacts
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import HeunSpectralTrees.Finite.LowContacts
+
+@[expose] public section
 
 /-! # Polynomial motions of a star of weighted arcs
 

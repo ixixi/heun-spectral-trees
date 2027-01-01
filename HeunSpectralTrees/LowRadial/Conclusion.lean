@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Move
-import HeunSpectralTrees.LowRadial.Sort
-import HeunSpectralTrees.LowRadial.Initial
+module
+
+public import HeunSpectralTrees.LowRadial.Move
+public import HeunSpectralTrees.LowRadial.Sort
+public import HeunSpectralTrees.LowRadial.Initial
+
+@[expose] public section
 
 /-! # Angular signs from the radial integral formulas -/
 

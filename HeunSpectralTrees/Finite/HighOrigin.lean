@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighFromLevels
-import HeunSpectralTrees.Phase.ActualMass
+module
+
+public import HeunSpectralTrees.Finite.HighFromLevels
+public import HeunSpectralTrees.Phase.ActualMass
+
+@[expose] public section
 
 /-! # Boundary values and derivatives of the two auxiliary weights -/
 

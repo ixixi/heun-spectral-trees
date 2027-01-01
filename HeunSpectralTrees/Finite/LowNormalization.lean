@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowShoreCycle
+module
+
+public import HeunSpectralTrees.Finite.LowShoreCycle
+
+@[expose] public section
 
 /-! # Normalization of the signed area form -/
 

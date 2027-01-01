@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.ArmLift
-import HeunSpectralTrees.LowContact.EtaMoment
+module
+
+public import HeunSpectralTrees.LowContact.ArmLift
+public import HeunSpectralTrees.LowContact.EtaMoment
+
+@[expose] public section
 
 /-! # The reciprocal moment on physical arms -/
 

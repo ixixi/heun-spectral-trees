@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.TrueVariance
+module
+
+public import HeunSpectralTrees.Velocity.TrueVariance
+
+@[expose] public section
 
 /-! # Logarithmic displacement bounded by integrated velocity variance -/
 

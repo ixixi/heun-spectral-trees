@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowFluxLimit
-import HeunSpectralTrees.Finite.LowSectorIntegral
+module
+
+public import HeunSpectralTrees.Finite.LowFluxLimit
+public import HeunSpectralTrees.Finite.LowSectorIntegral
+
+@[expose] public section
 
 /-! # Equality and positivity of the sector area, including zero-width sectors -/
 

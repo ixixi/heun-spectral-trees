@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.MarkedArc
-import HeunSpectralTrees.LowContact.BentFollows
+module
+
+public import HeunSpectralTrees.LowContact.MarkedArc
+public import HeunSpectralTrees.LowContact.BentFollows
+
+@[expose] public section
 
 /-! # Bending arcs through a finite set of marked points -/
 

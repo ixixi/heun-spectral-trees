@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.VariableTips
-import HeunSpectralTrees.LowRadial.Safety
+module
+
+public import HeunSpectralTrees.LowContact.VariableTips
+public import HeunSpectralTrees.LowRadial.Safety
+
+@[expose] public section
 
 /-! # The lifted star of moving arcs and its weighted moments -/
 

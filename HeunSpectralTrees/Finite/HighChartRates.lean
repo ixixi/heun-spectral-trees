@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighChartEnds
+module
+
+public import HeunSpectralTrees.Finite.HighChartEnds
+
+@[expose] public section
 
 /-! # Logarithmic derivatives of inverse charts at both ends -/
 

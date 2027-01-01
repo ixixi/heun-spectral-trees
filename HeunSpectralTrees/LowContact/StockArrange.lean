@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockIntegral
+module
+
+public import HeunSpectralTrees.LowContact.StockIntegral
+
+@[expose] public section
 
 /-! # Signs, products and off-axis factors in both orientations -/
 

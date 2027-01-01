@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzMajorant
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzMajorant
+
+@[expose] public section
 
 /-! # The continuous primitive on the closed half-strip -/
 

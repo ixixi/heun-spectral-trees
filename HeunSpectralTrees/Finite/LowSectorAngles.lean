@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowSectorFrame
+module
+
+public import HeunSpectralTrees.Finite.LowSectorFrame
+
+@[expose] public section
 
 /-! # The chord angle in the closed admissible range -/
 

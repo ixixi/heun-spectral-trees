@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Eta
-import HeunSpectralTrees.LowRadial.PowerKernel
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import HeunSpectralTrees.LowRadial.Eta
+public import HeunSpectralTrees.LowRadial.PowerKernel
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+@[expose] public section
 
 /-! # Real power majorants for the finitely many moving factors -/
 

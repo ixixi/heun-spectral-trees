@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowExchangeValues
+module
+
+public import HeunSpectralTrees.Finite.LowExchangeValues
+
+@[expose] public section
 
 /-! # Prescribed moments in the reflected or unreflected frame -/
 

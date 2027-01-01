@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxInputs
+module
+
+public import HeunSpectralTrees.Finite.BoxInputs
+
+@[expose] public section
 
 /-! # One-sided treatment of the radius
 

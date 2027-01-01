@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowContacts
-import Mathlib.Order.Preorder.Finite
+module
+
+public import HeunSpectralTrees.Finite.LowContacts
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! # Continuation over the finite ordered set of contact times -/
 

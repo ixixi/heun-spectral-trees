@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Endpoints
+module
+
+public import HeunSpectralTrees.Spatial.Endpoints
+
+@[expose] public section
 
 /-! # Endpoint and truncation details for the spatial kernel -/
 

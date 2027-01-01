@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.Seam
-import HeunSpectralTrees.Finite.HighAssembly
+module
+
+public import HeunSpectralTrees.LowContact.Seam
+public import HeunSpectralTrees.Finite.HighAssembly
+
+@[expose] public section
 
 /-! # Ray moments and the actual axis integrals of the physical cycle -/
 

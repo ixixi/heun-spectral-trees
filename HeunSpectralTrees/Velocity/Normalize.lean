@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.BranchEnd
+module
+
+public import HeunSpectralTrees.Velocity.BranchEnd
+
+@[expose] public section
 
 /-! # Normalizing the displacement by its inner limit -/
 

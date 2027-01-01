@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowLogPath
-import HeunSpectralTrees.Finite.LowFlip
-import HeunSpectralTrees.LowRadial.TipHull
+module
+
+public import HeunSpectralTrees.Finite.LowLogPath
+public import HeunSpectralTrees.Finite.LowFlip
+public import HeunSpectralTrees.LowRadial.TipHull
+
+@[expose] public section
 
 /-! # The two possible orders on a contact-free interval -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.InitialPoints
+module
+
+public import HeunSpectralTrees.LowContact.InitialPoints
+
+@[expose] public section
 
 /-! # Cyclic symmetry of every radial moment at equal lengths -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowSides
-import HeunSpectralTrees.Finite.LowDecay
+module
+
+public import HeunSpectralTrees.Finite.LowSides
+public import HeunSpectralTrees.Finite.LowDecay
+
+@[expose] public section
 
 /-! # The two boundary traces, including their complete phase counts -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighModes
-import HeunSpectralTrees.Spatial.CircleParseval
-import HeunSpectralTrees.Velocity.Bounds
+module
+
+public import HeunSpectralTrees.Finite.HighModes
+public import HeunSpectralTrees.Spatial.CircleParseval
+public import HeunSpectralTrees.Velocity.Bounds
+
+@[expose] public section
 
 /-! # The velocity variance as a sum over nonconstant modes -/
 

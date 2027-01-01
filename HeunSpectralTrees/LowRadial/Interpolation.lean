@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.FixedMotion
+module
+
+public import HeunSpectralTrees.LowRadial.FixedMotion
+
+@[expose] public section
 
 /-! # The interpolation identity for all monomial variations -/
 

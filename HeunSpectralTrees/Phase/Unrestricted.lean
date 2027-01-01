@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Phase.MassCorner
+module
+
+public import HeunSpectralTrees.Phase.MassCorner
+
+@[expose] public section
 
 /-! The unrestricted estimate and the effect of the normalization on the actual integrals. -/
 

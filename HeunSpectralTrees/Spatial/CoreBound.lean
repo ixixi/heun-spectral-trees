@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.SectorMixture
-import HeunSpectralTrees.Spatial.CutEnergy
-import HeunSpectralTrees.Spatial.AllRows
+module
+
+public import HeunSpectralTrees.Spatial.SectorMixture
+public import HeunSpectralTrees.Spatial.CutEnergy
+public import HeunSpectralTrees.Spatial.AllRows
+
+@[expose] public section
 
 /-! # Applying the cutoff estimates to the actual pair of sectors -/
 

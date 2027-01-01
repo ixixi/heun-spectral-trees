@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.PhysicalAxis
+module
+
+public import HeunSpectralTrees.LowRadial.PhysicalAxis
+
+@[expose] public section
 
 /-! # The common length multiplier is determined by the total height -/
 

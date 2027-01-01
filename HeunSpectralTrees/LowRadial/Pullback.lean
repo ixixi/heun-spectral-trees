@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Jumps
-import HeunSpectralTrees.LowRadial.Scale
-import HeunSpectralTrees.LowRadial.AxisWeights
+module
+
+public import HeunSpectralTrees.LowRadial.Jumps
+public import HeunSpectralTrees.LowRadial.Scale
+public import HeunSpectralTrees.LowRadial.AxisWeights
+
+@[expose] public section
 
 /-! # From the pulled-back line integrals to the successive segment sums -/
 

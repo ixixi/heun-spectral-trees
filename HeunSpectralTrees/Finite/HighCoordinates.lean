@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighHolomorphic
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import HeunSpectralTrees.Finite.HighHolomorphic
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
+@[expose] public section
 
 /-! # Continuous first derivatives of the time and angular changes of variable -/
 

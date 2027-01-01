@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Schwarz
+module
+
+public import HeunSpectralTrees.Spatial.Schwarz
+
+@[expose] public section
 
 /-! # Exact dual norm, including the case of zero magnitude -/
 

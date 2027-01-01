@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighObservation
-import HeunSpectralTrees.Finite.HighByFields
-import HeunSpectralTrees.Velocity.LogLift
+module
+
+public import HeunSpectralTrees.Finite.HighObservation
+public import HeunSpectralTrees.Finite.HighByFields
+public import HeunSpectralTrees.Velocity.LogLift
+
+@[expose] public section
 
 /-! # The orientation theorem from the normalized charts and the seam periods -/
 

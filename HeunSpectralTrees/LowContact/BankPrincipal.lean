@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BankContinuity
-import HeunSpectralTrees.LowContact.BankWidth
+module
+
+public import HeunSpectralTrees.LowContact.BankContinuity
+public import HeunSpectralTrees.LowContact.BankWidth
+
+@[expose] public section
 
 /-! # A principal real lift on the ordered configuration space -/
 

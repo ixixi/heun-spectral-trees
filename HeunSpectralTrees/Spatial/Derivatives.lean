@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Averages
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import HeunSpectralTrees.Spatial.Averages
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+@[expose] public section
 
 /-! # Scalar derivatives of the mean kernel, with length in turns -/
 

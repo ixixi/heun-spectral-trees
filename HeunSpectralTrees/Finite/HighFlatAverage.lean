@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighStrips
+module
+
+public import HeunSpectralTrees.Finite.HighStrips
+
+@[expose] public section
 
 /-! # The seam difference as an angular average in flat arclength -/
 

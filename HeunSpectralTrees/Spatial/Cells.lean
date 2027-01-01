@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Knots
-import HeunSpectralTrees.Spatial.Tails
-import HeunSpectralTrees.Spatial.Integrate
+module
+
+public import HeunSpectralTrees.Spatial.Knots
+public import HeunSpectralTrees.Spatial.Tails
+public import HeunSpectralTrees.Spatial.Integrate
+
+@[expose] public section
 
 /-! # A checked cell bounds the density and controls all three tails -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighPieces
+module
+
+public import HeunSpectralTrees.Finite.HighPieces
+
+@[expose] public section
 
 /-! # Uniform Lipschitz bounds on every compact band of strips -/
 

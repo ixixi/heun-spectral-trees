@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Radial
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import HeunSpectralTrees.LowRadial.Radial
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 /-! # At most one moving singularity can approach a given point -/
 

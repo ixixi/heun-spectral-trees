@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
-import HeunSpectralTrees.Finite.HighSchwarzTrace
-import HeunSpectralTrees.Finite.HighSchwarzEnd
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+public import HeunSpectralTrees.Finite.HighSchwarzTrace
+public import HeunSpectralTrees.Finite.HighSchwarzEnd
+
+@[expose] public section
 
 /-! # Uniform transverse difference from the real seam at infinity -/
 

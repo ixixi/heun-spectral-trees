@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowTransit
+module
+
+public import HeunSpectralTrees.Finite.LowTransit
+
+@[expose] public section
 
 /-! # Induction on contacts with the physical labels kept fixed -/
 

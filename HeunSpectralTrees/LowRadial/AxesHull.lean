@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.SymmetricTrace
+module
+
+public import HeunSpectralTrees.LowRadial.SymmetricTrace
+
+@[expose] public section
 
 /-! # Exclusion of an interior contact with a supporting circle -/
 

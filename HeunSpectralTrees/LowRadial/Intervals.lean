@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowContour
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import HeunSpectralTrees.Finite.LowContour
+public import Mathlib.Algebra.BigOperators.Intervals
+
+@[expose] public section
 
 /-! # Combining the two sums of interval lengths -/
 

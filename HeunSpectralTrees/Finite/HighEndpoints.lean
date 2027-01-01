@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighDifferentiate
-import HeunSpectralTrees.Finite.HighDissipation
+module
+
+public import HeunSpectralTrees.Finite.HighDifferentiate
+public import HeunSpectralTrees.Finite.HighDissipation
+
+@[expose] public section
 
 /-! # End estimates for the normalized angular field -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowTransit
+module
+
+public import HeunSpectralTrees.Finite.LowTransit
+
+@[expose] public section
 
 /-! # A shared direction in an ordered list forces an adjacent tie -/
 

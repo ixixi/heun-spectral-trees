@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighDifferentiate
-import HeunSpectralTrees.Finite.HighBand
+module
+
+public import HeunSpectralTrees.Finite.HighDifferentiate
+public import HeunSpectralTrees.Finite.HighBand
+
+@[expose] public section
 
 /-! # Projecting the transport equation onto an arbitrary frequency -/
 

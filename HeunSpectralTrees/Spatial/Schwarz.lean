@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Dual
+module
+
+public import HeunSpectralTrees.Spatial.Dual
+
+@[expose] public section
 
 /-! # The estimate on arbitrary finite-energy Fourier data -/
 

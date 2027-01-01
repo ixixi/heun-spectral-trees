@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Taylor
-import HeunSpectralTrees.Spatial.Derivatives
+module
+
+public import HeunSpectralTrees.Spatial.Taylor
+public import HeunSpectralTrees.Spatial.Derivatives
+
+@[expose] public section
 
 /-! # Uniform errors for the two polynomial integrands -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueCover
+module
+
+public import HeunSpectralTrees.Selection.GlueCover
+
+@[expose] public section
 
 /-! # A single transfer on the plane compatible with each labelled seam -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.OffSteps
+module
+
+public import HeunSpectralTrees.LowContact.OffSteps
+
+@[expose] public section
 
 /-! # One-sided comparison along two prefixes of the same ray -/
 

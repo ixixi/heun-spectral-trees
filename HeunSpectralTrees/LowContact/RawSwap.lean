@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.OuterCut
+module
+
+public import HeunSpectralTrees.LowContact.OuterCut
+
+@[expose] public section
 
 /-! # Transformation of the moment densities at a contact -/
 

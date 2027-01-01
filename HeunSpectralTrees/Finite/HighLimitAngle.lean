@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighEndWidth
-import HeunSpectralTrees.Finite.HighCoordinates
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import HeunSpectralTrees.Finite.HighEndWidth
+public import HeunSpectralTrees.Finite.HighCoordinates
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 /-! # Uniform convergence to the affine angles at the two ends -/
 

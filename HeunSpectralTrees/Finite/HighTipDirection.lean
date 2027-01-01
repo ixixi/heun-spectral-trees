@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzHeight
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzHeight
+
+@[expose] public section
 
 /-! # The two straight sides give a real k-th power at the tip -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.LogShift
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import HeunSpectralTrees.Spatial.LogShift
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-! # A global integral bound for the shift term of one sector -/
 

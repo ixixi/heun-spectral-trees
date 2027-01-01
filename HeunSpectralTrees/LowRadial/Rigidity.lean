@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.StarRank
+module
+
+public import HeunSpectralTrees.LowRadial.StarRank
+
+@[expose] public section
 
 /-! # From an infinitesimal period relation to a common scaling -/
 

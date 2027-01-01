@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Row2
-import HeunSpectralTrees.Finite.HighByFields
+module
+
+public import HeunSpectralTrees.Finite.Row2
+public import HeunSpectralTrees.Finite.HighByFields
+
+@[expose] public section
 
 /-! # The complete four-variable check in orders eight through ten -/
 

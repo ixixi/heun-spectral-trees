@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighHalfClosure
-import HeunSpectralTrees.Finite.HighMirror
-import HeunSpectralTrees.Finite.HighSchwarzReflection
+module
+
+public import HeunSpectralTrees.Finite.HighHalfClosure
+public import HeunSpectralTrees.Finite.HighMirror
+public import HeunSpectralTrees.Finite.HighSchwarzReflection
+
+@[expose] public section
 
 /-! # A holomorphic strip from its two half-sector charts -/
 

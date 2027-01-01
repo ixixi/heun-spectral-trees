@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Velocity.Segment
-import HeunSpectralTrees.Velocity.Branch
+module
+
+public import HeunSpectralTrees.Velocity.Segment
+public import HeunSpectralTrees.Velocity.Branch
+
+@[expose] public section
 
 /-! # Logarithmic increments on a circle and on a compact time interval -/
 

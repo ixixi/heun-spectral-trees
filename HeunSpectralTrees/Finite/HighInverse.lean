@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighLength
+module
+
+public import HeunSpectralTrees.Finite.HighLength
+
+@[expose] public section
 
 /-! # Sector speeds as functions of log arclength -/
 

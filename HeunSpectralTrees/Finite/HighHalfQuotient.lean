@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighDeveloping
-import HeunSpectralTrees.Finite.HighChartEnds
+module
+
+public import HeunSpectralTrees.Finite.HighDeveloping
+public import HeunSpectralTrees.Finite.HighChartEnds
+
+@[expose] public section
 
 /-! # The logarithmic derivative on each open half-strip -/
 

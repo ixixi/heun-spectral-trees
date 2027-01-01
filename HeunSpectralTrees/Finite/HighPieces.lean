@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.HighCoordinates
-import HeunSpectralTrees.Finite.HighPatch
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import HeunSpectralTrees.Finite.HighCoordinates
+public import HeunSpectralTrees.Finite.HighPatch
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+
+@[expose] public section
 
 /-! # Smooth extensions of the individual strips to the moving seams -/
 

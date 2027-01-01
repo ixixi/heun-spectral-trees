@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.PhysicalDirection
-import HeunSpectralTrees.Finite.PhysicalChain
-import HeunSpectralTrees.LowRadial.TipHull
+module
+
+public import HeunSpectralTrees.Finite.PhysicalDirection
+public import HeunSpectralTrees.Finite.PhysicalChain
+public import HeunSpectralTrees.LowRadial.TipHull
+
+@[expose] public section
 
 /-! # The common phase of the axes and the interior point of the tip hull -/
 

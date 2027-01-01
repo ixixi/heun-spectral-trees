@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.ContactSwap
-import HeunSpectralTrees.LowContact.ExchangeEta
+module
+
+public import HeunSpectralTrees.LowContact.ContactSwap
+public import HeunSpectralTrees.LowContact.ExchangeEta
+
+@[expose] public section
 
 /-! # Continuation across a contact for the second differential -/
 

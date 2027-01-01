@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Fan
+module
+
+public import HeunSpectralTrees.Finite.Fan
+
+@[expose] public section
 
 /-! # Adjacent pairs and the total circumference -/
 

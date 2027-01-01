@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighEndpoints
-import HeunSpectralTrees.Finite.HighFirstDeriv
+module
+
+public import HeunSpectralTrees.Finite.HighEndpoints
+public import HeunSpectralTrees.Finite.HighFirstDeriv
+
+@[expose] public section
 
 /-! # Limits of the projected modes at both ends -/
 

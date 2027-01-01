@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.StockStep
-import HeunSpectralTrees.Finite.LowMeasureBank
+module
+
+public import HeunSpectralTrees.LowContact.StockStep
+public import HeunSpectralTrees.Finite.LowMeasureBank
+
+@[expose] public section
 
 /-! # Scale and direction of each part of a two-tip cut -/
 

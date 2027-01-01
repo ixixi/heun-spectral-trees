@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSeamValues
+module
+
+public import HeunSpectralTrees.Finite.HighSeamValues
+
+@[expose] public section
 
 /-! # Uniform estimates with derivative data required only on open sectors -/
 

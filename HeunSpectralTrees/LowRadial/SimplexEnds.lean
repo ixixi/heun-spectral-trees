@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.PrescribedLengths
+module
+
+public import HeunSpectralTrees.LowRadial.PrescribedLengths
+
+@[expose] public section
 
 /-! # Physical realizations with all (k+1) widths prescribed -/
 

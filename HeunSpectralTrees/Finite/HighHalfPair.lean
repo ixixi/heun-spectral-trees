@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighHalfClosure
-import HeunSpectralTrees.Finite.HighInverse
+module
+
+public import HeunSpectralTrees.Finite.HighHalfClosure
+public import HeunSpectralTrees.Finite.HighInverse
+
+@[expose] public section
 
 /-! # Inverting the physical coordinate on both halves -/
 

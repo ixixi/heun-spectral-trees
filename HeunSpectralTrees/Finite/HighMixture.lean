@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighFinal
+module
+
+public import HeunSpectralTrees.Finite.HighFinal
+
+@[expose] public section
 
 /-! # The two square roots in the mean and first modes -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TieInterval
+module
+
+public import HeunSpectralTrees.LowContact.TieInterval
+
+@[expose] public section
 
 /-! # The four labelled factors at a first tie in order three -/
 

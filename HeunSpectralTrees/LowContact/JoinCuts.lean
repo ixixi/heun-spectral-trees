@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.RawCut
-import HeunSpectralTrees.Finite.LowBypass
+module
+
+public import HeunSpectralTrees.LowContact.RawCut
+public import HeunSpectralTrees.Finite.LowBypass
+
+@[expose] public section
 
 /-! # Splitting and joining a cut at an interior parameter -/
 

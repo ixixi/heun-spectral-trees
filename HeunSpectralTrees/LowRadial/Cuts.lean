@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Cyclic
+module
+
+public import HeunSpectralTrees.LowRadial.Cyclic
+
+@[expose] public section
 
 /-! # Replacing two adjacent edges in a cyclic array -/
 

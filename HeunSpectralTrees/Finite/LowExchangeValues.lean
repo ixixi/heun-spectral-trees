@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowMeasureBank
+module
+
+public import HeunSpectralTrees.Finite.LowMeasureBank
+
+@[expose] public section
 
 /-! # Solving for the five moments after an exchange -/
 

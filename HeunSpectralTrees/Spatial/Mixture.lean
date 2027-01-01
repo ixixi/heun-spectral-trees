@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Prefix
-import HeunSpectralTrees.Spatial.Pair
+module
+
+public import HeunSpectralTrees.Spatial.Prefix
+public import HeunSpectralTrees.Spatial.Pair
+
+@[expose] public section
 
 /-! # Independent cutoff mixtures via supporting affine functions -/
 

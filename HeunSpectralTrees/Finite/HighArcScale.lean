@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighAxisArc
-import HeunSpectralTrees.Finite.HighMoving
+module
+
+public import HeunSpectralTrees.Finite.HighAxisArc
+public import HeunSpectralTrees.Finite.HighMoving
+
+@[expose] public section
 
 /-! # Boundary factors arising in the change of arclength variable -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Bank
-import HeunSpectralTrees.LowRadial.Separate
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import HeunSpectralTrees.LowRadial.Bank
+public import HeunSpectralTrees.LowRadial.Separate
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-! # Regularity of the logarithmic sector differential -/
 

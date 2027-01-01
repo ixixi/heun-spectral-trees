@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.PathGerms
-import HeunSpectralTrees.Finite.LowForm
+module
+
+public import HeunSpectralTrees.LowRadial.PathGerms
+public import HeunSpectralTrees.Finite.LowForm
+
+@[expose] public section
 
 /-! # Real-analytic extension through both endpoints and finiteness of contacts -/
 

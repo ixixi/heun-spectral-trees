@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Widths
-import HeunSpectralTrees.Spatial.Paired
+module
+
+public import HeunSpectralTrees.Spatial.Widths
+public import HeunSpectralTrees.Spatial.Paired
+
+@[expose] public section
 
 /-! # Spatial norms for two distinct sectors -/
 

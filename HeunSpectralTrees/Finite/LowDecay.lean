@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Axis
-import HeunSpectralTrees.Finite.LowRectangle
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import HeunSpectralTrees.LowRadial.Axis
+public import HeunSpectralTrees.Finite.LowRectangle
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! # The upper half-plane differential at infinity -/
 

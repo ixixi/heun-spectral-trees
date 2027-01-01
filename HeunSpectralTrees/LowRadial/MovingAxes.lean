@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.JointLift
-import HeunSpectralTrees.LowRadial.LengthScale
-import HeunSpectralTrees.LowRadial.LiftedContacts
+module
+
+public import HeunSpectralTrees.LowRadial.JointLift
+public import HeunSpectralTrees.LowRadial.LengthScale
+public import HeunSpectralTrees.LowRadial.LiftedContacts
+
+@[expose] public section
 
 /-! # The lifted star for normalized axes with interpolated lengths -/
 

@@ -1,8 +1,12 @@
-import HeunSpectralTrees.Finite.HighBasic
-import HeunSpectralTrees.Finite.HighLevels
-import HeunSpectralTrees.Finite.HighVirialBound
-import HeunSpectralTrees.Finite.HighConclusion
-import HeunSpectralTrees.Finite.HighConvolution
+module
+
+public import HeunSpectralTrees.Finite.HighBasic
+public import HeunSpectralTrees.Finite.HighLevels
+public import HeunSpectralTrees.Finite.HighVirialBound
+public import HeunSpectralTrees.Finite.HighConclusion
+public import HeunSpectralTrees.Finite.HighConvolution
+
+@[expose] public section
 
 /-! # From angular moment identities to the weighted gap -/
 

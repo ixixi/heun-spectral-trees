@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.Orientation
-import HeunSpectralTrees.Finite.HighTarget
-import Mathlib.Analysis.Complex.Arg
+module
+
+public import HeunSpectralTrees.Finite.Orientation
+public import HeunSpectralTrees.Finite.HighTarget
+public import Mathlib.Analysis.Complex.Arg
+
+@[expose] public section
 
 /-! # Orientation from the simultaneous two-axis estimate
 

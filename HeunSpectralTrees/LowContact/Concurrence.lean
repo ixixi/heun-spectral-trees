@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.ArmLift
+module
+
+public import HeunSpectralTrees.LowContact.ArmLift
+
+@[expose] public section
 
 /-! # Joint convergence along the original family of lifted arcs -/
 

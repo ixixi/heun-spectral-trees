@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowSigns
-import Mathlib.Basic.Complex.BigOperators
+module
+
+public import HeunSpectralTrees.Finite.LowSigns
+public import Mathlib.Basic.Complex.BigOperators
+
+@[expose] public section
 
 /-!
 # The signed area on short closed lists

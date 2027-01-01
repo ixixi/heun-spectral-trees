@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+
+@[expose] public section
 
 /-! # Image directions along the two parts of the upper boundary -/
 

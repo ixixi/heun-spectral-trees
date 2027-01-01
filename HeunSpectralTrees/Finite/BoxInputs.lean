@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxStages
-import HeunSpectralTrees.Finite.BoxPoint
+module
+
+public import HeunSpectralTrees.Finite.BoxStages
+public import HeunSpectralTrees.Finite.BoxPoint
+
+@[expose] public section
 
 /-! # A point in a tested box, up to the reciprocal of the radial scale -/
 

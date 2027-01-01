@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighMixture
-import HeunSpectralTrees.Finite.HighVirial
+module
+
+public import HeunSpectralTrees.Finite.HighMixture
+public import HeunSpectralTrees.Finite.HighVirial
+
+@[expose] public section
 
 /-! # Elementary bounds for local integrability before the virial comparison -/
 

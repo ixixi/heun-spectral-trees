@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighPatch
-import HeunSpectralTrees.Finite.HighLocal
+module
+
+public import HeunSpectralTrees.Finite.HighPatch
+public import HeunSpectralTrees.Finite.HighLocal
+
+@[expose] public section
 
 /-! # Periodic continuation of compact-band Lipschitz bounds -/
 

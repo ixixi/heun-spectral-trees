@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockContact
+module
+
+public import HeunSpectralTrees.LowContact.StockContact
+
+@[expose] public section
 
 /-! # The two possible length orders on the Y-X ray -/
 

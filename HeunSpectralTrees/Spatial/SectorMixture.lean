@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Mixture
-import HeunSpectralTrees.Spatial.ProfileTail
-import HeunSpectralTrees.Spatial.Sector
+module
+
+public import HeunSpectralTrees.Spatial.Mixture
+public import HeunSpectralTrees.Spatial.ProfileTail
+public import HeunSpectralTrees.Spatial.Sector
+
+@[expose] public section
 
 /-! # An antitone sector weight is a mixture of initial segments -/
 

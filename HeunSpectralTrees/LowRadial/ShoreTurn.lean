@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.ShoreFactor
+module
+
+public import HeunSpectralTrees.LowRadial.ShoreFactor
+
+@[expose] public section
 
 /-! # Changing shores, including the seam where the lift increases by a turn -/
 

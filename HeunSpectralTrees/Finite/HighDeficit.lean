@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighLengths
+module
+
+public import HeunSpectralTrees.Finite.HighLengths
+
+@[expose] public section
 
 /-! # Uniform bounds on the relative loss of sector speed near the apex -/
 

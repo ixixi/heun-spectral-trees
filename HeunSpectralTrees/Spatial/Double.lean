@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Cross
+module
+
+public import HeunSpectralTrees.Spatial.Cross
+
+@[expose] public section
 
 /-! # The two-variable pairing on the closed triangle of angular widths -/
 

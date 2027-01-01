@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Slit
-import HeunSpectralTrees.LowRadial.Parameter
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+module
+
+public import HeunSpectralTrees.LowRadial.Slit
+public import HeunSpectralTrees.LowRadial.Parameter
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+
+@[expose] public section
 
 /-! # Holomorphic dependence of the strict radial periods -/
 

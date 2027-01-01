@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.FanMotion
+module
+
+public import HeunSpectralTrees.LowRadial.FanMotion
+
+@[expose] public section
 
 /-! # Rotation of axes from rotation of the horizontal seams -/
 

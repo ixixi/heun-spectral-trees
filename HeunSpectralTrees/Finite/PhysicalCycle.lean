@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.PairWidths
-import HeunSpectralTrees.Finite.PhysicalSeam
-import HeunSpectralTrees.Finite.PhysicalTop
+module
+
+public import HeunSpectralTrees.Finite.PairWidths
+public import HeunSpectralTrees.Finite.PhysicalSeam
+public import HeunSpectralTrees.Finite.PhysicalTop
+
+@[expose] public section
 
 /-! # Cyclic assembly of the local physical maps -/
 

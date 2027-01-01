@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleOutside
+module
+
+public import HeunSpectralTrees.LowContact.TripleOutside
+
+@[expose] public section
 
 /-! # A common interval of width less than four for the three lifts -/
 

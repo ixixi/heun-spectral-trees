@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowTracked
+module
+
+public import HeunSpectralTrees.Finite.LowTracked
+
+@[expose] public section
 
 /-! # Unchanged and exchanged branches through the next contact -/
 

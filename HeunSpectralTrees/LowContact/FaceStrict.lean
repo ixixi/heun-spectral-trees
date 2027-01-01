@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceDifference
+module
+
+public import HeunSpectralTrees.LowContact.FaceDifference
+
+@[expose] public section
 
 /-! # The strict angle inequality at entry -/
 

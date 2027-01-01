@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowPrefix
+module
+
+public import HeunSpectralTrees.Finite.LowPrefix
+
+@[expose] public section
 
 /-! # Advancing one label multiplies the common factor by minus i -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowStraight
+module
+
+public import HeunSpectralTrees.Finite.LowStraight
+
+@[expose] public section
 
 /-! # Three compulsory unblocked rays and the unblocked case of the fourth -/
 

@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Ratio
-import HeunSpectralTrees.LowRadial.Interpolation
-import HeunSpectralTrees.LowRadial.InitialRank
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import HeunSpectralTrees.LowRadial.Ratio
+public import HeunSpectralTrees.LowRadial.Interpolation
+public import HeunSpectralTrees.LowRadial.InitialRank
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-! # Infinitesimal rigidity of the normalized periods -/
 

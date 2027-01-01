@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.PhysicalSides
-import HeunSpectralTrees.Finite.PhysicalRay
+module
+
+public import HeunSpectralTrees.Finite.PhysicalSides
+public import HeunSpectralTrees.Finite.PhysicalRay
+
+@[expose] public section
 
 /-! # Reciprocal integrability along both axes and both rays -/
 

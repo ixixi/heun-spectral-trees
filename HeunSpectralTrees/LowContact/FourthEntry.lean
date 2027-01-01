@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceStrict
+module
+
+public import HeunSpectralTrees.LowContact.FaceStrict
+
+@[expose] public section
 
 /-! # Oriented form of the entry inequalities for order four -/
 

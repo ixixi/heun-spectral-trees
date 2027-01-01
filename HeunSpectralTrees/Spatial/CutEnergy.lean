@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Mixture
-import HeunSpectralTrees.Spatial.Separation
+module
+
+public import HeunSpectralTrees.Spatial.Mixture
+public import HeunSpectralTrees.Spatial.Separation
+
+@[expose] public section
 
 /-! # Integrating two ordered spikes -/
 

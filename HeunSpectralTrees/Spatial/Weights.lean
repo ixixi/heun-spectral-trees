@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Denominator
-import HeunSpectralTrees.Spatial.Pair
+module
+
+public import HeunSpectralTrees.Spatial.Denominator
+public import HeunSpectralTrees.Spatial.Pair
+
+@[expose] public section
 
 /-! # The pointwise comparison with the profile -/
 

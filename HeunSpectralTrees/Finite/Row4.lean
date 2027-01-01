@@ -1,81 +1,85 @@
-import HeunSpectralTrees.Finite.Row4Part000
-import HeunSpectralTrees.Finite.Row4Part001
-import HeunSpectralTrees.Finite.Row4Part002
-import HeunSpectralTrees.Finite.Row4Part003
-import HeunSpectralTrees.Finite.Row4Part004
-import HeunSpectralTrees.Finite.Row4Part005
-import HeunSpectralTrees.Finite.Row4Part006
-import HeunSpectralTrees.Finite.Row4Part007
-import HeunSpectralTrees.Finite.Row4Part008
-import HeunSpectralTrees.Finite.Row4Part009
-import HeunSpectralTrees.Finite.Row4Part010
-import HeunSpectralTrees.Finite.Row4Part011
-import HeunSpectralTrees.Finite.Row4Part012
-import HeunSpectralTrees.Finite.Row4Part013
-import HeunSpectralTrees.Finite.Row4Part014
-import HeunSpectralTrees.Finite.Row4Part015
-import HeunSpectralTrees.Finite.Row4Part016
-import HeunSpectralTrees.Finite.Row4Part017
-import HeunSpectralTrees.Finite.Row4Part018
-import HeunSpectralTrees.Finite.Row4Part019
-import HeunSpectralTrees.Finite.Row4Part020
-import HeunSpectralTrees.Finite.Row4Part021
-import HeunSpectralTrees.Finite.Row4Part022
-import HeunSpectralTrees.Finite.Row4Part023
-import HeunSpectralTrees.Finite.Row4Part024
-import HeunSpectralTrees.Finite.Row4Part025
-import HeunSpectralTrees.Finite.Row4Part026
-import HeunSpectralTrees.Finite.Row4Part027
-import HeunSpectralTrees.Finite.Row4Part028
-import HeunSpectralTrees.Finite.Row4Part029
-import HeunSpectralTrees.Finite.Row4Part030
-import HeunSpectralTrees.Finite.Row4Part031
-import HeunSpectralTrees.Finite.Row4Part032
-import HeunSpectralTrees.Finite.Row4Part033
-import HeunSpectralTrees.Finite.Row4Part034
-import HeunSpectralTrees.Finite.Row4Part035
-import HeunSpectralTrees.Finite.Row4Part036
-import HeunSpectralTrees.Finite.Row4Part037
-import HeunSpectralTrees.Finite.Row4Part038
-import HeunSpectralTrees.Finite.Row4Part039
-import HeunSpectralTrees.Finite.Row4Part040
-import HeunSpectralTrees.Finite.Row4Part041
-import HeunSpectralTrees.Finite.Row4Part042
-import HeunSpectralTrees.Finite.Row4Part043
-import HeunSpectralTrees.Finite.Row4Part044
-import HeunSpectralTrees.Finite.Row4Part045
-import HeunSpectralTrees.Finite.Row4Part046
-import HeunSpectralTrees.Finite.Row4Part047
-import HeunSpectralTrees.Finite.Row4Part048
-import HeunSpectralTrees.Finite.Row4Part049
-import HeunSpectralTrees.Finite.Row4Part050
-import HeunSpectralTrees.Finite.Row4Part051
-import HeunSpectralTrees.Finite.Row4Part052
-import HeunSpectralTrees.Finite.Row4Part053
-import HeunSpectralTrees.Finite.Row4Part054
-import HeunSpectralTrees.Finite.Row4Part055
-import HeunSpectralTrees.Finite.Row4Part056
-import HeunSpectralTrees.Finite.Row4Part057
-import HeunSpectralTrees.Finite.Row4Part058
-import HeunSpectralTrees.Finite.Row4Part059
-import HeunSpectralTrees.Finite.Row4Part060
-import HeunSpectralTrees.Finite.Row4Part061
-import HeunSpectralTrees.Finite.Row4Part062
-import HeunSpectralTrees.Finite.Row4Part063
-import HeunSpectralTrees.Finite.Row4Part064
-import HeunSpectralTrees.Finite.Row4Part065
-import HeunSpectralTrees.Finite.Row4Part066
-import HeunSpectralTrees.Finite.Row4Part067
-import HeunSpectralTrees.Finite.Row4Part068
-import HeunSpectralTrees.Finite.Row4Part069
-import HeunSpectralTrees.Finite.Row4Part070
-import HeunSpectralTrees.Finite.Row4Part071
-import HeunSpectralTrees.Finite.Row4Part072
-import HeunSpectralTrees.Finite.Row4Part073
-import HeunSpectralTrees.Finite.Row4Part074
-import HeunSpectralTrees.Finite.Row4Part075
-import HeunSpectralTrees.Finite.Row4Part076
-import HeunSpectralTrees.Finite.Row4Part077
+module
+
+public import HeunSpectralTrees.Finite.Row4Part000
+public import HeunSpectralTrees.Finite.Row4Part001
+public import HeunSpectralTrees.Finite.Row4Part002
+public import HeunSpectralTrees.Finite.Row4Part003
+public import HeunSpectralTrees.Finite.Row4Part004
+public import HeunSpectralTrees.Finite.Row4Part005
+public import HeunSpectralTrees.Finite.Row4Part006
+public import HeunSpectralTrees.Finite.Row4Part007
+public import HeunSpectralTrees.Finite.Row4Part008
+public import HeunSpectralTrees.Finite.Row4Part009
+public import HeunSpectralTrees.Finite.Row4Part010
+public import HeunSpectralTrees.Finite.Row4Part011
+public import HeunSpectralTrees.Finite.Row4Part012
+public import HeunSpectralTrees.Finite.Row4Part013
+public import HeunSpectralTrees.Finite.Row4Part014
+public import HeunSpectralTrees.Finite.Row4Part015
+public import HeunSpectralTrees.Finite.Row4Part016
+public import HeunSpectralTrees.Finite.Row4Part017
+public import HeunSpectralTrees.Finite.Row4Part018
+public import HeunSpectralTrees.Finite.Row4Part019
+public import HeunSpectralTrees.Finite.Row4Part020
+public import HeunSpectralTrees.Finite.Row4Part021
+public import HeunSpectralTrees.Finite.Row4Part022
+public import HeunSpectralTrees.Finite.Row4Part023
+public import HeunSpectralTrees.Finite.Row4Part024
+public import HeunSpectralTrees.Finite.Row4Part025
+public import HeunSpectralTrees.Finite.Row4Part026
+public import HeunSpectralTrees.Finite.Row4Part027
+public import HeunSpectralTrees.Finite.Row4Part028
+public import HeunSpectralTrees.Finite.Row4Part029
+public import HeunSpectralTrees.Finite.Row4Part030
+public import HeunSpectralTrees.Finite.Row4Part031
+public import HeunSpectralTrees.Finite.Row4Part032
+public import HeunSpectralTrees.Finite.Row4Part033
+public import HeunSpectralTrees.Finite.Row4Part034
+public import HeunSpectralTrees.Finite.Row4Part035
+public import HeunSpectralTrees.Finite.Row4Part036
+public import HeunSpectralTrees.Finite.Row4Part037
+public import HeunSpectralTrees.Finite.Row4Part038
+public import HeunSpectralTrees.Finite.Row4Part039
+public import HeunSpectralTrees.Finite.Row4Part040
+public import HeunSpectralTrees.Finite.Row4Part041
+public import HeunSpectralTrees.Finite.Row4Part042
+public import HeunSpectralTrees.Finite.Row4Part043
+public import HeunSpectralTrees.Finite.Row4Part044
+public import HeunSpectralTrees.Finite.Row4Part045
+public import HeunSpectralTrees.Finite.Row4Part046
+public import HeunSpectralTrees.Finite.Row4Part047
+public import HeunSpectralTrees.Finite.Row4Part048
+public import HeunSpectralTrees.Finite.Row4Part049
+public import HeunSpectralTrees.Finite.Row4Part050
+public import HeunSpectralTrees.Finite.Row4Part051
+public import HeunSpectralTrees.Finite.Row4Part052
+public import HeunSpectralTrees.Finite.Row4Part053
+public import HeunSpectralTrees.Finite.Row4Part054
+public import HeunSpectralTrees.Finite.Row4Part055
+public import HeunSpectralTrees.Finite.Row4Part056
+public import HeunSpectralTrees.Finite.Row4Part057
+public import HeunSpectralTrees.Finite.Row4Part058
+public import HeunSpectralTrees.Finite.Row4Part059
+public import HeunSpectralTrees.Finite.Row4Part060
+public import HeunSpectralTrees.Finite.Row4Part061
+public import HeunSpectralTrees.Finite.Row4Part062
+public import HeunSpectralTrees.Finite.Row4Part063
+public import HeunSpectralTrees.Finite.Row4Part064
+public import HeunSpectralTrees.Finite.Row4Part065
+public import HeunSpectralTrees.Finite.Row4Part066
+public import HeunSpectralTrees.Finite.Row4Part067
+public import HeunSpectralTrees.Finite.Row4Part068
+public import HeunSpectralTrees.Finite.Row4Part069
+public import HeunSpectralTrees.Finite.Row4Part070
+public import HeunSpectralTrees.Finite.Row4Part071
+public import HeunSpectralTrees.Finite.Row4Part072
+public import HeunSpectralTrees.Finite.Row4Part073
+public import HeunSpectralTrees.Finite.Row4Part074
+public import HeunSpectralTrees.Finite.Row4Part075
+public import HeunSpectralTrees.Finite.Row4Part076
+public import HeunSpectralTrees.Finite.Row4Part077
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.High.Generated
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.WeightRotation
-import HeunSpectralTrees.LowContact.MatchContinuation
+module
+
+public import HeunSpectralTrees.LowContact.WeightRotation
+public import HeunSpectralTrees.LowContact.MatchContinuation
+
+@[expose] public section
 
 /-! # The two reversible updates of the continued axis state -/
 

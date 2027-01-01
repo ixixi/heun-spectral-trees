@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.Row3
-import HeunSpectralTrees.Finite.HighOrdersEight
-import HeunSpectralTrees.Finite.HighOrdersSixteen
-import HeunSpectralTrees.Finite.HighAtlas
+module
+
+public import HeunSpectralTrees.Finite.Row3
+public import HeunSpectralTrees.Finite.HighOrdersEight
+public import HeunSpectralTrees.Finite.HighOrdersSixteen
+public import HeunSpectralTrees.Finite.HighAtlas
+
+@[expose] public section
 
 /-! # The four-variable estimate and developing strips in orders at least eight -/
 

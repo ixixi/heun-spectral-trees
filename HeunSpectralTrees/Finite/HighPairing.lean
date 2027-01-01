@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighModes
+module
+
+public import HeunSpectralTrees.Finite.HighModes
+
+@[expose] public section
 
 /-! # Pairing opposite frequencies for both transport projections -/
 

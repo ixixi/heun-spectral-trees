@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighMeanIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighMeanIntegral
+
+@[expose] public section
 
 /-! # Weighted energy identity on the full line -/
 

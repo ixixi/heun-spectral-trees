@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSector
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import HeunSpectralTrees.Finite.HighSector
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 /-! The cap from the sector equation by differentiation in the common coordinate. -/
 

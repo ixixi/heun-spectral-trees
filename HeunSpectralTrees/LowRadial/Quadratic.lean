@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Tangent
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import HeunSpectralTrees.LowRadial.Tangent
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 /-! # Uniform quadratic control along a compact axis -/
 

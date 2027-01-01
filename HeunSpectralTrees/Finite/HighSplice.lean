@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighAcross
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Topology.Piecewise
+module
+
+public import HeunSpectralTrees.Finite.HighAcross
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Topology.Piecewise
+
+@[expose] public section
 
 /-! # Pasting two continuous traces and their analytic interiors -/
 

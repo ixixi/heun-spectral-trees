@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Winding
+module
+
+public import HeunSpectralTrees.Velocity.Winding
+
+@[expose] public section
 
 /-! # Real part of the logarithm and its angular derivative at the ends -/
 

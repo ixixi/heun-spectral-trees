@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighWeights
+module
+
+public import HeunSpectralTrees.Finite.HighWeights
+
+@[expose] public section
 
 /-! # Convolution of a sector weight and comparison of terminal masses -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.VariableTips
-import HeunSpectralTrees.LowRadial.Ordered
+module
+
+public import HeunSpectralTrees.LowContact.VariableTips
+public import HeunSpectralTrees.LowRadial.Ordered
+
+@[expose] public section
 
 /-! # The normalization of the ordered branches -/
 

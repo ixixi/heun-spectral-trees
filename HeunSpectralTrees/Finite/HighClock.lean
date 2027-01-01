@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighOffset
+module
+
+public import HeunSpectralTrees.Finite.HighOffset
+
+@[expose] public section
 
 /-! # Normalizing time on every sector simultaneously -/
 

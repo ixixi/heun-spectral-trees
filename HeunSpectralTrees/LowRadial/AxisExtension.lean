@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.RegularAxis
-import HeunSpectralTrees.LowRadial.EdgeExtension
+module
+
+public import HeunSpectralTrees.LowRadial.RegularAxis
+public import HeunSpectralTrees.LowRadial.EdgeExtension
+
+@[expose] public section
 
 /-! # Continuing the equation for the inverse chart onto its sloping edge -/
 

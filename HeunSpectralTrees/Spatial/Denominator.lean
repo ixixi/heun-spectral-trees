@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighProfiles
+module
+
+public import HeunSpectralTrees.Finite.HighProfiles
+
+@[expose] public section
 
 /-! # Replacing the spatial denominator by a function of the tail
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleSigns
+module
+
+public import HeunSpectralTrees.LowContact.TripleSigns
+
+@[expose] public section
 
 /-! # Excluding a triple tie on either orientation of the exchanged side -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.ArmLift
-import HeunSpectralTrees.Geometry.Phase
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import HeunSpectralTrees.LowContact.ArmLift
+public import HeunSpectralTrees.Geometry.Phase
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-! # Choosing a root on the rectangle of parameters and open axis positions -/
 

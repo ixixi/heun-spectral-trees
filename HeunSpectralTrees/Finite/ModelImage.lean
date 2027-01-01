@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.ModelInverse
-import HeunSpectralTrees.Finite.ModelMap
+module
+
+public import HeunSpectralTrees.Finite.ModelInverse
+public import HeunSpectralTrees.Finite.ModelMap
+
+@[expose] public section
 
 /-! # The full model image as a strict inequality for a continuous function -/
 

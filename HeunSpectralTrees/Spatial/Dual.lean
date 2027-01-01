@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Paired
+module
+
+public import HeunSpectralTrees.Spatial.Paired
+
+@[expose] public section
 
 /-! # The two-sided Fourier weight and the dual quadratic form -/
 

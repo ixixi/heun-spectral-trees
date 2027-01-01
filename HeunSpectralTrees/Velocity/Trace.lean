@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Velocity.Sectors
-import HeunSpectralTrees.Velocity.Edges
-import HeunSpectralTrees.Velocity.Bounds
+module
+
+public import HeunSpectralTrees.Velocity.Sectors
+public import HeunSpectralTrees.Velocity.Edges
+public import HeunSpectralTrees.Velocity.Bounds
+
+@[expose] public section
 
 /-! # The velocity trace for the seam preceding the first sector -/
 

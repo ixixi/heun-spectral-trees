@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighChartRates
+module
+
+public import HeunSpectralTrees.Finite.HighChartRates
+
+@[expose] public section
 
 /-! # Logarithmic derivatives after Schwarz–Christoffel parametrization -/
 

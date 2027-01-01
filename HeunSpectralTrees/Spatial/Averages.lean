@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Waves
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import HeunSpectralTrees.Spatial.Waves
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-! # Integrating the point pairing and summing the squared wave averages -/
 

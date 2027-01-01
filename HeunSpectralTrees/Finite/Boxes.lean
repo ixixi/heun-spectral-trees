@@ -1,4 +1,8 @@
-import Mathlib.Data.Int.Basic
+module
+
+public import Mathlib.Data.Int.Basic
+
+@[expose] public section
 
 /-! # Integer enclosures at scale 10⁹ and the closed-box subdivision rule
 

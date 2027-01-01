@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighMirror
-import HeunSpectralTrees.Finite.HighTipOrder
-import HeunSpectralTrees.Finite.HighSchwarzMap
+module
+
+public import HeunSpectralTrees.Finite.HighMirror
+public import HeunSpectralTrees.Finite.HighTipOrder
+public import HeunSpectralTrees.Finite.HighSchwarzMap
+
+@[expose] public section
 
 /-! # The equation for the k-th power of the translated primitive -/
 

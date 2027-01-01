@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Velocity.Components
-import HeunSpectralTrees.Velocity.Asymptotic
-import HeunSpectralTrees.Velocity.LogData
+module
+
+public import HeunSpectralTrees.Velocity.Components
+public import HeunSpectralTrees.Velocity.Asymptotic
+public import HeunSpectralTrees.Velocity.LogData
+
+@[expose] public section
 
 /-! # Supplying logarithmic displacement from the nonvanishing transported field -/
 

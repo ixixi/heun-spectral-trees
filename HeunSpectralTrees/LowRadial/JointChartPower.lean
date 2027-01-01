@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.ChartJoint
-import HeunSpectralTrees.LowRadial.ChartPower
+module
+
+public import HeunSpectralTrees.LowRadial.ChartJoint
+public import HeunSpectralTrees.LowRadial.ChartPower
+
+@[expose] public section
 
 /-! # Removing the apparent singularity at the apex by the second and third powers -/
 

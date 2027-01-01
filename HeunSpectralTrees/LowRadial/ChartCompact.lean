@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Analysis.Complex.Basic
+
+@[expose] public section
 
 /-! # A subsequence converging uniformly up to the boundary -/
 

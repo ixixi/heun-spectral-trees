@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.CircleLaws
+module
+
+public import HeunSpectralTrees.Spatial.CircleLaws
+
+@[expose] public section
 
 /-! # Integration across finitely many seams of a period -/
 

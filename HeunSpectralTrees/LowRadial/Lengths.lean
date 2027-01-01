@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Trace
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import HeunSpectralTrees.LowRadial.Trace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 /-! # Positivity of every interval, including the final unbounded interval -/
 

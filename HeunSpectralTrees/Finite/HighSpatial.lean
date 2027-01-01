@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighAngular
-import HeunSpectralTrees.Spatial.Bounds
+module
+
+public import HeunSpectralTrees.Finite.HighAngular
+public import HeunSpectralTrees.Spatial.Bounds
+
+@[expose] public section
 
 /-! # The spatial integral with the common factor of four -/
 

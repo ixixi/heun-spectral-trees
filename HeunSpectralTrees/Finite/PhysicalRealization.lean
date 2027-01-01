@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueOneSector
-import HeunSpectralTrees.LowRadial.PhysicalAxis
+module
+
+public import HeunSpectralTrees.Selection.GlueOneSector
+public import HeunSpectralTrees.LowRadial.PhysicalAxis
+
+@[expose] public section
 
 /-! # Simultaneous realization of the sectors of an ordered fan -/
 

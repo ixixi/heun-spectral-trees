@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowExchange
+module
+
+public import HeunSpectralTrees.Finite.LowExchange
+
+@[expose] public section
 
 /-! # Telescoping and cancellation on the two shores of a radial star -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.HalfAngle
+module
+
+public import HeunSpectralTrees.LowRadial.HalfAngle
+
+@[expose] public section
 
 /-! # Ordered values on the two banks of the cut -/
 

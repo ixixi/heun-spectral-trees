@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowExchange
+module
+
+public import HeunSpectralTrees.Finite.LowExchange
+
+@[expose] public section
 
 /-! # The weighted pair after continuation around the nearer tip -/
 

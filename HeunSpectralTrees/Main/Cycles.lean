@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Main.ArmTree
+module
+
+public import HeunSpectralTrees.Main.ArmTree
+
+@[expose] public section
 
 /-! # The real cycle space and the numbers of vertices and edges -/
 

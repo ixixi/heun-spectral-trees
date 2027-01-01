@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueTwoSides
-import Mathlib.Analysis.Complex.RemovableSingularity
+module
+
+public import HeunSpectralTrees.Selection.GlueTwoSides
+public import Mathlib.Analysis.Complex.RemovableSingularity
+
+@[expose] public section
 
 /-! # Removability of the common apex -/
 

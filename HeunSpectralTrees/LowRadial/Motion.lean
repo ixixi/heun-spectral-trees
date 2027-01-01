@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Bending
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import HeunSpectralTrees.LowRadial.Bending
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 /-! # Divided differences for moving the branch points -/
 

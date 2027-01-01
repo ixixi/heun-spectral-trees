@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighQuadrant
-import HeunSpectralTrees.Finite.HighTipEquation
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+module
+
+public import HeunSpectralTrees.Finite.HighQuadrant
+public import HeunSpectralTrees.Finite.HighTipEquation
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+@[expose] public section
 
 /-! # The regular conformal parameter at the singular vertex -/
 

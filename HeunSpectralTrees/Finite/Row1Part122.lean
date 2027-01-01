@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Proofs.Tight
+module
+
+public import HeunSpectralTrees.Spatial.Proofs.Tight
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.High.Generated
 

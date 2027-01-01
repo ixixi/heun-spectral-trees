@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.CrossingNormal
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import HeunSpectralTrees.LowRadial.CrossingNormal
+public import Mathlib.Analysis.Complex.CauchyIntegral
+
+@[expose] public section
 
 /-! # One-sided traces via the inverse analytic chart -/
 

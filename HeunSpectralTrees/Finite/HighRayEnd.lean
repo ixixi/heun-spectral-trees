@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighRelativeEnd
-import HeunSpectralTrees.Finite.HighDeveloping
+module
+
+public import HeunSpectralTrees.Finite.HighRelativeEnd
+public import HeunSpectralTrees.Finite.HighDeveloping
+
+@[expose] public section
 
 /-! # A relative estimate and seam values give the full strip limits -/
 

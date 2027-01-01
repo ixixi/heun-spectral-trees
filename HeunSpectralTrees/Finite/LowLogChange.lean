@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.ChartImage
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import HeunSpectralTrees.Selection.ChartImage
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+@[expose] public section
 
 /-! # The area element in logarithmic coordinates based at an arbitrary ray -/
 

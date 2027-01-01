@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockValue
+module
+
+public import HeunSpectralTrees.LowContact.StockValue
+
+@[expose] public section
 
 /-! # The specified stock beyond the nearer tip -/
 

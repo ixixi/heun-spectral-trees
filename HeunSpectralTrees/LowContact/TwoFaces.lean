@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.LiftIncrement
+module
+
+public import HeunSpectralTrees.LowContact.LiftIncrement
+
+@[expose] public section
 
 /-! # Positions of two disjoint contacting pairs -/
 

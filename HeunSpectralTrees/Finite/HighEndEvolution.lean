@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighEndpoints
-import HeunSpectralTrees.Velocity.Bounds
+module
+
+public import HeunSpectralTrees.Finite.HighEndpoints
+public import HeunSpectralTrees.Velocity.Bounds
+
+@[expose] public section
 
 /-! # Uniform decay of the velocity and the derivative in time at both ends -/
 

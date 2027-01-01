@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighOverlap
-import HeunSpectralTrees.Finite.HighBandLipschitz
-import HeunSpectralTrees.Finite.HighPeriodicBand
+module
+
+public import HeunSpectralTrees.Finite.HighOverlap
+public import HeunSpectralTrees.Finite.HighBandLipschitz
+public import HeunSpectralTrees.Finite.HighPeriodicBand
+
+@[expose] public section
 
 /-! # A single periodic field obtained by gluing all closed sectors -/
 

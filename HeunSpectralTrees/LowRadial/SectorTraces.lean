@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.AxesHull
-import HeunSpectralTrees.LowRadial.EdgeExtension
+module
+
+public import HeunSpectralTrees.LowRadial.AxesHull
+public import HeunSpectralTrees.LowRadial.EdgeExtension
+
+@[expose] public section
 
 /-! # Sector charts supply the two traces of the Cauchy transform -/
 

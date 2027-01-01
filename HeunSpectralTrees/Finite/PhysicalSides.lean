@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Physical
-import HeunSpectralTrees.LowContact.SectorChart
+module
+
+public import HeunSpectralTrees.Finite.Physical
+public import HeunSpectralTrees.LowContact.SectorChart
+
+@[expose] public section
 
 /-! # The common coordinates on the two half-sector boundaries -/
 

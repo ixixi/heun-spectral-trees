@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighTail
+module
+
+public import HeunSpectralTrees.Finite.HighTail
+
+@[expose] public section
 
 /-! # Sector speeds and the aggregate differential equation
 

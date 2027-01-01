@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSectorMap
+module
+
+public import HeunSpectralTrees.Finite.HighSectorMap
+
+@[expose] public section
 
 /-! # Choosing a representative of the derivative at the seams -/
 

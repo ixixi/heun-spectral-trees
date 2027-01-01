@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TiedAngles
+module
+
+public import HeunSpectralTrees.LowContact.TiedAngles
+
+@[expose] public section
 
 /-! # The transposition preserves the other branch choices -/
 

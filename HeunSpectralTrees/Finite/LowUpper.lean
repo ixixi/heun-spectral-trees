@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowDecay
+module
+
+public import HeunSpectralTrees.Finite.LowDecay
+
+@[expose] public section
 
 /-! # Holomorphicity and a boundary majorant independent of the height -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Safety
+module
+
+public import HeunSpectralTrees.LowRadial.Safety
+
+@[expose] public section
 
 /-! # Uniform injectivity of the polynomial transport on every compact disk -/
 

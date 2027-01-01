@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.PhysicalChain
-import HeunSpectralTrees.Selection.SectorBoundary
+module
+
+public import HeunSpectralTrees.Finite.PhysicalChain
+public import HeunSpectralTrees.Selection.SectorBoundary
+
+@[expose] public section
 
 /-! # Open-sector membership and disjointness of the positive axes -/
 

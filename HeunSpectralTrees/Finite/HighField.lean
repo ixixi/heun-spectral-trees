@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighTrace
-import HeunSpectralTrees.Finite.HighMoving
-import HeunSpectralTrees.Finite.HighAngular
+module
+
+public import HeunSpectralTrees.Finite.HighTrace
+public import HeunSpectralTrees.Finite.HighMoving
+public import HeunSpectralTrees.Finite.HighAngular
+
+@[expose] public section
 
 /-! # Applying the phase estimates to the angular means at a chosen seam -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Row5
+module
+
+public import HeunSpectralTrees.Finite.Row5
+
+@[expose] public section
 
 /-! # The unrestricted last row of the four-variable estimate -/
 

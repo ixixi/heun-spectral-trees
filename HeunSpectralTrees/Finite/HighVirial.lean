@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighFinal
+module
+
+public import HeunSpectralTrees.Finite.HighFinal
+
+@[expose] public section
 
 /-! # The combined area and weighted-energy correction
 

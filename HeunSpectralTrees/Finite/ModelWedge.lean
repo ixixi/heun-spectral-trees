@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalSides
+module
+
+public import HeunSpectralTrees.Finite.PhysicalSides
+
+@[expose] public section
 
 /-! # The closed grid and its complement of the real edge -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleBand
+module
+
+public import HeunSpectralTrees.LowContact.TripleBand
+
+@[expose] public section
 
 /-! # Common directions toward the two outer poles of a triple -/
 

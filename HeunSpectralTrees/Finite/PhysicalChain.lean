@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.PhysicalCycle
-import HeunSpectralTrees.Finite.PhysicalPlane
-import HeunSpectralTrees.Finite.PairDisjoint
-import HeunSpectralTrees.LowRadial.SectorTraces
+module
+
+public import HeunSpectralTrees.Finite.PhysicalCycle
+public import HeunSpectralTrees.Finite.PhysicalPlane
+public import HeunSpectralTrees.Finite.PairDisjoint
+public import HeunSpectralTrees.LowRadial.SectorTraces
+
+@[expose] public section
 
 /-! # The separated-sector hypotheses for the tip-hull argument -/
 

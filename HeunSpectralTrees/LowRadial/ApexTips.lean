@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Disk
-import HeunSpectralTrees.Geometry.RaySum
-import Mathlib.Algebra.Field.GeomSum
+module
+
+public import HeunSpectralTrees.LowRadial.Disk
+public import HeunSpectralTrees.Geometry.RaySum
+public import Mathlib.Algebra.Field.GeomSum
+
+@[expose] public section
 
 /-! # The initial directions reach both sides of each line through the apex -/
 

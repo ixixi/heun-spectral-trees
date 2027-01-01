@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.SeamPath
-import Mathlib.Order.Preorder.Finite
+module
+
+public import HeunSpectralTrees.LowRadial.SeamPath
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-! # Recovering the departure labels by counting the roots between seams -/
 

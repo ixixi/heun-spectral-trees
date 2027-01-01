@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighIntegral
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
+
+public import HeunSpectralTrees.Finite.HighIntegral
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+
+@[expose] public section
 
 /-! # Measurability and absolute integrability of the corrected cost -/
 

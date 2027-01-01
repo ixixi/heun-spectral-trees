@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighTipDirection
-import HeunSpectralTrees.Finite.HighSplice
+module
+
+public import HeunSpectralTrees.Finite.HighTipDirection
+public import HeunSpectralTrees.Finite.HighSplice
+
+@[expose] public section
 
 /-! # Reflection about the upper edge of the first half-strip -/
 

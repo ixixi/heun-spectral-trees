@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighProjection
+module
+
+public import HeunSpectralTrees.Finite.HighProjection
+
+@[expose] public section
 
 /-! # First-mode and mean-mode estimates with the explicit constants -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxOps
-import HeunSpectralTrees.Finite.HighDomain
+module
+
+public import HeunSpectralTrees.Finite.BoxOps
+public import HeunSpectralTrees.Finite.HighDomain
+
+@[expose] public section
 
 /-! # Cover of all integer orders and of the four-variable scalar domain -/
 

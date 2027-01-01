@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighInverse
-import HeunSpectralTrees.Finite.HighScale
+module
+
+public import HeunSpectralTrees.Finite.HighInverse
+public import HeunSpectralTrees.Finite.HighScale
+
+@[expose] public section
 
 /-! # Constructing all sector profiles from arbitrary positive radii -/
 

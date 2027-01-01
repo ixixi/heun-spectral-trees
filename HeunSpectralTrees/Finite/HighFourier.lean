@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighField
-import HeunSpectralTrees.Finite.HighSpatial
-import HeunSpectralTrees.Spatial.Fourier
+module
+
+public import HeunSpectralTrees.Finite.HighField
+public import HeunSpectralTrees.Finite.HighSpatial
+public import HeunSpectralTrees.Spatial.Fourier
+
+@[expose] public section
 
 /-! # Applying the norm of the Fourier remainder and the two phase bounds -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Ordered
-import HeunSpectralTrees.LowRadial.PowerKernel
+module
+
+public import HeunSpectralTrees.LowRadial.Ordered
+public import HeunSpectralTrees.LowRadial.PowerKernel
+
+@[expose] public section
 
 /-! # Enclosing each off-axis singularity by a real power kernel -/
 

@@ -1,6 +1,11 @@
-import HeunSpectralTrees.LowRadial.Approximation
-import HeunSpectralTrees.LowRadial.Angle
-import HeunSpectralTrees.LowRadial.Induction
+module
+
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import HeunSpectralTrees.LowRadial.Approximation
+public import HeunSpectralTrees.LowRadial.Angle
+public import HeunSpectralTrees.LowRadial.Induction
+
+@[expose] public section
 
 /-! # From the two-ray configurations to all admissible lifted arguments -/
 

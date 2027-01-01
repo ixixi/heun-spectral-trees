@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowContact.MarkedArc
-import HeunSpectralTrees.LowContact.MarkedNode
-import HeunSpectralTrees.LowContact.RadialLift
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import HeunSpectralTrees.LowContact.MarkedArc
+public import HeunSpectralTrees.LowContact.MarkedNode
+public import HeunSpectralTrees.LowContact.RadialLift
+public import Mathlib.Analysis.Complex.RealDeriv
+
+@[expose] public section
 
 /-! # Simultaneous motion of rays with arbitrary moving marked crossings -/
 

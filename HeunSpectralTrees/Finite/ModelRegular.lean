@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.ModelBasic
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import HeunSpectralTrees.Finite.ModelBasic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-! # Regularity of the model up to the sides -/
 

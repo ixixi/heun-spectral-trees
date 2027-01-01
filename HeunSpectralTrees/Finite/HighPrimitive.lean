@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighProfiles
+module
+
+public import HeunSpectralTrees.Finite.HighProfiles
+
+@[expose] public section
 
 /-! # The loss term and the correction as a single derivative
 

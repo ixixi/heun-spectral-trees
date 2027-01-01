@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.AllFinite
-import HeunSpectralTrees.Spatial.LogShift
+module
+
+public import HeunSpectralTrees.Spatial.AllFinite
+public import HeunSpectralTrees.Spatial.LogShift
+
+@[expose] public section
 
 /-! # The exact constants and the number of cubic cells -/
 

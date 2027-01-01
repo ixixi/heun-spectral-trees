@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BranchPowers
-import HeunSpectralTrees.Finite.LowRays
+module
+
+public import HeunSpectralTrees.LowContact.BranchPowers
+public import HeunSpectralTrees.Finite.LowRays
+
+@[expose] public section
 
 /-! # The two determinations beyond a collinear pole -/
 

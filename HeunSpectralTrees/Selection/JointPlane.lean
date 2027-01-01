@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueSimplex
-import HeunSpectralTrees.Selection.JointConnected
-import HeunSpectralTrees.LowRadial.FanParameter
+module
+
+public import HeunSpectralTrees.Selection.GlueSimplex
+public import HeunSpectralTrees.Selection.JointConnected
+public import HeunSpectralTrees.LowRadial.FanParameter
+
+@[expose] public section
 
 /-! # Connectedness of the joint simple-root locus -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.RealizePath
+module
+
+public import HeunSpectralTrees.LowRadial.RealizePath
+
+@[expose] public section
 
 /-! # Restoring the same complex scale at every time, including the given final star -/
 

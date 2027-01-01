@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.SheetBanks
-import HeunSpectralTrees.Finite.LowFlip
+module
+
+public import HeunSpectralTrees.LowContact.SheetBanks
+public import HeunSpectralTrees.Finite.LowFlip
+
+@[expose] public section
 
 /-! # Half-angle determination for an adjacent pair, including wrap-around -/
 

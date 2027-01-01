@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueOneSector
-import HeunSpectralTrees.Finite.ModelImage
+module
+
+public import HeunSpectralTrees.Selection.GlueOneSector
+public import HeunSpectralTrees.Finite.ModelImage
+
+@[expose] public section
 
 /-! # The image of each closed half-strip is closed in the plane -/
 

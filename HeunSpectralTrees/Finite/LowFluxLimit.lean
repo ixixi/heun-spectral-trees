@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowStokes
+module
+
+public import HeunSpectralTrees.Finite.LowStokes
+
+@[expose] public section
 
 /-! # Boundary integrals along an exhaustion by smaller rectangles -/
 

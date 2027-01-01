@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighAtlas
-import HeunSpectralTrees.Selection.RankDecay
+module
+
+public import HeunSpectralTrees.Finite.HighAtlas
+public import HeunSpectralTrees.Selection.RankDecay
+
+@[expose] public section
 
 /-! # The strict orientation conclusion for the ray moments -/
 

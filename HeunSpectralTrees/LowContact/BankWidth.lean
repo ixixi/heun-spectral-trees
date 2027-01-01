@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.BankAverage
+module
+
+public import HeunSpectralTrees.LowContact.BankAverage
+
+@[expose] public section
 
 /-! # Strict width on every ordered ray, allowing any number of ties -/
 

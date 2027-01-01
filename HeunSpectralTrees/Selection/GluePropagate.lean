@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueSeamGerm
+module
+
+public import HeunSpectralTrees.Selection.GlueSeamGerm
+
+@[expose] public section
 
 /-! # Continuation from a real seam to the adjacent part of a half-strip -/
 

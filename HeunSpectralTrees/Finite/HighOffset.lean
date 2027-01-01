@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighDeficit
+module
+
+public import HeunSpectralTrees.Finite.HighDeficit
+
+@[expose] public section
 
 /-! # The additive constant of the common logarithmic coordinate -/
 

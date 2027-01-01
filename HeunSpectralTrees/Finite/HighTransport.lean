@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighModeBounds
-import HeunSpectralTrees.Spatial.CircleRegular
-import HeunSpectralTrees.Velocity.Regular
+module
+
+public import HeunSpectralTrees.Finite.HighModeBounds
+public import HeunSpectralTrees.Spatial.CircleRegular
+public import HeunSpectralTrees.Velocity.Regular
+
+@[expose] public section
 
 /-! # Regularity needed for the transport equation on compact bands -/
 

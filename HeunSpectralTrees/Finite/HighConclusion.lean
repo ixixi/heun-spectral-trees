@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighReference
-import HeunSpectralTrees.Finite.Polygon
-import HeunSpectralTrees.Finite.HighGap
+module
+
+public import HeunSpectralTrees.Finite.HighReference
+public import HeunSpectralTrees.Finite.Polygon
+public import HeunSpectralTrees.Finite.HighGap
+
+@[expose] public section
 
 /-! # Orientation and triple signs from the adjacent weighted errors -/
 

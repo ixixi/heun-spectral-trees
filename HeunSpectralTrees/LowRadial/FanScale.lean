@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.WidthPlan
+module
+
+public import HeunSpectralTrees.LowRadial.WidthPlan
+
+@[expose] public section
 
 /-! # Choosing a common terminal multiplier without changing the ordered fan -/
 

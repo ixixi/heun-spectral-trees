@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSubarc
-import HeunSpectralTrees.Finite.HighBand
+module
+
+public import HeunSpectralTrees.Finite.HighSubarc
+public import HeunSpectralTrees.Finite.HighBand
+
+@[expose] public section
 
 /-! # Integration by parts on a sector with affine angular velocity -/
 

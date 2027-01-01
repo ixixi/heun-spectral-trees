@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueRotation
+module
+
+public import HeunSpectralTrees.Selection.GlueRotation
+
+@[expose] public section
 
 /-! # A regular scalar equation at the centre of an equal-length star -/
 

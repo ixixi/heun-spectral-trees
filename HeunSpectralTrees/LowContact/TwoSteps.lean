@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TwoFaces
+module
+
+public import HeunSpectralTrees.LowContact.TwoFaces
+
+@[expose] public section
 
 /-! # Quantitative phase bounds at the four tied labels -/
 

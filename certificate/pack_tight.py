@@ -81,8 +81,9 @@ def main():
     for i in indices:
         if args.batch == "all":
             print(f"-- MODULE Row{row}Part{i:03d}")
-        print("import HeunSpectralTrees.Spatial.Proofs.Tight")
-        print("\nnamespace HeunSpectralTrees.Finite.High.Generated\n")
+        print("module\n")
+        print("public import HeunSpectralTrees.Spatial.Proofs.Tight")
+        print("\n@[expose] public section\n\nnamespace HeunSpectralTrees.Finite.High.Generated\n")
         for path, box, limit in batches[i]:
             if pack(trees[path])[3] > limit:
                 parser.error("replacement block grew")

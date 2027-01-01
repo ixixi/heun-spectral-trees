@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowSectorAngles
-import HeunSpectralTrees.LowContact.StrictForm
+module
+
+public import HeunSpectralTrees.Finite.LowSectorAngles
+public import HeunSpectralTrees.LowContact.StrictForm
+
+@[expose] public section
 
 /-! # Branch values of the rational factors in the normalized frame -/
 

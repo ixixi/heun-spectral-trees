@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! # A positive profile with opposite logarithmic slopes at its two ends -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.ModelBasic
+module
+
+public import HeunSpectralTrees.Finite.ModelBasic
+
+@[expose] public section
 
 /-! # Recovering the upper sheet from its principal root -/
 

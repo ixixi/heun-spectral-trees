@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighPair
+module
+
+public import HeunSpectralTrees.Finite.HighPair
+
+@[expose] public section
 
 /-! # The estimate for the mean mode by itself -/
 

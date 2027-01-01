@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueRotation
+module
+
+public import HeunSpectralTrees.Selection.GlueRotation
+
+@[expose] public section
 
 /-! # The reciprocal logarithmic derivative of a regular axis at its starting point -/
 

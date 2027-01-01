@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighCoordinates
+module
+
+public import HeunSpectralTrees.Finite.HighCoordinates
+
+@[expose] public section
 
 /-! # Uniqueness of the glued value on neighboring closed sectors -/
 

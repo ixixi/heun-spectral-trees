@@ -1,7 +1,12 @@
-import HeunSpectralTrees.LowRadial.Leading
-import HeunSpectralTrees.LowRadial.FixedMotion
-import HeunSpectralTrees.LowRadial.Propagate
-import Mathlib.Analysis.Calculus.Deriv.Inv
+module
+
+import Mathlib.Analysis.Calculus.Deriv.Prod
+public import HeunSpectralTrees.LowRadial.Leading
+public import HeunSpectralTrees.LowRadial.FixedMotion
+public import HeunSpectralTrees.LowRadial.Propagate
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 /-! # Replacing the common period scale by the first tip -/
 

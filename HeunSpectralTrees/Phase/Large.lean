@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Phase.LargeCap
+module
+
+public import HeunSpectralTrees.Phase.LargeCap
+
+@[expose] public section
 
 /-! The extra order-five comparison on the terminal levels of mass at least one. -/
 

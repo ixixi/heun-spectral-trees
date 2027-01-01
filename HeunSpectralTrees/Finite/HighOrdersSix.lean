@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Row1
-import HeunSpectralTrees.Finite.HighOrdersEleven
+module
+
+public import HeunSpectralTrees.Finite.Row1
+public import HeunSpectralTrees.Finite.HighOrdersEleven
+
+@[expose] public section
 
 /-! # The four-variable estimate and developing strips in orders at least six -/
 

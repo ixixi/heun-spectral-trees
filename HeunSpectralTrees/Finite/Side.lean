@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Turns
-import Mathlib.Algebra.Order.SuccPred
+module
+
+public import HeunSpectralTrees.Finite.Turns
+public import Mathlib.Algebra.Order.SuccPred
+
+@[expose] public section
 
 /-! # Every nonincident vertex is strictly to the right of a side -/
 

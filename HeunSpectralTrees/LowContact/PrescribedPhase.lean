@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BankAverage
-import HeunSpectralTrees.Finite.LowTransit
+module
+
+public import HeunSpectralTrees.LowContact.BankAverage
+public import HeunSpectralTrees.Finite.LowTransit
+
+@[expose] public section
 
 /-! # Required phase change across a tie of prescribed moments -/
 

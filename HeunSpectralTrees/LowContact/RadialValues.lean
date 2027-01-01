@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.RadialTrack
-import HeunSpectralTrees.LowContact.EtaMoment
-import HeunSpectralTrees.Finite.LowRays
+module
+
+public import HeunSpectralTrees.LowContact.RadialTrack
+public import HeunSpectralTrees.LowContact.EtaMoment
+public import HeunSpectralTrees.Finite.LowRays
+
+@[expose] public section
 
 /-! # Primitive and reciprocal moments of the radial cut -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSchwarz
-import HeunSpectralTrees.Finite.LowPrimitive
-import HeunSpectralTrees.Finite.LowSingular
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarz
+public import HeunSpectralTrees.Finite.LowPrimitive
+public import HeunSpectralTrees.Finite.LowSingular
+
+@[expose] public section
 
 /-! # A uniform integrable bound up to the singular tip -/
 

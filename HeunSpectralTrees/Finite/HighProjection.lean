@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighPairing
+module
+
+public import HeunSpectralTrees.Finite.HighPairing
+
+@[expose] public section
 
 /-! # Weighted Cauchy--Schwarz for the two projected transport equations -/
 

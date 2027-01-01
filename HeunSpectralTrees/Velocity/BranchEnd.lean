@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Winding
+module
+
+public import HeunSpectralTrees.Velocity.Winding
+
+@[expose] public section
 
 /-! # A single logarithm chart near each end of the cylinder -/
 

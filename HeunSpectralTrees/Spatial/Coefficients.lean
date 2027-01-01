@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Horner
+module
+
+public import HeunSpectralTrees.Spatial.Horner
+
+@[expose] public section
 
 /-! # Exact coefficients of the polynomial for arc averages -/
 

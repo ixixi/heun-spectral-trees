@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowBanks
+module
+
+public import HeunSpectralTrees.Finite.LowBanks
+
+@[expose] public section
 
 /-! # The principal determination at an unobstructed radius -/
 

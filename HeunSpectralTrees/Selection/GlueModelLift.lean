@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueMapCompact
-import HeunSpectralTrees.Selection.GlueFibreLift
-import HeunSpectralTrees.Finite.ModelMap
+module
+
+public import HeunSpectralTrees.Selection.GlueMapCompact
+public import HeunSpectralTrees.Selection.GlueFibreLift
+public import HeunSpectralTrees.Finite.ModelMap
+
+@[expose] public section
 
 /-! # The unique inverse over every point of the model away from a seam -/
 

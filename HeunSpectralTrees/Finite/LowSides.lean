@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowEdge
+module
+
+public import HeunSpectralTrees.Finite.LowEdge
+
+@[expose] public section
 
 /-! # Changes of phase at positive and negative roots -/
 

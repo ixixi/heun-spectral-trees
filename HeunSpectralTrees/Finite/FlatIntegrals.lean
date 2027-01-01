@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.FullOrientation
-import HeunSpectralTrees.LowRadial.PrescribedLengths
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import HeunSpectralTrees.Finite.FullOrientation
+public import HeunSpectralTrees.LowRadial.PrescribedLengths
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-! # Flat arclength in a uniformization with any prescribed positive lengths -/
 

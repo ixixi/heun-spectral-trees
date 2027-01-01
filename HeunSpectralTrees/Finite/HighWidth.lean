@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighOrigin
-import HeunSpectralTrees.Finite.HighSectorEnds
+module
+
+public import HeunSpectralTrees.Finite.HighOrigin
+public import HeunSpectralTrees.Finite.HighSectorEnds
+
+@[expose] public section
 
 /-! # The moving angular widths and the affine velocity on each sector -/
 

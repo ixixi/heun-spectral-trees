@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleChanged
+module
+
+public import HeunSpectralTrees.LowContact.TripleChanged
+
+@[expose] public section
 
 /-! # At least one of the two gaps beside the exchanged pair is positive -/
 

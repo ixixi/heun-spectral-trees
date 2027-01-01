@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Labels
-import HeunSpectralTrees.LowRadial.Trace
+module
+
+public import HeunSpectralTrees.LowRadial.Labels
+public import HeunSpectralTrees.LowRadial.Trace
+
+@[expose] public section
 
 /-! # Counting crossings on either side of the real axis -/
 

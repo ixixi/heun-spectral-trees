@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighEntropy
-import HeunSpectralTrees.Finite.HighFlow
-import HeunSpectralTrees.Finite.HighTail
+module
+
+public import HeunSpectralTrees.Finite.HighEntropy
+public import HeunSpectralTrees.Finite.HighFlow
+public import HeunSpectralTrees.Finite.HighTail
+
+@[expose] public section
 
 /-! # Consequences of the mode and log identities on the whole cylinder -/
 

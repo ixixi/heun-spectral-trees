@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Certificate
-import HeunSpectralTrees.Spatial.Errors
-import HeunSpectralTrees.Spatial.Pair
+module
+
+public import HeunSpectralTrees.Spatial.Certificate
+public import HeunSpectralTrees.Spatial.Errors
+public import HeunSpectralTrees.Spatial.Pair
+
+@[expose] public section
 
 /-! # The continuous two-interval bound from a one-variable residual -/
 

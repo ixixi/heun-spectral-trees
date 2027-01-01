@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueRotation
+module
+
+public import HeunSpectralTrees.Selection.GlueRotation
+
+@[expose] public section
 
 /-! # Reality for a polynomial differential equation with initial value zero -/
 

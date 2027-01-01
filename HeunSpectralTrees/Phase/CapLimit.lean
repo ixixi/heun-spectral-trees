@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Phase.Cells
+module
+
+public import HeunSpectralTrees.Phase.Cells
+
+@[expose] public section
 
 /-! The comparison for one ordered pair of width intervals. -/
 

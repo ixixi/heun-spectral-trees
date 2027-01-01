@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowBandLimit
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import HeunSpectralTrees.Finite.LowBandLimit
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-! # The area integral on an open logarithmic sector -/
 

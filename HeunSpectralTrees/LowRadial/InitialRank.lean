@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.ArmTaylor
-import HeunSpectralTrees.LowRadial.Vandermonde
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import HeunSpectralTrees.LowRadial.ArmTaylor
+public import HeunSpectralTrees.LowRadial.Vandermonde
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+@[expose] public section
 
 /-! # Full moment rank at equal lengths -/
 

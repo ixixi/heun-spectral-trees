@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Cyclic
-import Mathlib.Data.List.Sort
+module
+
+public import HeunSpectralTrees.LowRadial.Cyclic
+public import Mathlib.Data.List.Sort
+
+@[expose] public section
 
 /-! # The legal radius orders associated with a vertex -/
 

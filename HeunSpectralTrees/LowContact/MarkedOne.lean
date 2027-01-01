@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.MarkedMoments
-import HeunSpectralTrees.LowContact.MarkedBend
+module
+
+public import HeunSpectralTrees.LowContact.MarkedMoments
+public import HeunSpectralTrees.LowContact.MarkedBend
+
+@[expose] public section
 
 /-! # One-sided continuation through a marked pole -/
 

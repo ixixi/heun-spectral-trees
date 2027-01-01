@@ -1,9 +1,13 @@
-import HeunSpectralTrees.Spatial.Loss
-import HeunSpectralTrees.Spatial.Weights
-import HeunSpectralTrees.Spatial.Cutoffs
-import HeunSpectralTrees.Finite.HighWeights
-import HeunSpectralTrees.Finite.HighSectorEnds
-import HeunSpectralTrees.Phase.Cap
+module
+
+public import HeunSpectralTrees.Spatial.Loss
+public import HeunSpectralTrees.Spatial.Weights
+public import HeunSpectralTrees.Spatial.Cutoffs
+public import HeunSpectralTrees.Finite.HighWeights
+public import HeunSpectralTrees.Finite.HighSectorEnds
+public import HeunSpectralTrees.Phase.Cap
+
+@[expose] public section
 
 /-! # The two bounds on the weight of an actual sector -/
 

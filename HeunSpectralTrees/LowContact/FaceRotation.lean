@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceBand
+module
+
+public import HeunSpectralTrees.LowContact.FaceBand
+
+@[expose] public section
 
 /-! # Lifts of the normalized averages and their prescribed difference -/
 

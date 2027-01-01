@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.TipGap
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import HeunSpectralTrees.LowRadial.TipGap
+public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-! # Positive projections and the interior of the convex hull -/
 

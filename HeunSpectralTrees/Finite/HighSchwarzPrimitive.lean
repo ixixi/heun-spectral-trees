@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzMajorant
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzMajorant
+
+@[expose] public section
 
 /-! # Holomorphicity of the normalized primitive on the open half-strip -/
 

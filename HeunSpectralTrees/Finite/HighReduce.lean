@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighAlgebra
+module
+
+public import HeunSpectralTrees.Finite.HighAlgebra
+
+@[expose] public section
 
 /-! # The two square completions in the higher-order argument -/
 

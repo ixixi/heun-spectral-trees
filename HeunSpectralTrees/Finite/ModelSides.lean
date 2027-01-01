@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.ModelWedge
-import HeunSpectralTrees.Selection.GlueModel
+module
+
+public import HeunSpectralTrees.Finite.ModelWedge
+public import HeunSpectralTrees.Selection.GlueModel
+
+@[expose] public section
 
 /-! # Geometry of the two closed strips with the real edges removed -/
 

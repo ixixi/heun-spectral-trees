@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.RealProbe
-import HeunSpectralTrees.LowRadial.PrescribedLengths
+module
+
+public import HeunSpectralTrees.LowRadial.RealProbe
+public import HeunSpectralTrees.LowRadial.PrescribedLengths
+
+@[expose] public section
 
 /-! # A family of normalized axes over a first-countable parameter space -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.PolyIntegral
+module
+
+public import HeunSpectralTrees.Spatial.PolyIntegral
+
+@[expose] public section
 
 /-! # Uniform errors after integration -/
 

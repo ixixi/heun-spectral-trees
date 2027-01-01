@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighAngle
+module
+
+public import HeunSpectralTrees.Finite.HighAngle
+
+@[expose] public section
 
 /-! # Passage from the uniform gap to the turn of adjacent axes -/
 

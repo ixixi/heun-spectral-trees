@@ -1,8 +1,12 @@
-import HeunSpectralTrees.LowRadial.Bending
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import HeunSpectralTrees.LowRadial.Bending
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+@[expose] public section
 
 /-! # Inverse charts and the two end germs of an interpolated path -/
 

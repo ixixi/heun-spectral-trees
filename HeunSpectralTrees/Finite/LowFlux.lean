@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowShore
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import HeunSpectralTrees.Finite.LowShore
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 /-! # Boundary area on a line, with the primitive normalized at infinity -/
 

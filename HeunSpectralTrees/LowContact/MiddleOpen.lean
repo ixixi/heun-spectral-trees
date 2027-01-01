@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TwoSteps
+module
+
+public import HeunSpectralTrees.LowContact.TwoSteps
+
+@[expose] public section
 
 /-! # Strict individual bounds on the middle phases of two tied pairs -/
 

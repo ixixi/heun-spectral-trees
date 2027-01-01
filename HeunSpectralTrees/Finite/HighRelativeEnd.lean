@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighOscillation
-import HeunSpectralTrees.Finite.HighAngularLimit
+module
+
+public import HeunSpectralTrees.Finite.HighOscillation
+public import HeunSpectralTrees.Finite.HighAngularLimit
+
+@[expose] public section
 
 /-! # A one-ray limit and uniformly small relative derivatives suffice -/
 

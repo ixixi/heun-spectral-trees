@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Phase.Single
-import HeunSpectralTrees.Phase.UpperCap
-import HeunSpectralTrees.Phase.Table
-import Mathlib.Tactic.IntervalCases
+module
+
+public import HeunSpectralTrees.Phase.Single
+public import HeunSpectralTrees.Phase.UpperCap
+public import HeunSpectralTrees.Phase.Table
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Sixteen width intervals. Endpoints have denominator 2000, and the upper bounds
 for single-interval norms and mass fractions have denominator one million. -/

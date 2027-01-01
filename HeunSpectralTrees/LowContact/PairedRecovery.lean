@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.Recovery
-import HeunSpectralTrees.LowContact.PairedMotion
+module
+
+public import HeunSpectralTrees.LowContact.Recovery
+public import HeunSpectralTrees.LowContact.PairedMotion
+
+@[expose] public section
 
 /-! # From simultaneous moment identities to reciprocal-period identities -/
 

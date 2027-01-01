@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.ThirdContact
+module
+
+public import HeunSpectralTrees.LowContact.ThirdContact
+
+@[expose] public section
 
 /-! # Three consecutive ties in a common semicircle -/
 

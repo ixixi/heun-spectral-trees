@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockWeights
+module
+
+public import HeunSpectralTrees.LowContact.StockWeights
+
+@[expose] public section
 
 /-! # Pointwise identification of the two beta integrands -/
 

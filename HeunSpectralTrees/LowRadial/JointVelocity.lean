@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.JointRoot
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import HeunSpectralTrees.LowRadial.JointRoot
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-! # Recovering a jointly continuous velocity from its power and an interior chord -/
 

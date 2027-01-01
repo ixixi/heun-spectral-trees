@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.HighFrames
-import HeunSpectralTrees.Finite.HighMeasured
-import HeunSpectralTrees.Finite.HighChange
-import HeunSpectralTrees.Velocity.Trace
+module
+
+public import HeunSpectralTrees.Finite.HighFrames
+public import HeunSpectralTrees.Finite.HighMeasured
+public import HeunSpectralTrees.Finite.HighChange
+public import HeunSpectralTrees.Velocity.Trace
+
+@[expose] public section
 
 /-! # The chart criterion in the original arclength coordinate -/
 

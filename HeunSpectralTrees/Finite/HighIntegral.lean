@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighEnds
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import HeunSpectralTrees.Finite.HighEnds
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-! # Whole-line integration of the derivative majorant -/
 

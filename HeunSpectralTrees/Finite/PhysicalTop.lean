@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalSides
+module
+
+public import HeunSpectralTrees.Finite.PhysicalSides
+
+@[expose] public section
 
 /-! # Matching along the oblique and the upper horizontal edge -/
 

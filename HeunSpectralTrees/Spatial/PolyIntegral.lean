@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Polynomial
+module
+
+public import HeunSpectralTrees.Spatial.Polynomial
+
+@[expose] public section
 
 /-! # Integrating the two polynomial approximations -/
 

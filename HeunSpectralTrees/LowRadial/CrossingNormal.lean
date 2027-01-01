@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowContact.Wedge
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+
+public import HeunSpectralTrees.LowContact.Wedge
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+
+@[expose] public section
 
 /-! # A transverse approach from the interior of a half-sector -/
 

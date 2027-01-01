@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalCycle
+module
+
+public import HeunSpectralTrees.Finite.PhysicalCycle
+
+@[expose] public section
 
 /-! # Analytically matched pairs on each closed half-sector -/
 

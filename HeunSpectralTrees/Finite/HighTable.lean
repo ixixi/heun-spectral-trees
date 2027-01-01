@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.HighTarget
-import HeunSpectralTrees.Finite.HighTangent
-import HeunSpectralTrees.Finite.HighPrimitive
-import HeunSpectralTrees.Spatial.Price
+module
+
+public import HeunSpectralTrees.Finite.HighTarget
+public import HeunSpectralTrees.Finite.HighTangent
+public import HeunSpectralTrees.Finite.HighPrimitive
+public import HeunSpectralTrees.Spatial.Price
+
+@[expose] public section
 
 /-! # Rational quantities before and after rounding in the final table -/
 

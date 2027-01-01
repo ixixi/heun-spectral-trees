@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Majorant
-import HeunSpectralTrees.LowRadial.VariableBound
+module
+
+public import HeunSpectralTrees.LowRadial.Majorant
+public import HeunSpectralTrees.LowRadial.VariableBound
+
+@[expose] public section
 
 /-! # Continuity up to all ordered coincidences of directions -/
 

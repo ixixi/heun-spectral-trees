@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.LowMotion
-import HeunSpectralTrees.Finite.LowReturn
-import HeunSpectralTrees.LowContact.ThirdContact
-import HeunSpectralTrees.LowContact.FourthEntry
+module
+
+public import HeunSpectralTrees.Finite.LowMotion
+public import HeunSpectralTrees.Finite.LowReturn
+public import HeunSpectralTrees.LowContact.ThirdContact
+public import HeunSpectralTrees.LowContact.FourthEntry
+
+@[expose] public section
 
 /-! # The third order and the entrance to the fourth-order crossing -/
 

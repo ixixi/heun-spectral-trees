@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighWave
+module
+
+public import HeunSpectralTrees.Finite.HighWave
+
+@[expose] public section
 
 /-! # The simultaneous estimate by an exact differential identity -/
 

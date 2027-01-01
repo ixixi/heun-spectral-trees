@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowThree
-import HeunSpectralTrees.Finite.LowFour
-import HeunSpectralTrees.Finite.LowContour
+module
+
+public import HeunSpectralTrees.Finite.LowThree
+public import HeunSpectralTrees.Finite.LowFour
+public import HeunSpectralTrees.Finite.LowContour
+
+@[expose] public section
 
 /-! The finite two-ray assertion, including both exchanges in order four. -/
 

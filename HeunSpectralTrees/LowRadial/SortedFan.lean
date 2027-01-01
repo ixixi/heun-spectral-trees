@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.DepartureIndex
+module
+
+public import HeunSpectralTrees.LowRadial.DepartureIndex
+
+@[expose] public section
 
 /-! # A complete family in terminal order is a fan in departure order -/
 

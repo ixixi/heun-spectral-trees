@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Velocity.Normalize
-import HeunSpectralTrees.Velocity.LogLift
+module
+
+public import HeunSpectralTrees.Velocity.Normalize
+public import HeunSpectralTrees.Velocity.LogLift
+
+@[expose] public section
 
 /-! # The normalized logarithm on the cylinder and its energy identities -/
 

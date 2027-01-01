@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowForm
+module
+
+public import HeunSpectralTrees.Finite.LowForm
+
+@[expose] public section
 
 /-!
 # Evaluating the two rays

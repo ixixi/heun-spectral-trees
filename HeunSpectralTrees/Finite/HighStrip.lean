@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighClock
+module
+
+public import HeunSpectralTrees.Finite.HighClock
+
+@[expose] public section
 
 /-! # Identifying the real strip formula in the normalized logarithmic coordinate -/
 

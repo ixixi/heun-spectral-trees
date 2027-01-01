@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.RightTail
-import HeunSpectralTrees.Spatial.Primitive
-import HeunSpectralTrees.Spatial.Price
+module
+
+public import HeunSpectralTrees.Spatial.RightTail
+public import HeunSpectralTrees.Spatial.Primitive
+public import HeunSpectralTrees.Spatial.Price
+
+@[expose] public section
 
 /-! # Uniform tail and cutoff bounds for all k at least 32 -/
 

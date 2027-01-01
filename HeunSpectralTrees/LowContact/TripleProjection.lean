@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.TwoContact
-import HeunSpectralTrees.Finite.LowSectorAngles
+module
+
+public import HeunSpectralTrees.LowContact.TwoContact
+public import HeunSpectralTrees.Finite.LowSectorAngles
+
+@[expose] public section
 
 /-! # A separating projection for three tied radial moments -/
 

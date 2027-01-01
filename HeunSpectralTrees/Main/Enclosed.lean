@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Main.ThreeProblems
+module
+
+public import HeunSpectralTrees.Main.ThreeProblems
+
+@[expose] public section
 
 /-! # Root counting and mass across boundaries disjoint from the spectral tree -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.BankFull
+module
+
+public import HeunSpectralTrees.LowContact.BankFull
+
+@[expose] public section
 
 /-! # Continuation of the real phase difference on the original ordered sheets -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
-import HeunSpectralTrees.Finite.HighSchwarzEnd
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+public import HeunSpectralTrees.Finite.HighSchwarzEnd
+
+@[expose] public section
 
 /-! # Normalization at the apex, uniformly up to the boundary -/
 

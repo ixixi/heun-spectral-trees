@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.RegularAxis
+module
+
+public import HeunSpectralTrees.LowRadial.RegularAxis
+
+@[expose] public section
 
 /-! # Joint continuity and lifting along moving regular axes -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSeam
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import HeunSpectralTrees.Finite.HighSeam
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 /-! # Changing variables along a seam -/
 

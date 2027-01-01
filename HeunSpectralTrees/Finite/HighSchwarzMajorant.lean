@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzBound
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzBound
+
+@[expose] public section
 
 /-! # Horizontal integrability on every left half-strip -/
 

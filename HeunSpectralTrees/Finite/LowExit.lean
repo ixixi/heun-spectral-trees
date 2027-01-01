@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowClosure
-import HeunSpectralTrees.LowContact.StockEvaluate
-import HeunSpectralTrees.Finite.LowFan
+module
+
+public import HeunSpectralTrees.Finite.LowClosure
+public import HeunSpectralTrees.LowContact.StockEvaluate
+public import HeunSpectralTrees.Finite.LowFan
+
+@[expose] public section
 
 /-! # No new contact before returning to the original order -/
 

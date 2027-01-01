@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Endpoints
+module
+
+public import HeunSpectralTrees.Spatial.Endpoints
+
+@[expose] public section
 
 /-! # The real part of the scalar product of two wave averages -/
 

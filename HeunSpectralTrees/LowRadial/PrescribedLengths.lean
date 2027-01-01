@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.RegularEnds
+module
+
+public import HeunSpectralTrees.LowRadial.RegularEnds
+
+@[expose] public section
 
 /-! # A physical fan with arbitrary positive ratios of axial lengths -/
 

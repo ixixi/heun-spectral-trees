@@ -1,13 +1,17 @@
-import HeunSpectralTrees.Finite.Row5Part000
-import HeunSpectralTrees.Finite.Row5Part001
-import HeunSpectralTrees.Finite.Row5Part002
-import HeunSpectralTrees.Finite.Row5Part003
-import HeunSpectralTrees.Finite.Row5Part004
-import HeunSpectralTrees.Finite.Row5Part005
-import HeunSpectralTrees.Finite.Row5Part006
-import HeunSpectralTrees.Finite.Row5Part007
-import HeunSpectralTrees.Finite.Row5Part008
-import HeunSpectralTrees.Finite.Row5Part009
+module
+
+public import HeunSpectralTrees.Finite.Row5Part000
+public import HeunSpectralTrees.Finite.Row5Part001
+public import HeunSpectralTrees.Finite.Row5Part002
+public import HeunSpectralTrees.Finite.Row5Part003
+public import HeunSpectralTrees.Finite.Row5Part004
+public import HeunSpectralTrees.Finite.Row5Part005
+public import HeunSpectralTrees.Finite.Row5Part006
+public import HeunSpectralTrees.Finite.Row5Part007
+public import HeunSpectralTrees.Finite.Row5Part008
+public import HeunSpectralTrees.Finite.Row5Part009
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.High.Generated
 

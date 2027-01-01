@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighStrips
+module
+
+public import HeunSpectralTrees.Finite.HighStrips
+
+@[expose] public section
 
 /-! # The Cauchy–Riemann equations in the common arclength coordinate -/
 

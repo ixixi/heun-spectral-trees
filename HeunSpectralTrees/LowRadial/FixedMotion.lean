@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Monomial
-import HeunSpectralTrees.LowRadial.Vandermonde
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import HeunSpectralTrees.LowRadial.Monomial
+public import HeunSpectralTrees.LowRadial.Vandermonde
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+@[expose] public section
 
 /-! # Relating variations of high degree to those of the interpolation basis -/
 

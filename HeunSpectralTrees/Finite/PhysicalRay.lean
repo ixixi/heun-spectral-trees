@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalIntegral
+module
+
+public import HeunSpectralTrees.Finite.PhysicalIntegral
+
+@[expose] public section
 
 /-! # Convergence along a complete seam -/
 

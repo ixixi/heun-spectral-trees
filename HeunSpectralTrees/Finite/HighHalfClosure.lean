@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSchwarzOnto
-import HeunSpectralTrees.Finite.HighTipDirection
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzOnto
+public import HeunSpectralTrees.Finite.HighTipDirection
+
+@[expose] public section
 
 /-! # The finite boundary of the half-sector, excluding the apex -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueImageClosed
+module
+
+public import HeunSpectralTrees.Selection.GlueImageClosed
+
+@[expose] public section
 
 /-! # Transfer between two physical sectors of the same width -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowArea
-import HeunSpectralTrees.Finite.LowRays
+module
+
+public import HeunSpectralTrees.Finite.LowArea
+public import HeunSpectralTrees.Finite.LowRays
+
+@[expose] public section
 
 /-! # Change of two adjacent cuts and invariance of the signed area -/
 

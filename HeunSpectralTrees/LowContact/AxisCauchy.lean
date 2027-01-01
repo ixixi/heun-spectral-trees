@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.Cancellation
+module
+
+public import HeunSpectralTrees.LowContact.Cancellation
+
+@[expose] public section
 
 /-! # Cauchy transform of length on the axes -/
 

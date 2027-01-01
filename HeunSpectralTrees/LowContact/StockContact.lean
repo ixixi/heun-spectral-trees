@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockArrange
+module
+
+public import HeunSpectralTrees.LowContact.StockArrange
+
+@[expose] public section
 
 /-! # Removing the three remaining factors from each two-pole cut -/
 

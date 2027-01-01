@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.NearbyArcs
-import HeunSpectralTrees.LowContact.BentFollows
-import HeunSpectralTrees.LowContact.Concurrence
+module
+
+public import HeunSpectralTrees.LowContact.NearbyArcs
+public import HeunSpectralTrees.LowContact.BentFollows
+public import HeunSpectralTrees.LowContact.Concurrence
+
+@[expose] public section
 
 /-! # The polynomial transport identity for a moving star -/
 

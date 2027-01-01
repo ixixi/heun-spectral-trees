@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.PairedArms
+module
+
+public import HeunSpectralTrees.LowContact.PairedArms
+
+@[expose] public section
 
 /-! # Persistence of simultaneous identities through a moving contact -/
 

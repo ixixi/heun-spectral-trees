@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Initial
-import HeunSpectralTrees.Spatial.Certificate
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import HeunSpectralTrees.Spatial.Initial
+public import HeunSpectralTrees.Spatial.Certificate
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 /-! # Convexity, monotonicity and a uniform slope bound for a single arc -/
 

@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.BoxOrder
-import HeunSpectralTrees.Finite.HighReduce
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import HeunSpectralTrees.Finite.BoxOrder
+public import HeunSpectralTrees.Finite.HighReduce
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! # Pointwise statement of the four-variable estimate
 

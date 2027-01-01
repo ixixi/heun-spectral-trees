@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.HighSchwarzMap
-import HeunSpectralTrees.Finite.HighSchwarzApex
-import HeunSpectralTrees.Finite.HighSchwarzOpen
-import HeunSpectralTrees.Finite.HighSchwarzInjective
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzMap
+public import HeunSpectralTrees.Finite.HighSchwarzApex
+public import HeunSpectralTrees.Finite.HighSchwarzOpen
+public import HeunSpectralTrees.Finite.HighSchwarzInjective
+
+@[expose] public section
 
 /-! # Surjectivity onto the half-sector by relative closedness -/
 

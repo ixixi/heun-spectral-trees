@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueRotation
+module
+
+public import HeunSpectralTrees.Selection.GlueRotation
+
+@[expose] public section
 
 /-! # The polynomial of a cyclic orbit of distinct tips -/
 

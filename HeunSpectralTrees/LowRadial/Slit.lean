@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Angular
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+module
+
+public import HeunSpectralTrees.LowRadial.Angular
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+@[expose] public section
 
 /-! # A holomorphic kernel for the open radial segments -/
 

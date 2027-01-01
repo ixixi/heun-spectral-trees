@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighFinal
+module
+
+public import HeunSpectralTrees.Finite.HighFinal
+
+@[expose] public section
 
 /-! # The log-displacement identity and the total energy
 

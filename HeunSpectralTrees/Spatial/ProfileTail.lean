@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Tails
-import HeunSpectralTrees.Finite.HighTail
+module
+
+public import HeunSpectralTrees.Spatial.Tails
+public import HeunSpectralTrees.Finite.HighTail
+
+@[expose] public section
 
 /-! # Pullback of the one-variable cutoff integral to the profile -/
 

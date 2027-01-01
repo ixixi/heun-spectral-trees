@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowFlux
+module
+
+public import HeunSpectralTrees.Finite.LowFlux
+
+@[expose] public section
 
 /-! # One cut changes both the value at the apex and the boundary area -/
 

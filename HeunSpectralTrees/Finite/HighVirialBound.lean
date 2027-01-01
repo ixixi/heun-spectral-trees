@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighVirial
-import HeunSpectralTrees.Finite.HighComparison
+module
+
+public import HeunSpectralTrees.Finite.HighVirial
+public import HeunSpectralTrees.Finite.HighComparison
+
+@[expose] public section
 
 /-! # Integrating both square completions with the signed correction -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Side
-import HeunSpectralTrees.Finite.Winding
+module
+
+public import HeunSpectralTrees.Finite.Side
+public import HeunSpectralTrees.Finite.Winding
+
+@[expose] public section
 
 /-! # Strict signs for all cyclic triples from one clockwise turn -/
 

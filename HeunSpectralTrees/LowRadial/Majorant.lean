@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Centre
-import HeunSpectralTrees.LowRadial.Separate
+module
+
+public import HeunSpectralTrees.LowRadial.Centre
+public import HeunSpectralTrees.LowRadial.Separate
+
+@[expose] public section
 
 /-! # A common constant on the nonsingular factors near each fixed configuration -/
 

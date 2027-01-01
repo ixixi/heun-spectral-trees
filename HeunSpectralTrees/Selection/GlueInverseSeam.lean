@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueModelLift
+module
+
+public import HeunSpectralTrees.Selection.GlueModelLift
+
+@[expose] public section
 
 /-! # Reaching every regular seam point from inside the model -/
 

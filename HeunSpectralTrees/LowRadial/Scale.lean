@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.LiftOrder
-import HeunSpectralTrees.LowRadial.Labels
+module
+
+public import HeunSpectralTrees.LowRadial.LiftOrder
+public import HeunSpectralTrees.LowRadial.Labels
+
+@[expose] public section
 
 /-! # The common factor for a cyclic change of the starting ray -/
 

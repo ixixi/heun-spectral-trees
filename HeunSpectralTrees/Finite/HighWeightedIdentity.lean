@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighWeightedIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighWeightedIntegral
+
+@[expose] public section
 
 /-! # The integration by parts with the square of the remaining mass -/
 

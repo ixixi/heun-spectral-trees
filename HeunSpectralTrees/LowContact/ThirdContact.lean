@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.PrescribedPhase
-import HeunSpectralTrees.LowContact.ThirdInterval
+module
+
+public import HeunSpectralTrees.LowContact.PrescribedPhase
+public import HeunSpectralTrees.LowContact.ThirdInterval
+
+@[expose] public section
 
 /-! # The prescribed order-three moments exclude an initial contact -/
 

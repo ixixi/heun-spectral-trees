@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.ModelCone
-import HeunSpectralTrees.Finite.PhysicalTop
+module
+
+public import HeunSpectralTrees.Finite.ModelCone
+public import HeunSpectralTrees.Finite.PhysicalTop
+
+@[expose] public section
 
 /-! # Reflection and strict separation of the open chart images -/
 

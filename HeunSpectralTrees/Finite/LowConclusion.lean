@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Polygon
-import HeunSpectralTrees.Finite.LowFinite
+module
+
+public import HeunSpectralTrees.Finite.Polygon
+public import HeunSpectralTrees.Finite.LowFinite
+
+@[expose] public section
 
 /-! # Passage to the polygon and the two-ray boundary cases -/
 

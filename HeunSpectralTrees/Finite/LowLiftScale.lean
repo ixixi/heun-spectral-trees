@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowStock
+module
+
+public import HeunSpectralTrees.Finite.LowStock
+
+@[expose] public section
 
 /-! # Relative logarithms through the change in labelling -/
 

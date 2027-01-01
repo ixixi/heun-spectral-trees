@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.JointVelocity
-import HeunSpectralTrees.Geometry.Labelled
+module
+
+public import HeunSpectralTrees.LowRadial.JointVelocity
+public import HeunSpectralTrees.Geometry.Labelled
+
+@[expose] public section
 
 /-! # Regular axes and their invariance under common rescaling -/
 

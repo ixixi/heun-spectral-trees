@@ -1,5 +1,10 @@
-import HeunSpectralTrees.Phase.DiskPolynomial
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+import Mathlib.Analysis.Calculus.Deriv.Pow
+public import HeunSpectralTrees.Phase.DiskPolynomial
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! # Rational approximation centered at half a turn -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighWidth
-import HeunSpectralTrees.Phase.Profile
+module
+
+public import HeunSpectralTrees.Finite.HighWidth
+public import HeunSpectralTrees.Phase.Profile
+
+@[expose] public section
 
 /-! # The velocity trace at a chosen seam -/
 

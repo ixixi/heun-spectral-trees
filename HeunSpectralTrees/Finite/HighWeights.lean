@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighMass
+module
+
+public import HeunSpectralTrees.Finite.HighMass
+
+@[expose] public section
 
 /-! # Sector weights and their lower bounds
 

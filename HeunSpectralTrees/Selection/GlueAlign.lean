@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueModelLift
+module
+
+public import HeunSpectralTrees.Selection.GlueModelLift
+
+@[expose] public section
 
 /-! # Matching the two half-strips on the slant and roof -/
 

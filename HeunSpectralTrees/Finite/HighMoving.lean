@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighApex
-import HeunSpectralTrees.Finite.HighWave
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import HeunSpectralTrees.Finite.HighApex
+public import HeunSpectralTrees.Finite.HighWave
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 /-! # The moving-mode data from a velocity trace and a bounded field -/
 

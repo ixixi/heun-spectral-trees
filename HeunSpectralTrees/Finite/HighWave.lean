@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighOrigin
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import HeunSpectralTrees.Finite.HighOrigin
+public import Mathlib.Analysis.Complex.RealDeriv
+
+@[expose] public section
 
 /-! # The two moving modes as a single boundary correction
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.CoreBound
+module
+
+public import HeunSpectralTrees.Spatial.CoreBound
+
+@[expose] public section
 
 /-! # Comparison between the spatial integral and both scalar bounds -/
 

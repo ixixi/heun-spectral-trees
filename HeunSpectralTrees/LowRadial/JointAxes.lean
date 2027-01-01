@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.RescaledChart
-import HeunSpectralTrees.LowRadial.MovingAxes
+module
+
+public import HeunSpectralTrees.LowRadial.RescaledChart
+public import HeunSpectralTrees.LowRadial.MovingAxes
+
+@[expose] public section
 
 /-! # Joint continuity of the physical axes, including both endpoints -/
 

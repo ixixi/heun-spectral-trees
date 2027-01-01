@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighVirial
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import HeunSpectralTrees.Finite.HighVirial
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 /-! # The first-mode phase drops out of the energy correction -/
 

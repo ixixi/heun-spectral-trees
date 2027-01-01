@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighStrip
+module
+
+public import HeunSpectralTrees.Finite.HighStrip
+
+@[expose] public section
 
 /-! # Exponential approach to the cylindrical end -/
 

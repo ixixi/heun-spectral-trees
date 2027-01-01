@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.HullProjection
+module
+
+public import HeunSpectralTrees.LowRadial.HullProjection
+
+@[expose] public section
 
 /-! # Supporting circles for compact families of curves -/
 

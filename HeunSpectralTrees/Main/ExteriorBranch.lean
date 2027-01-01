@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Main.Convergence
-import HeunSpectralTrees.Periods.CompleteJump
+module
+
+public import HeunSpectralTrees.Main.Convergence
+public import HeunSpectralTrees.Periods.CompleteJump
+
+@[expose] public section
 
 /-! # Periods of the spectral limit and its jump at every ordinary tie -/
 

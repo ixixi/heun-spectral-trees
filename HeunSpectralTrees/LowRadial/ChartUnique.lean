@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.ChartRegion
+module
+
+public import HeunSpectralTrees.LowRadial.ChartRegion
+
+@[expose] public section
 
 /-! # Uniqueness of a continuous holomorphic chart from its trace on the horizontal seam -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Ordered
-import HeunSpectralTrees.Finite.LowExchange
+module
+
+public import HeunSpectralTrees.LowRadial.Ordered
+public import HeunSpectralTrees.Finite.LowExchange
+
+@[expose] public section
 
 /-! # Closed sectors in the logarithmic coordinate -/
 

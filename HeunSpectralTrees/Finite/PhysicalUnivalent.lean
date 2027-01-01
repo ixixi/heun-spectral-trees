@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighTipOrder
-import HeunSpectralTrees.Finite.HighFrames
-import HeunSpectralTrees.Geometry.CircularOrder
+module
+
+public import HeunSpectralTrees.Finite.HighTipOrder
+public import HeunSpectralTrees.Finite.HighFrames
+public import HeunSpectralTrees.Geometry.CircularOrder
+
+@[expose] public section
 
 /-! # Nonvanishing derivative of a univalent physical chart -/
 

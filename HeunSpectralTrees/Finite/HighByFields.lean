@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighFourier
-import HeunSpectralTrees.Finite.HighTailBox
+module
+
+public import HeunSpectralTrees.Finite.HighFourier
+public import HeunSpectralTrees.Finite.HighTailBox
+
+@[expose] public section
 
 /-! # Adjacent-sector estimates imply the orientation of the full cycle -/
 

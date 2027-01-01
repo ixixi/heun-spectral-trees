@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowRays
+module
+
+public import HeunSpectralTrees.Finite.LowRays
+
+@[expose] public section
 
 /-! Recover both initial interval weights from the contour relation. -/
 

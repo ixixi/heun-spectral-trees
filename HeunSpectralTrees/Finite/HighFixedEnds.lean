@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighLimitAngle
-import HeunSpectralTrees.Finite.HighAtlas
+module
+
+public import HeunSpectralTrees.Finite.HighLimitAngle
+public import HeunSpectralTrees.Finite.HighAtlas
+
+@[expose] public section
 
 /-! # Fixed limiting angles and the first derivative of each strip function -/
 

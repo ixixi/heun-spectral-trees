@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighIntegral
+
+@[expose] public section
 
 /-! # The tail of the normalized mass
 

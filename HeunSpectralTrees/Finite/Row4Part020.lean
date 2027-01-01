@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxPlan
+module
+
+public import HeunSpectralTrees.Finite.BoxPlan
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.High.Generated
 

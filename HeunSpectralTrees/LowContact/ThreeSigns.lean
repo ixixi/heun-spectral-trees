@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleProjection
+module
+
+public import HeunSpectralTrees.LowContact.TripleProjection
+
+@[expose] public section
 
 /-! # Projection signs before and after changing the cyclic weights -/
 

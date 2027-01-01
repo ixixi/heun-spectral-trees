@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Errors
-import HeunSpectralTrees.Spatial.Cutoffs
+module
+
+public import HeunSpectralTrees.Spatial.Errors
+public import HeunSpectralTrees.Spatial.Cutoffs
+
+@[expose] public section
 
 /-! # The upper bound for the shortest reference turn -/
 

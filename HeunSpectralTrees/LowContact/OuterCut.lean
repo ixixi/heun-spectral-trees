@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.PrefixCut
+module
+
+public import HeunSpectralTrees.LowContact.PrefixCut
+
+@[expose] public section
 
 /-! # A change of bank occurs only past the nearer pole -/
 

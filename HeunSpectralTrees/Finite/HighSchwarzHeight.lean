@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSchwarzTop
-import HeunSpectralTrees.Finite.HighSchwarzSides
-import HeunSpectralTrees.Finite.HighSchwarzAngle
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzTop
+public import HeunSpectralTrees.Finite.HighSchwarzSides
+public import HeunSpectralTrees.Finite.HighSchwarzAngle
+
+@[expose] public section
 
 /-! # Height at the tip and pointwise height bounds -/
 

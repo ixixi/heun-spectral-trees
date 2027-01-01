@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighDirection
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Tactic.LinearCombination
+module
+
+public import HeunSpectralTrees.Finite.HighDirection
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! # Quantitative angular separation and linear interpolation -/
 

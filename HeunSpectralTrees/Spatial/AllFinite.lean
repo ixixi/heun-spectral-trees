@@ -1,10 +1,14 @@
-import HeunSpectralTrees.Spatial.FiniteRows
-import HeunSpectralTrees.Spatial.Price
-import HeunSpectralTrees.Spatial.Row0
-import HeunSpectralTrees.Spatial.Row1
-import HeunSpectralTrees.Spatial.Row2
-import HeunSpectralTrees.Spatial.Row3
-import HeunSpectralTrees.Spatial.Row4
+module
+
+public import HeunSpectralTrees.Spatial.FiniteRows
+public import HeunSpectralTrees.Spatial.Price
+public import HeunSpectralTrees.Spatial.Row0
+public import HeunSpectralTrees.Spatial.Row1
+public import HeunSpectralTrees.Spatial.Row2
+public import HeunSpectralTrees.Spatial.Row3
+public import HeunSpectralTrees.Spatial.Row4
+
+@[expose] public section
 
 /-! # The spatial cutoff estimates for all finite rows -/
 

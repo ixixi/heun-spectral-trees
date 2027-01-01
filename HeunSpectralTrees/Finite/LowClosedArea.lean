@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.LowShoreCycle
-import HeunSpectralTrees.Finite.LowSectorArea
-import HeunSpectralTrees.LowRadial.Sector
-import HeunSpectralTrees.LowRadial.RadialAngular
+module
+
+public import HeunSpectralTrees.Finite.LowShoreCycle
+public import HeunSpectralTrees.Finite.LowSectorArea
+public import HeunSpectralTrees.LowRadial.Sector
+public import HeunSpectralTrees.LowRadial.RadialAngular
+
+@[expose] public section
 
 /-! # Area of the closed cycle of radial periods -/
 

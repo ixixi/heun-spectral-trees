@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.SectorMixture
+module
+
+public import HeunSpectralTrees.Spatial.SectorMixture
+
+@[expose] public section
 
 /-! # Probability density of the unscaled sector cutoff -/
 

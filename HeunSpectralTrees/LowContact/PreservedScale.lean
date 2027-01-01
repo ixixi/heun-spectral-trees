@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.SheetSwap
+module
+
+public import HeunSpectralTrees.LowContact.SheetSwap
+
+@[expose] public section
 
 /-! # Invariance of the common normalization under a cyclic exchange -/
 

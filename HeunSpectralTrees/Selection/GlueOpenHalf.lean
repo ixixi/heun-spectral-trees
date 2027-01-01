@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GluePhysicalApex
-import HeunSpectralTrees.Selection.GluePhysicalEnd
-import HeunSpectralTrees.Selection.GlueAlign
+module
+
+public import HeunSpectralTrees.Selection.GluePhysicalApex
+public import HeunSpectralTrees.Selection.GluePhysicalEnd
+public import HeunSpectralTrees.Selection.GlueAlign
+
+@[expose] public section
 
 /-! # Construction of an actual half-strip and both of its end models -/
 

@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.LowEntrance
-import HeunSpectralTrees.LowContact.TwoContact
-import HeunSpectralTrees.LowRadial.Interpolate
-import HeunSpectralTrees.Selection.GlueRadialStart
+module
+
+public import HeunSpectralTrees.Finite.LowEntrance
+public import HeunSpectralTrees.LowContact.TwoContact
+public import HeunSpectralTrees.LowRadial.Interpolate
+public import HeunSpectralTrees.Selection.GlueRadialStart
+
+@[expose] public section
 
 /-! # Obtaining the full motion, its initial point and its prescribed endpoint -/
 

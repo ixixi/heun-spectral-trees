@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighArcScale
+module
+
+public import HeunSpectralTrees.Finite.HighArcScale
+
+@[expose] public section
 
 /-! # The signed difference between two full seam integrals -/
 

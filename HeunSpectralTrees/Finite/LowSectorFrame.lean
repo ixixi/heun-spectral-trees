@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowPlaced
+module
+
+public import HeunSpectralTrees.Finite.LowPlaced
+
+@[expose] public section
 
 /-! # A frame with its fourth point on the positive real axis -/
 

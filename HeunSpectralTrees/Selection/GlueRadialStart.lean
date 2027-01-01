@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueStraightAxis
-import HeunSpectralTrees.Selection.GlueRegularTips
-import HeunSpectralTrees.LowRadial.Rotation
+module
+
+public import HeunSpectralTrees.Selection.GlueStraightAxis
+public import HeunSpectralTrees.Selection.GlueRegularTips
+public import HeunSpectralTrees.LowRadial.Rotation
+
+@[expose] public section
 
 /-! # Equal lengths force a regular star and a common radial parameter -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzHeight
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzHeight
+
+@[expose] public section
 
 /-! # Image of the open half-strip and exclusion of its finite boundary -/
 

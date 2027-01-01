@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.RayPhase
-import HeunSpectralTrees.LowRadial.Labels
+module
+
+public import HeunSpectralTrees.LowRadial.RayPhase
+public import HeunSpectralTrees.LowRadial.Labels
+
+@[expose] public section
 
 /-! # The crossing rule for a target indexed in a fresh turn -/
 

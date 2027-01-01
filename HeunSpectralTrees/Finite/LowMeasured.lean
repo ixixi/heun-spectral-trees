@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowPhysicalPath
-import HeunSpectralTrees.Finite.PhysicalMoments
+module
+
+public import HeunSpectralTrees.Finite.LowPhysicalPath
+public import HeunSpectralTrees.Finite.PhysicalMoments
+
+@[expose] public section
 
 /-! # Transported reciprocal periods give the physical axis integrals -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Order
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
+
+public import HeunSpectralTrees.LowRadial.Order
+public import Mathlib.Analysis.InnerProductSpace.Basic
+
+@[expose] public section
 
 /-! # Positive projections exclude angular gaps of a half-turn -/
 

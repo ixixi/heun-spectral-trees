@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighIntegral
+module
+
+public import HeunSpectralTrees.Finite.HighIntegral
+
+@[expose] public section
 
 /-! # Comparison with an integrable function and a signed derivative -/
 

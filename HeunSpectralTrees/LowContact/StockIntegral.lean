@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockFormula
+module
+
+public import HeunSpectralTrees.LowContact.StockFormula
+
+@[expose] public section
 
 /-! # Cutting a normalized integral at the first tip -/
 

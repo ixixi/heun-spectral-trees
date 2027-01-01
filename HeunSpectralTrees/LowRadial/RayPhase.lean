@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Ordered
-import HeunSpectralTrees.LowRadial.LiftOrder
+module
+
+public import HeunSpectralTrees.LowRadial.Ordered
+public import HeunSpectralTrees.LowRadial.LiftOrder
+
+@[expose] public section
 
 /-! # Crossing an inner point changes the phase by one step -/
 

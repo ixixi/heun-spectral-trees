@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceRotation
+module
+
+public import HeunSpectralTrees.LowContact.FaceRotation
+
+@[expose] public section
 
 /-! # Variation on the two ordered arms, according to the two radii -/
 

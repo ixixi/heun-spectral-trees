@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.SectorAngle
+module
+
+public import HeunSpectralTrees.LowRadial.SectorAngle
+
+@[expose] public section
 
 /-! # Phases and analytic continuation in a sector -/
 

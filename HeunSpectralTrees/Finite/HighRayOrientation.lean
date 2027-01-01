@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighRayEnd
-import HeunSpectralTrees.Finite.HighRayFrame
+module
+
+public import HeunSpectralTrees.Finite.HighRayEnd
+public import HeunSpectralTrees.Finite.HighRayFrame
+
+@[expose] public section
 
 /-! # Strict orientation using the initial and terminal ray coefficients -/
 

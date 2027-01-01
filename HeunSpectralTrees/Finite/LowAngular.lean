@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowPanels
-import HeunSpectralTrees.Finite.LowRadialArea
-import HeunSpectralTrees.Finite.LowNormalization
+module
+
+public import HeunSpectralTrees.Finite.LowPanels
+public import HeunSpectralTrees.Finite.LowRadialArea
+public import HeunSpectralTrees.Finite.LowNormalization
+
+@[expose] public section
 
 /-! # The plane integral and the signed form in the original normalization -/
 

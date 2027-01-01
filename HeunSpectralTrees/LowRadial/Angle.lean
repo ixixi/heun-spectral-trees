@@ -1,7 +1,11 @@
-import HeunSpectralTrees.LowRadial.Strip
-import HeunSpectralTrees.Finite.LowArea
-import HeunSpectralTrees.Finite.LowConclusion
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+module
+
+public import HeunSpectralTrees.LowRadial.Strip
+public import HeunSpectralTrees.Finite.LowArea
+public import HeunSpectralTrees.Finite.LowConclusion
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+
+@[expose] public section
 
 /-! # The branch selected by the area inequality -/
 

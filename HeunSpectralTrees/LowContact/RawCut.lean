@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.RadialValues
-import HeunSpectralTrees.LowContact.SheetBanks
+module
+
+public import HeunSpectralTrees.LowContact.RadialValues
+public import HeunSpectralTrees.LowContact.SheetBanks
+
+@[expose] public section
 
 /-! # A radial moment with a symmetric product over all poles -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowMultiplier
+module
+
+public import HeunSpectralTrees.Finite.LowMultiplier
+
+@[expose] public section
 
 /-! # Exact normalization of the five integrals including one-sided limits -/
 

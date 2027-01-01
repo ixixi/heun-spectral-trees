@@ -1,7 +1,11 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 /-! # Uniform estimates from a differential inequality on a bounded convex region -/
 

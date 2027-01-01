@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.Matched
+module
+
+public import HeunSpectralTrees.LowContact.Matched
+
+@[expose] public section
 
 /-! # The label weight through the last cyclic cut -/
 

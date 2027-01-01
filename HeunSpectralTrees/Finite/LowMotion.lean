@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowInitial
-import HeunSpectralTrees.Finite.PhysicalRealization
+module
+
+public import HeunSpectralTrees.Finite.LowInitial
+public import HeunSpectralTrees.Finite.PhysicalRealization
+
+@[expose] public section
 
 /-! # Total turn and physical orientation from the contact tests -/
 

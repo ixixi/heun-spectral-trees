@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxRatios
-import HeunSpectralTrees.Finite.BoxPhase
+module
+
+public import HeunSpectralTrees.Finite.BoxRatios
+public import HeunSpectralTrees.Finite.BoxPhase
+
+@[expose] public section
 
 /-! # Soundness of the pointwise cost bound -/
 

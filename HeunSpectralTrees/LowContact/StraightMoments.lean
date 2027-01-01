@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StraightLift
+module
+
+public import HeunSpectralTrees.LowContact.StraightLift
+
+@[expose] public section
 
 /-! # The common constant in all straight-axis moments -/
 

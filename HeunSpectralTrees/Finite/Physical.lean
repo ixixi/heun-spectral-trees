@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueWidth
-import HeunSpectralTrees.Finite.HighChartEnds
-import HeunSpectralTrees.Finite.HighHalfClosure
+module
+
+public import HeunSpectralTrees.Selection.GlueWidth
+public import HeunSpectralTrees.Finite.HighChartEnds
+public import HeunSpectralTrees.Finite.HighHalfClosure
+
+@[expose] public section
 
 /-! # Physical charts for the sector cut out by two adjacent rays -/
 

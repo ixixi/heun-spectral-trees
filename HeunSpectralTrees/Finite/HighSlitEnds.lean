@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSchwarzOnto
-import HeunSpectralTrees.Finite.HighMirror
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzOnto
+public import HeunSpectralTrees.Finite.HighMirror
+
+@[expose] public section
 
 /-! # The filters of the two strip ends -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighPiecewise
-import HeunSpectralTrees.Finite.HighSectorCover
+module
+
+public import HeunSpectralTrees.Finite.HighPiecewise
+public import HeunSpectralTrees.Finite.HighSectorCover
+
+@[expose] public section
 
 /-! # Construction of the transport equation from strip data -/
 

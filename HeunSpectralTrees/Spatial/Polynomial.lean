@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Coefficients
-import HeunSpectralTrees.Spatial.Approx
+module
+
+public import HeunSpectralTrees.Spatial.Coefficients
+public import HeunSpectralTrees.Spatial.Approx
+
+@[expose] public section
 
 /-! # The two polynomial identities for weighted integrals -/
 

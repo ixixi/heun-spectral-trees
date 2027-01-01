@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Denominator
-import HeunSpectralTrees.Spatial.Check
+module
+
+public import HeunSpectralTrees.Spatial.Denominator
+public import HeunSpectralTrees.Spatial.Check
+
+@[expose] public section
 
 /-! # Exact interpretation of knots and their affine interpolants -/
 

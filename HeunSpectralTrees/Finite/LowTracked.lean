@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowChoice
-import HeunSpectralTrees.Finite.LowRadialArea
-import HeunSpectralTrees.LowContact.ContactState
+module
+
+public import HeunSpectralTrees.Finite.LowChoice
+public import HeunSpectralTrees.Finite.LowRadialArea
+public import HeunSpectralTrees.LowContact.ContactState
+
+@[expose] public section
 
 /-! # Tracking the original labels through a possible exchange -/
 

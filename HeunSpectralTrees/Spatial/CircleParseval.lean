@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.CircleLaws
-import Mathlib.Analysis.Fourier.AddCircle
+module
+
+public import HeunSpectralTrees.Spatial.CircleLaws
+public import Mathlib.Analysis.Fourier.AddCircle
+
+@[expose] public section
 
 /-! # Parseval for the angular average at period 2π -/
 

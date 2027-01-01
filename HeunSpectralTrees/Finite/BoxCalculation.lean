@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Boxes
+module
+
+public import HeunSpectralTrees.Finite.Boxes
+
+@[expose] public section
 
 /-! # Closed-box test for the four scalar variables
 

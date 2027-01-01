@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.AllFinite
-import HeunSpectralTrees.Spatial.Uniform
+module
+
+public import HeunSpectralTrees.Spatial.AllFinite
+public import HeunSpectralTrees.Spatial.Uniform
+
+@[expose] public section
 
 /-! # The cutoff estimates for every row and every order -/
 

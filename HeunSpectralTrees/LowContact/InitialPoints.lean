@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.ContactState
+module
+
+public import HeunSpectralTrees.LowContact.ContactState
+
+@[expose] public section
 
 /-! # The equal-length star and its rotation character -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighFromLevels
+module
+
+public import HeunSpectralTrees.Finite.HighFromLevels
+
+@[expose] public section
 
 /-! # Converting the phase and mean estimates to the common density -/
 

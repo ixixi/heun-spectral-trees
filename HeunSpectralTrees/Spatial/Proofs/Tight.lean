@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Proofs.Nonnegative
+module
+
+public import HeunSpectralTrees.Spatial.Proofs.Nonnegative
+
+@[expose] public section
 
 /-! # Tighter enclosures for the same four-variable estimate -/
 

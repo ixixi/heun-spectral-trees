@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.Matched
+module
+
+public import HeunSpectralTrees.LowContact.Matched
+
+@[expose] public section
 
 /-! # Carrying the exchange state and recovering all reciprocal periods -/
 

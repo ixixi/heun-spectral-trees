@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.PhysicalDecay
-import HeunSpectralTrees.Geometry.HalfPlane
+module
+
+public import HeunSpectralTrees.Finite.PhysicalDecay
+public import HeunSpectralTrees.Geometry.HalfPlane
+
+@[expose] public section
 
 /-! # Departure direction along a straight segment in the flat chart -/
 

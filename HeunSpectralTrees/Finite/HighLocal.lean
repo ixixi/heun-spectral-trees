@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighTransport
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Algebra.Order.ToIntervalMod
+module
+
+public import HeunSpectralTrees.Finite.HighTransport
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Algebra.Order.ToIntervalMod
+
+@[expose] public section
 
 /-! # Local bounds on an entire turn from periodicity and compactness -/
 

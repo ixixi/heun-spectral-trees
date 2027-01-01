@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxSound
+module
+
+public import HeunSpectralTrees.Finite.BoxSound
+
+@[expose] public section
 
 /-! # Checking an externally suggested subdivision
 

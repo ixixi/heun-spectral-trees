@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TripleInterval
+module
+
+public import HeunSpectralTrees.LowContact.TripleInterval
+
+@[expose] public section
 
 /-! # The ordinary deviation away from a tied bank -/
 

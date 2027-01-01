@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Sharp
-import HeunSpectralTrees.Spatial.Double
+module
+
+public import HeunSpectralTrees.Spatial.Sharp
+public import HeunSpectralTrees.Spatial.Double
+
+@[expose] public section
 
 /-! # The exact dual norm with point evaluation at either zero length -/
 

@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Phase.Choose
-import HeunSpectralTrees.Phase.ActualMass
-import HeunSpectralTrees.Phase.Unrestricted
-import HeunSpectralTrees.Phase.Inhomogeneous
+module
+
+public import HeunSpectralTrees.Phase.Choose
+public import HeunSpectralTrees.Phase.ActualMass
+public import HeunSpectralTrees.Phase.Unrestricted
+public import HeunSpectralTrees.Phase.Inhomogeneous
+
+@[expose] public section
 
 /-! Both moving-interval bounds for an actual pair of distinct sectors and arbitrary
 masses obtained by scaling their weights by numbers in the unit interval. -/

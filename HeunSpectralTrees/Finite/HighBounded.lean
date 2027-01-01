@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSeamEnds
+module
+
+public import HeunSpectralTrees.Finite.HighSeamEnds
+
+@[expose] public section
 
 /-! # Boundedness and nonvanishing of the pullback from its strip representation -/
 

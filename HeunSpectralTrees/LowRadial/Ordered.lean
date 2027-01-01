@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Chart
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+module
+
+public import HeunSpectralTrees.LowRadial.Chart
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+
+@[expose] public section
 
 /-! # The same radial integrals on ordered boundary configurations -/
 

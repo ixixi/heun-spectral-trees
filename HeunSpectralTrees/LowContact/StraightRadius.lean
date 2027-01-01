@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.InitialPoints
-import HeunSpectralTrees.LowContact.AxisSubstitution
+module
+
+public import HeunSpectralTrees.LowContact.InitialPoints
+public import HeunSpectralTrees.LowContact.AxisSubstitution
+
+@[expose] public section
 
 /-! # The real parameter of the distinguished straight axis -/
 

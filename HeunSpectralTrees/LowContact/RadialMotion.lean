@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.RadialValues
-import HeunSpectralTrees.LowContact.Across
+module
+
+public import HeunSpectralTrees.LowContact.RadialValues
+public import HeunSpectralTrees.LowContact.Across
+
+@[expose] public section
 
 /-! # Transport in a prescribed cyclic order of the radial cuts -/
 

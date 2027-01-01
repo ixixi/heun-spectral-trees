@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.MovingAxes
-import HeunSpectralTrees.LowRadial.Tube
+module
+
+public import HeunSpectralTrees.LowRadial.MovingAxes
+public import HeunSpectralTrees.LowRadial.Tube
+
+@[expose] public section
 
 /-! # Analytic normalized tips and finite contacts for the physical family -/
 

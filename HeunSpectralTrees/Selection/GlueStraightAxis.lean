@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Selection.GlueRatioLimit
-import HeunSpectralTrees.Selection.GlueRealDrift
-import HeunSpectralTrees.Selection.GlueRadialDrift
+module
+
+public import HeunSpectralTrees.Selection.GlueRatioLimit
+public import HeunSpectralTrees.Selection.GlueRealDrift
+public import HeunSpectralTrees.Selection.GlueRadialDrift
+
+@[expose] public section
 
 /-! # A regular axis for the cyclic polynomial runs along a radial segment -/
 

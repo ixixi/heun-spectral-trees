@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Fourier
-import HeunSpectralTrees.Spatial.Sharp
+module
+
+public import HeunSpectralTrees.Spatial.Fourier
+public import HeunSpectralTrees.Spatial.Sharp
+
+@[expose] public section
 
 /-! # The spatial lemma, with the printed constants -/
 

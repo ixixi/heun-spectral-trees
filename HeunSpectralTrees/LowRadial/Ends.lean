@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Exterior
+module
+
+public import HeunSpectralTrees.LowRadial.Exterior
+
+@[expose] public section
 
 /-! # Uniform decay on the two ends of the logarithmic sector -/
 

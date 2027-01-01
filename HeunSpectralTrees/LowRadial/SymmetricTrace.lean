@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.WedgeTrace
-import HeunSpectralTrees.LowRadial.FieldLimit
+module
+
+public import HeunSpectralTrees.LowRadial.WedgeTrace
+public import HeunSpectralTrees.LowRadial.FieldLimit
+
+@[expose] public section
 
 /-! # The two one-sided values have zero mean normal component -/
 

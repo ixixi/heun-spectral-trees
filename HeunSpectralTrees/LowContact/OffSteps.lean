@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.OffBank
+module
+
+public import HeunSpectralTrees.LowContact.OffBank
+
+@[expose] public section
 
 /-! # Comparing angular contributions of opposite ordered factors -/
 

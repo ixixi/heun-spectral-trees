@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowDecay
-import HeunSpectralTrees.Finite.LowSingular
+module
+
+public import HeunSpectralTrees.Finite.LowDecay
+public import HeunSpectralTrees.Finite.LowSingular
+
+@[expose] public section
 
 /-! # Integrability of the boundary density on the entire line -/
 

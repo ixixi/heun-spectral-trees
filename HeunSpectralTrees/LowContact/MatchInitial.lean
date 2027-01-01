@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.StraightMoments
-import HeunSpectralTrees.LowContact.InitialRotation
-import HeunSpectralTrees.LowRadial.MovingContacts
+module
+
+public import HeunSpectralTrees.LowContact.StraightMoments
+public import HeunSpectralTrees.LowContact.InitialRotation
+public import HeunSpectralTrees.LowRadial.MovingContacts
+
+@[expose] public section
 
 /-! # All initial moments in the same sheet -/
 

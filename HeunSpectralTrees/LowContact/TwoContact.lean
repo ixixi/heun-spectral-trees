@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TwoSteps
+module
+
+public import HeunSpectralTrees.LowContact.TwoSteps
+
+@[expose] public section
 
 /-! # The reciprocal estimate excludes disjoint first contacts -/
 

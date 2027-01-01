@@ -1,5 +1,9 @@
-import HeunSpectralTrees.WidthClosure.Open
-import HeunSpectralTrees.LowRadial.FanMotion
+module
+
+public import HeunSpectralTrees.WidthClosure.Open
+public import HeunSpectralTrees.LowRadial.FanMotion
+
+@[expose] public section
 
 /-! # A labelled shortest seam stays continuous when the root labels are forgotten -/
 

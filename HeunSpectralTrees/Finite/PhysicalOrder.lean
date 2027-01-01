@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.PhysicalEdges
-import HeunSpectralTrees.Finite.PhysicalHull
+module
+
+public import HeunSpectralTrees.Finite.PhysicalEdges
+public import HeunSpectralTrees.Finite.PhysicalHull
+
+@[expose] public section
 
 /-! # Ordered logarithms of the tips on physical axes -/
 

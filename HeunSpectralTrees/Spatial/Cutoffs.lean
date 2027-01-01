@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Tails
-import HeunSpectralTrees.Spatial.Separation
+module
+
+public import HeunSpectralTrees.Spatial.Tails
+public import HeunSpectralTrees.Spatial.Separation
+
+@[expose] public section
 
 /-! # Objective for one cutoff and two ordered cutoffs -/
 

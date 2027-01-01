@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSectorEnds
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import HeunSpectralTrees.Finite.HighSectorEnds
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 /-! # The positive-real strip profile before changing coordinates -/
 

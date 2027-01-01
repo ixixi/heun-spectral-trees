@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Lift
+module
+
+public import HeunSpectralTrees.Velocity.Lift
+
+@[expose] public section
 
 /-! # The two logarithmic derivatives in unwrapped coordinates -/
 

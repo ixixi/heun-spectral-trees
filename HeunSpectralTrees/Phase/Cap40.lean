@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Phase.CapLimit
-import Mathlib.Tactic.IntervalCases
+module
+
+public import HeunSpectralTrees.Phase.CapLimit
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Mass and comparison certificates for order 9 and width multiplier 40/4. -/
 

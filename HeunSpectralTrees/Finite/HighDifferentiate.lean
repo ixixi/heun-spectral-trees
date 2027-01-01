@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighTransport
+module
+
+public import HeunSpectralTrees.Finite.HighTransport
+
+@[expose] public section
 
 /-! # Differentiating time-dependent complex angular integrals -/
 

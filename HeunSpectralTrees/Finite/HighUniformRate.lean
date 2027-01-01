@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighStripRate
-import HeunSpectralTrees.Finite.HighClockScale
+module
+
+public import HeunSpectralTrees.Finite.HighStripRate
+public import HeunSpectralTrees.Finite.HighClockScale
+
+@[expose] public section
 
 /-! # Control of the angular derivative relative to the field -/
 

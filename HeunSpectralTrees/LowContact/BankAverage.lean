@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.BankLift
+module
+
+public import HeunSpectralTrees.LowContact.BankLift
+
+@[expose] public section
 
 /-! # The phase of a normalized ordered moment -/
 

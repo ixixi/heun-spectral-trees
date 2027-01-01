@@ -1,9 +1,13 @@
-import HeunSpectralTrees.Finite.Low
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
+module
+
+public import HeunSpectralTrees.Finite.Low
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! Soundness of the exact sign test and the trigonometric table. -/
 

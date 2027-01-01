@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.Orientation
-import Mathlib.Analysis.Complex.Arg
-import Mathlib.Algebra.Ring.Fin
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import HeunSpectralTrees.Finite.Orientation
+public import Mathlib.Analysis.Complex.Arg
+public import Mathlib.Algebra.Ring.Fin
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 /-! # Clockwise turns and partial sums along a cyclic list -/
 

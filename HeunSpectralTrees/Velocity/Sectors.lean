@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Velocity.Piecewise
-import HeunSpectralTrees.Finite.HighTrace
+module
+
+public import HeunSpectralTrees.Velocity.Piecewise
+public import HeunSpectralTrees.Finite.HighTrace
+
+@[expose] public section
 
 /-! # Ordered angular lengths, seam velocities and the vanishing total increment -/
 

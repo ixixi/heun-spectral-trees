@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowEnumeration
-import HeunSpectralTrees.Finite.LowSigns
-import Mathlib.Basic.Complex.BigOperators
+module
+
+public import HeunSpectralTrees.Finite.LowEnumeration
+public import HeunSpectralTrees.Finite.LowSigns
+public import Mathlib.Basic.Complex.BigOperators
+
+@[expose] public section
 
 /-!
 # From ordered coefficients to adjacent periods

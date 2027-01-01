@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSinc
-import HeunSpectralTrees.Finite.BoxOrder
+module
+
+public import HeunSpectralTrees.Finite.HighSinc
+public import HeunSpectralTrees.Finite.BoxOrder
+
+@[expose] public section
 
 /-! # Lower bound for the target throughout an order range -/
 

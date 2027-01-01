@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.FanParameter
+module
+
+public import HeunSpectralTrees.LowRadial.FanParameter
+
+@[expose] public section
 
 /-! # Rotation of adjacent seams at equal length -/
 

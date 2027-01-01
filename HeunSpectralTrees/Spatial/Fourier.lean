@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Remainder
+module
+
+public import HeunSpectralTrees.Spatial.Remainder
+
+@[expose] public section
 
 /-! # Subtracting the two moving modes from an angular average -/
 

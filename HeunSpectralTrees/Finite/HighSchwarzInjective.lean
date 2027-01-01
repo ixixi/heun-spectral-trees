@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSchwarzPrimitive
-import HeunSpectralTrees.Finite.HighSchwarzAngle
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzPrimitive
+public import HeunSpectralTrees.Finite.HighSchwarzAngle
+
+@[expose] public section
 
 /-! # Injectivity by projecting every secant onto its initial direction -/
 

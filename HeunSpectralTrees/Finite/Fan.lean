@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Physical
+module
+
+public import HeunSpectralTrees.Finite.Physical
+
+@[expose] public section
 
 /-! # The lifted initial and terminal angles of consecutive rays -/
 

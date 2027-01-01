@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighModes
-import HeunSpectralTrees.Spatial.CircleExpansion
-import HeunSpectralTrees.Spatial.CircleProduct
+module
+
+public import HeunSpectralTrees.Finite.HighModes
+public import HeunSpectralTrees.Spatial.CircleExpansion
+public import HeunSpectralTrees.Spatial.CircleProduct
+
+@[expose] public section
 
 /-! # The area and dissipation from the actual angular trace -/
 

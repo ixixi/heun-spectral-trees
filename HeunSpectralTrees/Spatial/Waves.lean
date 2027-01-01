@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Phase.Means
-import HeunSpectralTrees.Spatial.Kernel
+module
+
+public import HeunSpectralTrees.Phase.Means
+public import HeunSpectralTrees.Spatial.Kernel
+
+@[expose] public section
 
 /-! # Squared wave averages and concatenation of adjacent arcs -/
 

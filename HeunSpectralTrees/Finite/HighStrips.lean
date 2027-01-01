@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighBounded
-import HeunSpectralTrees.Finite.HighClock
-import HeunSpectralTrees.Finite.HighLengths
+module
+
+public import HeunSpectralTrees.Finite.HighBounded
+public import HeunSpectralTrees.Finite.HighClock
+public import HeunSpectralTrees.Finite.HighLengths
+
+@[expose] public section
 
 /-! # The orientation criterion in terms of the original sector strips -/
 

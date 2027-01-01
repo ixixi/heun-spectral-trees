@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Series
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import HeunSpectralTrees.Spatial.Series
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! # Summing the real point-pairing kernel on a full turn -/
 

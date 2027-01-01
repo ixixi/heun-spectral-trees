@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Motion
+module
+
+public import HeunSpectralTrees.LowRadial.Motion
+
+@[expose] public section
 
 /-! # A uniform choice of logarithm for small displacements -/
 

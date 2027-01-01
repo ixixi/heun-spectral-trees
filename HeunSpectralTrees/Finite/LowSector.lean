@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowFlux
-import Mathlib.Analysis.Complex.HasPrimitives
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import HeunSpectralTrees.Finite.LowFlux
+public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 /-! # Horizontal lines and their limits in a closed angular sector -/
 

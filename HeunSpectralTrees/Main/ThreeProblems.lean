@@ -1,9 +1,13 @@
-import HeunSpectralTrees.Main.SpectralHeight
-import HeunSpectralTrees.Main.ExteriorBranch
-import HeunSpectralTrees.Main.SimpleLeaves
-import HeunSpectralTrees.Main.EdgePeriods
-import HeunSpectralTrees.Geometry.RootChart
-import HeunSpectralTrees.Finite.FullOrientation
+module
+
+public import HeunSpectralTrees.Main.SpectralHeight
+public import HeunSpectralTrees.Main.ExteriorBranch
+public import HeunSpectralTrees.Main.SimpleLeaves
+public import HeunSpectralTrees.Main.EdgePeriods
+public import HeunSpectralTrees.Geometry.RootChart
+public import HeunSpectralTrees.Finite.FullOrientation
+
+@[expose] public section
 
 /-! # The spectral tree and the three problems -/
 

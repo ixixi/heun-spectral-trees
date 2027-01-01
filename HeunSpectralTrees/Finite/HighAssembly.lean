@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighFull
-import HeunSpectralTrees.Finite.PhysicalModels
+module
+
+public import HeunSpectralTrees.Finite.HighFull
+public import HeunSpectralTrees.Finite.PhysicalModels
+
+@[expose] public section
 
 /-! # Physical adjacent sectors give the high-order developing map -/
 

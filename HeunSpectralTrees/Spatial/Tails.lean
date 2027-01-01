@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Denominator
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import HeunSpectralTrees.Spatial.Denominator
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 /-! # The upper tail in the cutoff variable -/
 

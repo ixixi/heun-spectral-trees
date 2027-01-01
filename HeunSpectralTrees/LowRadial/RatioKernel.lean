@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Rigidity
+module
+
+public import HeunSpectralTrees.LowRadial.Rigidity
+
+@[expose] public section
 
 /-! # The differential of the period ratios in tip coordinates -/
 

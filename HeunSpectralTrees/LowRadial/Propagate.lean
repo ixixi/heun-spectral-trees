@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.MomentChart
-import HeunSpectralTrees.LowRadial.Vandermonde
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import HeunSpectralTrees.LowRadial.MomentChart
+public import HeunSpectralTrees.LowRadial.Vandermonde
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-! # Continuation of vanishing relations along a transported star -/
 

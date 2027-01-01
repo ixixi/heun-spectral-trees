@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Axis
-import HeunSpectralTrees.LowRadial.Initial
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import HeunSpectralTrees.LowRadial.Axis
+public import HeunSpectralTrees.LowRadial.Initial
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+@[expose] public section
 
 /-! # Successive crossing phases on one ordered ray -/
 

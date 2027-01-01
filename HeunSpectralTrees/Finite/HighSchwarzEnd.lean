@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighSchwarzBound
+module
+
+public import HeunSpectralTrees.Finite.HighSchwarzBound
+
+@[expose] public section
 
 /-! # Uniform asymptotes of the differential at the two ends -/
 

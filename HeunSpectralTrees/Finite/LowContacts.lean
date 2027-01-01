@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 /-! # Finiteness of contacts of nonvanishing analytic paths
 

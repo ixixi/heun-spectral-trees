@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.AxisField
-import HeunSpectralTrees.LowRadial.SupportMass
-import HeunSpectralTrees.LowRadial.Quadratic
+module
+
+public import HeunSpectralTrees.LowRadial.AxisField
+public import HeunSpectralTrees.LowRadial.SupportMass
+public import HeunSpectralTrees.LowRadial.Quadratic
+
+@[expose] public section
 
 /-! # A supporting circle forces a nonzero symmetric normal value -/
 

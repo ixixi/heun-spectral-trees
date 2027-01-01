@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Spatial.Bounds
-import HeunSpectralTrees.Spatial.Schwarz
-import HeunSpectralTrees.Finite.HighDirection
+module
+
+public import HeunSpectralTrees.Spatial.Bounds
+public import HeunSpectralTrees.Spatial.Schwarz
+public import HeunSpectralTrees.Finite.HighDirection
+
+@[expose] public section
 
 /-! # Applying the spatial estimate to the two angular remainders -/
 

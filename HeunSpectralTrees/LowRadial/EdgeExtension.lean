@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.WedgeTrace
-import HeunSpectralTrees.LowContact.StripFormula
+module
+
+public import HeunSpectralTrees.LowRadial.WedgeTrace
+public import HeunSpectralTrees.LowContact.StripFormula
+
+@[expose] public section
 
 /-! # Reading a trace on an analytic extension of the open edge -/
 

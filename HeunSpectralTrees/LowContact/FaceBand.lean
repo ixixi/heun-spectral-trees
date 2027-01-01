@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FaceMiddle
+module
+
+public import HeunSpectralTrees.LowContact.FaceMiddle
+
+@[expose] public section
 
 /-! # One common interval for the two prescribed labels -/
 

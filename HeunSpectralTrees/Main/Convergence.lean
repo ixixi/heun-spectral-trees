@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.JointPlane
-import HeunSpectralTrees.Main.Consequences
+module
+
+public import HeunSpectralTrees.Selection.JointPlane
+public import HeunSpectralTrees.Main.Consequences
+
+@[expose] public section
 
 /-! # The weak and Hausdorff limits and the reconstruction formula -/
 

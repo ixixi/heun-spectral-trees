@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighModelComposition
+module
+
+public import HeunSpectralTrees.Finite.HighModelComposition
+
+@[expose] public section
 
 /-! # Uniform limits on a strip by gluing the two open halves -/
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Complex.HasPrimitives
+module
+
+public import Mathlib.Analysis.Complex.HasPrimitives
+
+@[expose] public section
 
 /-! # Analytic continuation across a horizontal join, including the tip -/
 

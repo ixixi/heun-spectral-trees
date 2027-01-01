@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowPrimitive
+module
+
+public import HeunSpectralTrees.Finite.LowPrimitive
+
+@[expose] public section
 
 /-! # Limits of the primitive and exhaustions of the angular interval -/
 

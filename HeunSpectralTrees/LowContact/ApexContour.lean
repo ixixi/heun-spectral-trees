@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.ContourEnd
-import HeunSpectralTrees.Finite.HighChartEnds
+module
+
+public import HeunSpectralTrees.LowContact.ContourEnd
+public import HeunSpectralTrees.Finite.HighChartEnds
+
+@[expose] public section
 
 /-! # The two end estimates for the reciprocal differential -/
 

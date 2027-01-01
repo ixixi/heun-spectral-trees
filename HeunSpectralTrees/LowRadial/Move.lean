@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Cuts
+module
+
+public import HeunSpectralTrees.LowRadial.Cuts
+
+@[expose] public section
 
 /-! # Analyticity and the change of starting label for an exchanged array -/
 

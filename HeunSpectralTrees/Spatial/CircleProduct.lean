@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.CircleExpansion
+module
+
+public import HeunSpectralTrees.Spatial.CircleExpansion
+
+@[expose] public section
 
 /-! # Angular coefficients of a product involving the piecewise derivative -/
 

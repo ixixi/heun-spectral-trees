@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Eta
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import HeunSpectralTrees.LowRadial.Eta
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! # Exponential estimates outside a bounded interval -/
 

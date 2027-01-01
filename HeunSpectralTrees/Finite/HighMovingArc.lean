@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSectorParts
-import HeunSpectralTrees.Finite.HighLeibniz
+module
+
+public import HeunSpectralTrees.Finite.HighSectorParts
+public import HeunSpectralTrees.Finite.HighLeibniz
+
+@[expose] public section
 
 /-! # Angular mean on the two sides of a seam -/
 

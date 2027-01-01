@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.PathContacts
-import HeunSpectralTrees.LowContact.Transport
+module
+
+public import HeunSpectralTrees.LowRadial.PathContacts
+public import HeunSpectralTrees.LowContact.Transport
+
+@[expose] public section
 
 /-! # Contact times from a continuous lifted family of straight axes -/
 

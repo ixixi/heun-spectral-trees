@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowFive
+module
+
+public import HeunSpectralTrees.Finite.LowFive
+
+@[expose] public section
 
 /-! # Returning to the original labels when the exchanged order terminates -/
 

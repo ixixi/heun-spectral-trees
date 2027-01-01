@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.StockPairYX
+module
+
+public import HeunSpectralTrees.LowContact.StockPairYX
+
+@[expose] public section
 
 /-! # Identification of the exceptional moments in the persistence test -/
 

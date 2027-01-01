@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Periods.SectorChange
-import HeunSpectralTrees.Periods.MassPeriod
-import HeunSpectralTrees.Main.Convergence
-import HeunSpectralTrees.Selection.ChartUnique
+module
+
+public import HeunSpectralTrees.Periods.SectorChange
+public import HeunSpectralTrees.Periods.MassPeriod
+public import HeunSpectralTrees.Main.Convergence
+public import HeunSpectralTrees.Selection.ChartUnique
+
+@[expose] public section
 
 /-! # Variation of Stieltjes fractions for the actual spectral limit -/
 

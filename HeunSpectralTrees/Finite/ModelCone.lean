@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.ModelSides
-import HeunSpectralTrees.Finite.ModelAngles
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
+
+public import HeunSpectralTrees.Finite.ModelSides
+public import HeunSpectralTrees.Finite.ModelAngles
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 
 /-! # Powers in the upper chart and the inverse branch on the upper half-plane -/
 

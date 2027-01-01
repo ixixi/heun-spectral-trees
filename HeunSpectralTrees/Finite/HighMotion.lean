@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighCharts
-import HeunSpectralTrees.Velocity.Motion
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import HeunSpectralTrees.Finite.HighCharts
+public import HeunSpectralTrees.Velocity.Motion
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 /-! # From the Cauchy–Riemann equations to transport on a moving sector -/
 

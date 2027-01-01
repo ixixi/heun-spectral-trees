@@ -1,8 +1,12 @@
-import HeunSpectralTrees.Finite.LowTrace
-import HeunSpectralTrees.Finite.LowAxisIntegrable
-import HeunSpectralTrees.Finite.LowUpper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import HeunSpectralTrees.Finite.LowTrace
+public import HeunSpectralTrees.Finite.LowAxisIntegrable
+public import HeunSpectralTrees.Finite.LowUpper
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-! # Rotating the two-ray contour by way of horizontal lines -/
 

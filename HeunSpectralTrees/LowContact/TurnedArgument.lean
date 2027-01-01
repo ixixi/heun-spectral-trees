@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowContact.RawCut
-import HeunSpectralTrees.LowContact.Integrals
-import HeunSpectralTrees.LowContact.Kernel
+module
+
+public import HeunSpectralTrees.LowContact.RawCut
+public import HeunSpectralTrees.LowContact.Integrals
+public import HeunSpectralTrees.LowContact.Kernel
+
+@[expose] public section
 
 /-! # Angular range of a bank chosen by cyclic order -/
 

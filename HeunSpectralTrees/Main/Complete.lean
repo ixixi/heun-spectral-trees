@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Main.Quartic
-import HeunSpectralTrees.Main.UniformDet
-import HeunSpectralTrees.Periods.StarRays
+module
+
+public import HeunSpectralTrees.Main.Quartic
+public import HeunSpectralTrees.Main.UniformDet
+public import HeunSpectralTrees.Periods.StarRays
+
+@[expose] public section
 
 /-! # The valence of the central vertex and joint convergence for all lower coefficients -/
 

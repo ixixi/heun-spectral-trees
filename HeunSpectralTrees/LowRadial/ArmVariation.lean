@@ -1,8 +1,12 @@
-import HeunSpectralTrees.LowRadial.Parameter
-import HeunSpectralTrees.LowRadial.Bending
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+module
+
+public import HeunSpectralTrees.LowRadial.Parameter
+public import HeunSpectralTrees.LowRadial.Bending
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+
+@[expose] public section
 
 /-! # Continuous differentiability under an arm integral -/
 

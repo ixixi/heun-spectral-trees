@@ -1,4 +1,8 @@
-import Mathlib.Data.List.Permutation
+module
+
+public import Mathlib.Data.List.Permutation
+
+@[expose] public section
 
 /-!
 # The two-ray calculation in orders three and four

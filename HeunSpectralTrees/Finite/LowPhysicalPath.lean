@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.LowRecurrence
-import HeunSpectralTrees.LowRadial.MovingContacts
-import HeunSpectralTrees.LowContact.MatchInitial
+module
+
+public import HeunSpectralTrees.Finite.LowRecurrence
+public import HeunSpectralTrees.LowRadial.MovingContacts
+public import HeunSpectralTrees.LowContact.MatchInitial
+
+@[expose] public section
 
 /-! # From the normalized physical axes to the contact induction -/
 

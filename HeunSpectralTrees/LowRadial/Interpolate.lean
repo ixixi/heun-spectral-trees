@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.ScaleMotion
+module
+
+public import HeunSpectralTrees.LowRadial.ScaleMotion
+
+@[expose] public section
 
 /-! # Interpolation from equal lengths to any specified full physical fan -/
 

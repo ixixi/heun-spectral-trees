@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.RadialMotion
+module
+
+public import HeunSpectralTrees.LowContact.RadialMotion
+
+@[expose] public section
 
 /-! # Linear identities coupling transported and radial moments -/
 

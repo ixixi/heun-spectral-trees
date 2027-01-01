@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Low
+module
+
+public import HeunSpectralTrees.Finite.Low
+
+@[expose] public section
 
 namespace HeunSpectralTrees.Finite.Low
 

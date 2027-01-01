@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighSpeed
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+module
+
+public import HeunSpectralTrees.Finite.HighSpeed
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+
+@[expose] public section
 
 /-! # Arclength along a strip and the inverse log-arclength map -/
 

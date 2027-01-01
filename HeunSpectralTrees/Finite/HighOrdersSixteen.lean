@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.Row4
-import HeunSpectralTrees.Finite.HighMeasured
+module
+
+public import HeunSpectralTrees.Finite.Row4
+public import HeunSpectralTrees.Finite.HighMeasured
+
+@[expose] public section
 
 /-! # The four-variable estimate and chart criterion for all orders at least sixteen -/
 

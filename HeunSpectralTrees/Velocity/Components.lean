@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Velocity.BranchEnd
-import HeunSpectralTrees.Velocity.Uniform
+module
+
+public import HeunSpectralTrees.Velocity.BranchEnd
+public import HeunSpectralTrees.Velocity.Uniform
+
+@[expose] public section
 
 /-! # The two real components of the periodic displacement -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighMeasurable
-import HeunSpectralTrees.Finite.HighTangent
+module
+
+public import HeunSpectralTrees.Finite.HighMeasurable
+public import HeunSpectralTrees.Finite.HighTangent
+
+@[expose] public section
 
 /-! # From the tangent and the pointwise bound to the final scalar error -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighTurn
-import HeunSpectralTrees.Finite.Winding
+module
+
+public import HeunSpectralTrees.Finite.HighTurn
+public import HeunSpectralTrees.Finite.Winding
+
+@[expose] public section
 
 /-! # A common interpolation for adjacent pairs in different frames -/
 

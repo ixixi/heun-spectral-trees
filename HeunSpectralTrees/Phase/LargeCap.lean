@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Phase.Profile
-import Mathlib.Tactic.IntervalCases
+module
+
+public import HeunSpectralTrees.Phase.Profile
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-! The extra comparison with the logarithmic cap for order five and total tail at least one. -/
 

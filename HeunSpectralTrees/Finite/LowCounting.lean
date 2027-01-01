@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowEnumeration
+module
+
+public import HeunSpectralTrees.Finite.LowEnumeration
+
+@[expose] public section
 
 /-! # Sizes of the angular and radius-order enumerations -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Intervals
+module
+
+public import HeunSpectralTrees.LowRadial.Intervals
+
+@[expose] public section
 
 /-! # Projecting the contour relation and evaluating the actual radial lengths -/
 

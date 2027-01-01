@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Schwarz
+module
+
+public import HeunSpectralTrees.Spatial.Schwarz
+
+@[expose] public section
 
 /-! # The area and the first mode of the angular Fourier expansion -/
 

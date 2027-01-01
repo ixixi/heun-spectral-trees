@@ -1,7 +1,11 @@
-import HeunSpectralTrees.Finite.LowClosedArea
-import HeunSpectralTrees.LowRadial.Dominance
-import HeunSpectralTrees.LowRadial.Ends
-import HeunSpectralTrees.LowRadial.ShoreMatch
+module
+
+public import HeunSpectralTrees.Finite.LowClosedArea
+public import HeunSpectralTrees.LowRadial.Dominance
+public import HeunSpectralTrees.LowRadial.Ends
+public import HeunSpectralTrees.LowRadial.ShoreMatch
+
+@[expose] public section
 
 /-! # Closed area and the angular theorem for the actual radial periods -/
 

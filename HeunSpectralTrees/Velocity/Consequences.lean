@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Velocity.Cylinder
+module
+
+public import HeunSpectralTrees.Velocity.Cylinder
+
+@[expose] public section
 
 /-! # The integrated identity in its centered form -/
 

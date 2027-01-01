@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighRayOrientation
-import HeunSpectralTrees.Finite.HighUniformRate
+module
+
+public import HeunSpectralTrees.Finite.HighRayOrientation
+public import HeunSpectralTrees.Finite.HighUniformRate
+
+@[expose] public section
 
 /-! # The endpoint hypotheses of the atlas from physical charts -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BankAverage
-import HeunSpectralTrees.LowContact.PrefixCut
+module
+
+public import HeunSpectralTrees.LowContact.BankAverage
+public import HeunSpectralTrees.LowContact.PrefixCut
+
+@[expose] public section
 
 /-! # One step of angular variation for a tied pair -/
 

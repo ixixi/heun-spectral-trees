@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Selection.GlueFanUnique
-import HeunSpectralTrees.LowRadial.SortedFan
+module
+
+public import HeunSpectralTrees.Selection.GlueFanUnique
+public import HeunSpectralTrees.LowRadial.SortedFan
+
+@[expose] public section
 
 /-! # A continuous family of ordered seams from rigidity with fixed ends -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.MarkedArc
-import Mathlib.Analysis.Complex.RealDeriv
+module
+
+public import HeunSpectralTrees.LowContact.MarkedArc
+public import Mathlib.Analysis.Complex.RealDeriv
+
+@[expose] public section
 
 /-! # Substitution on the open part of an axis -/
 

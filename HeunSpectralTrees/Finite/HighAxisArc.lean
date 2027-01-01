@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighMovingArc
+module
+
+public import HeunSpectralTrees.Finite.HighMovingArc
+
+@[expose] public section
 
 /-! # The positive and negative arcs adjacent to a fixed seam -/
 

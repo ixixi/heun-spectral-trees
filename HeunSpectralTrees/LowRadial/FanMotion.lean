@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.JointAxes
-import HeunSpectralTrees.LowRadial.MovingContacts
+module
+
+public import HeunSpectralTrees.LowRadial.JointAxes
+public import HeunSpectralTrees.LowRadial.MovingContacts
+
+@[expose] public section
 
 /-! # The normalized family obtained from moving fans -/
 

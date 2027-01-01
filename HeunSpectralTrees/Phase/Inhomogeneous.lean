@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Phase.Masses
-import HeunSpectralTrees.Finite.HighProfiles
+module
+
+public import HeunSpectralTrees.Phase.Masses
+public import HeunSpectralTrees.Finite.HighProfiles
+
+@[expose] public section
 
 /-! The inhomogeneous bound at a level of the high-order profile. -/
 

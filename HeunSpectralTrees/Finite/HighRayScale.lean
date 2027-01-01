@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighDeveloping
-import HeunSpectralTrees.Geometry.Branch
-import HeunSpectralTrees.Geometry.Terminal
+module
+
+public import HeunSpectralTrees.Finite.HighDeveloping
+public import HeunSpectralTrees.Geometry.Branch
+public import HeunSpectralTrees.Geometry.Terminal
+
+@[expose] public section
 
 /-! # Normalization of a ray by the common sector time -/
 

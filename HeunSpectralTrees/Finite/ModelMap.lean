@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.ModelRegular
-import HeunSpectralTrees.Finite.ModelBoundary
+module
+
+public import HeunSpectralTrees.Finite.ModelRegular
+public import HeunSpectralTrees.Finite.ModelBoundary
+
+@[expose] public section
 
 /-! # The real edge has no preimage inside either sheet -/
 

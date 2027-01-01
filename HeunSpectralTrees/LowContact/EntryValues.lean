@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.EntrySector
+module
+
+public import HeunSpectralTrees.LowContact.EntrySector
+
+@[expose] public section
 
 /-! # The three required axial values at the crossing -/
 

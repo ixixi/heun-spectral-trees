@@ -1,13 +1,17 @@
-import HeunSpectralTrees.Phase.Cap16
-import HeunSpectralTrees.Phase.Cap21
-import HeunSpectralTrees.Phase.Cap24
-import HeunSpectralTrees.Phase.Cap28
-import HeunSpectralTrees.Phase.Cap32
-import HeunSpectralTrees.Phase.Cap36
-import HeunSpectralTrees.Phase.Cap40
-import HeunSpectralTrees.Phase.Cap44
-import HeunSpectralTrees.Phase.Cap48
-import HeunSpectralTrees.Finite.HighProfiles
+module
+
+public import HeunSpectralTrees.Phase.Cap16
+public import HeunSpectralTrees.Phase.Cap21
+public import HeunSpectralTrees.Phase.Cap24
+public import HeunSpectralTrees.Phase.Cap28
+public import HeunSpectralTrees.Phase.Cap32
+public import HeunSpectralTrees.Phase.Cap36
+public import HeunSpectralTrees.Phase.Cap40
+public import HeunSpectralTrees.Phase.Cap44
+public import HeunSpectralTrees.Phase.Cap48
+public import HeunSpectralTrees.Finite.HighProfiles
+
+@[expose] public section
 
 /-! The caps required by the six rows of the four-variable estimate. -/
 

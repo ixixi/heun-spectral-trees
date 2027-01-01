@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.Block00
+module
+
+public import HeunSpectralTrees.Finite.Block00
+
+@[expose] public section
 
 /-! The blocks form a chain to limit peak memory even in parallel builds. -/
 

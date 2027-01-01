@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxPlan
+module
+
+public import HeunSpectralTrees.Finite.BoxPlan
+
+@[expose] public section
 
 /-! # Reducing products of nonnegative intervals
 

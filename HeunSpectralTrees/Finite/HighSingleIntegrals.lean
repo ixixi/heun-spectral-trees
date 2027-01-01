@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.HighLevels
+module
+
+public import HeunSpectralTrees.Finite.HighLevels
+
+@[expose] public section
 
 /-! # Area identity and the integrated loss before combining the estimates -/
 

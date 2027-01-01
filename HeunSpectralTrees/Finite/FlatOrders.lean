@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.FlatIntegrals
+module
+
+public import HeunSpectralTrees.Finite.FlatIntegrals
+
+@[expose] public section
 
 /-! # Axis angles and the seam polygon for any positive flat lengths -/
 

@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.PhysicalPair
+module
+
+public import HeunSpectralTrees.Finite.PhysicalPair
+
+@[expose] public section
 
 /-! # The local models persist under real-axis gluing -/
 

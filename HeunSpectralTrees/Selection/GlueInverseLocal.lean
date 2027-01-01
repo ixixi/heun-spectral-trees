@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Selection.GlueModelLift
+module
+
+public import HeunSpectralTrees.Selection.GlueModelLift
+
+@[expose] public section
 
 /-! # Analytic continuation of the inverse at side points away from the tip -/
 

@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.HighGap
-import HeunSpectralTrees.Finite.HighTailBox
+module
+
+public import HeunSpectralTrees.Finite.HighGap
+public import HeunSpectralTrees.Finite.HighTailBox
+
+@[expose] public section
 
 /-! # The log, cost and spatial reduction in the unbounded order range -/
 

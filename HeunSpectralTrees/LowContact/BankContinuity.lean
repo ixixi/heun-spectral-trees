@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BankAverage
-import HeunSpectralTrees.LowRadial.Continuity
+module
+
+public import HeunSpectralTrees.LowContact.BankAverage
+public import HeunSpectralTrees.LowRadial.Continuity
+
+@[expose] public section
 
 /-! # Continuity of the normalized first moment through ordered multiple contacts -/
 

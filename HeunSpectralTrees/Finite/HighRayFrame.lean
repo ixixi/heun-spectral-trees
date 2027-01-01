@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighRayScale
-import HeunSpectralTrees.Geometry.Count
-import HeunSpectralTrees.Geometry.Phase
+module
+
+public import HeunSpectralTrees.Finite.HighRayScale
+public import HeunSpectralTrees.Geometry.Count
+public import HeunSpectralTrees.Geometry.Phase
+
+@[expose] public section
 
 /-! # A single choice of scale from the ordered initial directions -/
 

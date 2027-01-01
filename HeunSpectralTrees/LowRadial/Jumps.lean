@@ -1,6 +1,10 @@
-import HeunSpectralTrees.LowRadial.Product
-import HeunSpectralTrees.LowRadial.Counts
-import HeunSpectralTrees.LowRadial.Segments
+module
+
+public import HeunSpectralTrees.LowRadial.Product
+public import HeunSpectralTrees.LowRadial.Counts
+public import HeunSpectralTrees.LowRadial.Segments
+
+@[expose] public section
 
 /-! # Matching the angular rule to the list of crossed labels -/
 

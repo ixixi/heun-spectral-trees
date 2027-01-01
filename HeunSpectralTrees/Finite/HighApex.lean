@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighSweep
-import HeunSpectralTrees.Finite.HighWidth
-import HeunSpectralTrees.Phase.Means
+module
+
+public import HeunSpectralTrees.Finite.HighSweep
+public import HeunSpectralTrees.Finite.HighWidth
+public import HeunSpectralTrees.Phase.Means
+
+@[expose] public section
 
 /-! # Values of the moving angular average at the apex -/
 

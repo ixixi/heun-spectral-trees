@@ -1,6 +1,10 @@
-import HeunSpectralTrees.Finite.HighChartEnds
-import HeunSpectralTrees.Finite.HighHolomorphic
-import HeunSpectralTrees.Finite.HighLimitAngle
+module
+
+public import HeunSpectralTrees.Finite.HighChartEnds
+public import HeunSpectralTrees.Finite.HighHolomorphic
+public import HeunSpectralTrees.Finite.HighLimitAngle
+
+@[expose] public section
 
 /-! # End behavior of the time-to-strip change of variables -/
 

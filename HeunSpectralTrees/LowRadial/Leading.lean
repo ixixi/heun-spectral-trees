@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Monomial
+module
+
+public import HeunSpectralTrees.LowRadial.Monomial
+
+@[expose] public section
 
 /-! # The triangular moment system from the regularized differential -/
 

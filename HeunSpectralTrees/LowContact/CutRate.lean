@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.TiedAngles
+module
+
+public import HeunSpectralTrees.LowContact.TiedAngles
+
+@[expose] public section
 
 /-! # Length ratio and cyclic multiplier for a tied pair -/
 

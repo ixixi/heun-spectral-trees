@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowContact.FourthEntry
+module
+
+public import HeunSpectralTrees.LowContact.FourthEntry
+
+@[expose] public section
 
 /-! # Phase change for different adjacent directions -/
 

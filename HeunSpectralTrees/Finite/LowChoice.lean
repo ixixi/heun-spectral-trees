@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.LowSide
+module
+
+public import HeunSpectralTrees.Finite.LowSide
+
+@[expose] public section
 
 /-! # At a single contact there are exactly two branches to test -/
 

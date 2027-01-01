@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.LowClearPeriod
-import HeunSpectralTrees.LowContact.TripleInside
+module
+
+public import HeunSpectralTrees.Finite.LowClearPeriod
+public import HeunSpectralTrees.LowContact.TripleInside
+
+@[expose] public section
 
 /-! # Reduction of the fourth-order crossing to the two collinear pairs -/
 

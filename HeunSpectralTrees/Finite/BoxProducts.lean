@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Finite.BoxInputs
+module
+
+public import HeunSpectralTrees.Finite.BoxInputs
+
+@[expose] public section
 
 /-! # Positivity of the denominators in the auxiliary ratio tests -/
 

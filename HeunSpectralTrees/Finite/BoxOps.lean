@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxCalculation
-import HeunSpectralTrees.Finite.BoxProof
+module
+
+public import HeunSpectralTrees.Finite.BoxCalculation
+public import HeunSpectralTrees.Finite.BoxProof
+
+@[expose] public section
 
 /-! # Extremal bounds, the midpoint identity, and one-sided division -/
 

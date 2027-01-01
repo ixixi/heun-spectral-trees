@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.Bank
-import HeunSpectralTrees.LowRadial.RayPhase
+module
+
+public import HeunSpectralTrees.LowRadial.Bank
+public import HeunSpectralTrees.LowRadial.RayPhase
+
+@[expose] public section
 
 /-! # The two boundary values at a fixed tip -/
 

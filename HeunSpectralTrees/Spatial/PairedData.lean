@@ -1,4 +1,8 @@
-import HeunSpectralTrees.Spatial.Certificate
+module
+
+public import HeunSpectralTrees.Spatial.Certificate
+
+@[expose] public section
 
 /-! # Binomial formulas for the scaled coefficients in the angular bound -/
 

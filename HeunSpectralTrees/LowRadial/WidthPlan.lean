@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.AccumulatedAngles
+module
+
+public import HeunSpectralTrees.LowRadial.AccumulatedAngles
+
+@[expose] public section
 
 /-! # The prescribed ends for linear interpolation of the axial lengths -/
 

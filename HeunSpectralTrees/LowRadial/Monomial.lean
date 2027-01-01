@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowRadial.MomentChart
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import HeunSpectralTrees.LowRadial.MomentChart
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+
+@[expose] public section
 
 /-! # First variation in a monomial direction -/
 

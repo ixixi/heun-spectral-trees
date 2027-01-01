@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! # Reduction to compact parameter sets in the real line -/
 

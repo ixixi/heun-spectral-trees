@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Finite.BoxPoint
-import Mathlib.Analysis.Complex.Exponential
+module
+
+public import HeunSpectralTrees.Finite.BoxPoint
+public import Mathlib.Analysis.Complex.Exponential
+
+@[expose] public section
 
 /-! # The exponential tangent and rational enclosures of the loss multiplier -/
 

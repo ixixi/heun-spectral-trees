@@ -1,4 +1,8 @@
-import HeunSpectralTrees.LowRadial.Angular
+module
+
+public import HeunSpectralTrees.LowRadial.Angular
+
+@[expose] public section
 
 /-! # The finite signed-area and two-ray inputs to the angular inequality -/
 

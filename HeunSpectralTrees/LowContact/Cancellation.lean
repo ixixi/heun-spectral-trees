@@ -1,5 +1,9 @@
-import HeunSpectralTrees.LowContact.BoundaryFlux
-import HeunSpectralTrees.LowRadial.AxisField
+module
+
+public import HeunSpectralTrees.LowContact.BoundaryFlux
+public import HeunSpectralTrees.LowRadial.AxisField
+
+@[expose] public section
 
 /-! # Cancellation around the seam cycle -/
 

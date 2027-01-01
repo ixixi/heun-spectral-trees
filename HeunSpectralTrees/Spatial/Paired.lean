@@ -1,5 +1,9 @@
-import HeunSpectralTrees.Spatial.Difference
-import HeunSpectralTrees.Spatial.MeanBounds
+module
+
+public import HeunSpectralTrees.Spatial.Difference
+public import HeunSpectralTrees.Spatial.MeanBounds
+
+@[expose] public section
 
 /-! # Polarization in the Fourier norm with the two zero modes removed -/
 
